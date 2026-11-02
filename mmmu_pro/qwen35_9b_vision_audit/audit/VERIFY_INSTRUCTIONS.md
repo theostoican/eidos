@@ -1,4 +1,4 @@
-# Adversarial second review of root-cause calls (MMMU-Pro vision, Qwen3.5-9B, 8-sample majority vote)
+# Adversarial second review of root-cause calls (MMMU-Pro vision, Qwen3.5-9B, majority vote over 16 samples)
 
 A first auditor classified why a vision-language model answered each question wrongly. You are the second,
 **adversarial** reviewer: your job is to try to REFUTE the first auditor's call by looking at the images yourself.
@@ -6,7 +6,8 @@ Agree only if the call survives your attempt to break it.
 
 Setting: MMMU-Pro **vision**. The model (a thinking model) saw ONE image, the `screenshot`, in which the question, all
 options and the figure are rendered together, and was told to write out the question and then solve it. It answered
-8 times; `all_8_ballots` lists the answers ('-' = none) and the majority vote was wrong. `model_reasoning` is one sample
+`n_samples` times; `all_ballots` lists the answers ('-' = none) and the majority vote was wrong (`lost_at`: over all
+samples, over the first 8, or both). `model_reasoning` is one sample
 that gave the most common wrong answer (`model_answer`); long reasoning has its middle omitted (marked).
 `reference_images` are the original figure(s) at full resolution (the model did not see them separately; use them only
 to check details). `question` and `options` are the text rendered in the screenshot, typed out for you. Each case also

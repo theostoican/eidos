@@ -4,14 +4,16 @@
 # official cot.vision prompt, the screenshot as the only image, thinking on, T=1.0, top_p 0.95, top_k 20,
 # presence penalty 1.5, 40,960 new tokens, fp8 KV cache, no per-request seed.
 #
-#   ./generate.sh NGPU [NSAMPLES [extra cot_gen_stream args]]   e.g. ./generate.sh 2 8, later ./generate.sh 2 16 to top up 8-15
-#   smoke test on one small GPU: ENV_FILE=serve_gpu0_4090.env OUT=smoke_vision ./generate.sh 1 8 --limit 6 --max-tokens 4096
+#   ./generate.sh NGPU [NSAMPLES [extra cot_gen_stream args]]      NSAMPLES defaults to 16
+#   planned run, in two passes so a complete 8-sample set (the comparison with the standard run) exists early:
+#     ./generate.sh 2 8 && ./generate.sh 2 16          (the second call adds samples 8-15 to every question)
+#   smoke test on one small GPU: ENV_FILE=serve_gpu0_4090.env OUT=smoke_vision ./generate.sh 1 16 --limit 6 --max-tokens 4096
 #
 # One engine per GPU (../qwen35_9b_cot_diversity/serve.sh, settings from serve_gpu<i>.env; serve_gpu0/1.env are the
 # H100 settings of the standard run). Resume is always on: re-running continues where it stopped. Output:
 # ../qwen35_9b_cot_diversity/outputs/vision_card.jsonl (+ logs/vision_card_metrics.jsonl).
 set -euo pipefail
-NGPU=${1:?usage: generate.sh NGPU [NSAMPLES [extra args]]}; NS=${2:-8}; shift; [ $# -gt 0 ] && shift
+NGPU=${1:?usage: generate.sh NGPU [NSAMPLES [extra args]]}; NS=${2:-16}; shift; [ $# -gt 0 ] && shift
 OUT=${OUT:-vision_card}          # output stem: outputs/$OUT.jsonl
 cd "$(dirname "$0")/../qwen35_9b_cot_diversity"
 mkdir -p logs outputs

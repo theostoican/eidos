@@ -5,10 +5,14 @@
 
 ## The task in one paragraph
 
-Generate 8 thinking samples from Qwen3.5-9B for **all 1,730 questions of MMMU-Pro's vision setting**: one screenshot
-holding question, options and figure, with the official `cot.vision` prompt. Use **the same model-card sampling as the
-existing standard-setting run**. Then audit every question the 8-sample vote gets wrong with the same two-pass
-Claude-subagent audit used before, and write `RESULT.md` and charts. The result is a question-by-question comparison of
+Generate **16** thinking samples from Qwen3.5-9B for **all 1,730 questions of MMMU-Pro's vision setting**: one
+screenshot holding question, options and figure, with the official `cot.vision` prompt. Use **the same model-card
+sampling as the existing standard-setting run**.
+- **maj@16** is the primary vote.
+- **maj@8** on samples 0–7 is the like-for-like comparison with the standard run, which has 8 samples per question.
+
+Then audit every question either vote gets wrong with the same two-pass Claude-subagent audit used before, and write
+`RESULT.md` and charts. The result is a question-by-question comparison of
 the same model on the same questions with typed text vs a screenshot, and a root-cause breakdown of what the vote loses.
 
 ## What already exists (read these first)
@@ -33,26 +37,29 @@ Findings so far that this run should confirm or refute on a strong thinking mode
 ## Questions to answer (decided before seeing the data)
 
 1. **Accuracy:** vision vs standard for the same model on the same questions: pass@1, maj@8, pass@8, with paired
-   question-bootstrap CIs (`report.py` section A).
-2. **Root causes of the vision vote losses:** perception, knowledge, reasoning, calculation, ambiguous label, and
+   question-bootstrap CIs. Also maj@16 and pass@16 for vision, and maj@16 − maj@8 (`report.py` section A).
+2. **Root causes of the vision losses at maj@16:** perception, knowledge, reasoning, calculation, ambiguous label, and
    cut-off. For perception, split figure vs rendered text (section D).
-3. **Questions lost only in the vision setting** (the standard vote was right): is the cause mostly *text*
-   perception, i.e. reading the screenshot (section F)?
-4. **Concentration:** are perception losses concentrated (one dominant wrong reading) more than reasoning losses, as for
-   the 7B? This is the case where more samples can't help (section E, chart 2).
+3. **Questions lost only in the vision setting** (at maj@8, where the standard vote was right): is the cause mostly
+   *text* perception, i.e. reading the screenshot (section F)?
+4. **Concentration:** are perception losses concentrated (one wrong reading taking at least 5/8 of the samples) more
+   than reasoning losses, as for the 7B? This is the case where more samples can't help; compare maj@8 and maj@16
+   (section E, chart 2).
 5. **Does a correct sample read the image differently?** On outvoted perception losses, does a correct sample read the
    decisive fact differently and correctly (section G, as in the standard audit's section D)?
 
 ## Machine and cost
 
 - **GPU:** the standard run measured about **6,400 output tokens/s per H100** (bf16 weights, fp8 KV cache, no
-  speculative decoding). At about 8,300 tokens per thinking answer, 1,730 × 8 samples is about 115M tokens: **about 5 h
-  on one H100, about 2.5 h on two**. A 24 GB RTX 4090 did about 510 tokens/s, which would take 2.5–3 days, so don't.
-- **Disk:** about 30 GB for the model and data, plus about 500 MB of output.
+  speculative decoding). At about 8,300 tokens per thinking answer, 1,730 × 16 samples is about 230M tokens: **about
+  10 h on one H100, about 5 h on two** (half of it for the first 8 samples). A 24 GB RTX 4090 did about 510 tokens/s,
+  which would take 5–6 days, so don't.
+- **Disk:** about 30 GB for the model and data, plus about 1 GB of output.
 - **Software:** Python 3.12; `vllm==0.30.0` (the standard run used 0.26; both load Qwen3.5); `datasets`, `aiohttp`,
   `numpy`, `scipy`, `pillow`, `matplotlib`. `serve.sh` activates `/venv/vllm` if it exists, otherwise the current environment.
-- **Audit:** each case cost about 7k subagent tokens in the first pass and about 8k in the second. With maj@8 around
-  0.6–0.7 expect 500–700 vote losses: about 35–45 first-pass batches, about 20 review batches, about 6–8M tokens. Run
+- **Audit:** each case cost about 7k subagent tokens in the first pass and about 8k in the second. The audited set is
+  every question lost at maj@16 or maj@8; with accuracy around 0.6–0.7 expect 500–700 of them. That's about 35–45
+  first-pass batches, about 20 review batches, about 6–8M tokens. Run
   the subagents in waves of about 10.
 
 ## Steps
@@ -66,13 +73,16 @@ export HF_HOME=/workspace/.hf_home
 huggingface-cli download Qwen/Qwen3.5-9B          # about 19 GB; MMMU-Pro downloads on first use
 ```
 
-**1. Smoke test (about 10 min).** Six questions, 4,096-token cap, separate output file.
+**1. Smoke test (about 15 min).** Six questions, 4,096-token cap, separate output file, in the same two passes as the
+real run.
 ```bash
 ENV_FILE=serve_gpu0.env OUT=smoke_vision ./generate.sh 1 8 --limit 6 --max-tokens 4096
+ENV_FILE=serve_gpu0.env OUT=smoke_vision ./generate.sh 1 16 --limit 6 --max-tokens 4096
 python prep.py --vision ../qwen35_9b_cot_diversity/outputs/smoke_vision.jsonl --out outputs/smoke_questions.json
 ```
 Check:
-- 48 rows;
+- 96 rows: the second call logs `48 samples done, 48 to generate`;
+- `prep.py` prints a vision16 line;
 - every row has `"setting": "vision"`;
 - `text` starts with thinking and ends with `Answer: X` (or hit the cap);
 - no `[reject]` or `[error]` lines in the log;
@@ -80,34 +90,37 @@ Check:
 
 Then delete the smoke files (`../qwen35_9b_cot_diversity/outputs/smoke_vision*`, `outputs/smoke_questions.json`).
 
-**2. Generate.**
+**2. Generate, in two passes.** The first pass leaves a complete 8-sample set, the one compared with the standard
+run, even if the second pass is interrupted.
 ```bash
-./generate.sh 2 8        # two GPUs; ./generate.sh 1 8 for one. Re-run the same command to resume after any stop.
+./generate.sh 2 8        # samples 0-7 for every question (two GPUs; use 1 for one)
+./generate.sh 2 16       # adds samples 8-15. Re-run either command to resume after any stop.
 ```
 Watch `../qwen35_9b_cot_diversity/logs/vision_card_metrics.jsonl` (tokens/s) and the `[gen] ... eta` lines. When done:
-- 13,840 rows (1,730 × 8), none duplicated (the generator refuses duplicates);
+- 27,680 rows (1,730 × 16), none duplicated (the generator refuses duplicates);
 - cut-off share near the standard run's 0.2%;
 - no rejected prompts.
 
-Optional, if time allows: `./generate.sh 2 16` adds samples 8–15. maj@8 still uses samples 0–7; `prep.py` adds
-maj@16 / pass@16.
+If time runs out after the first pass, the analysis still works: `report.py` and `charts.py` fall back to maj@8 and
+say so.
 
 **3. Commit the generations.** GitHub refuses files over 100 MB, so split them into gzip shards of under 50 MB, named
 like the standard run's:
 ```bash
 cd ../qwen35_9b_cot_diversity
-split -n l/12 -d --additional-suffix=.jsonl outputs/vision_card.jsonl cots/vision_card.shard && gzip cots/vision_card.shard*.jsonl
-ls -la cots/vision_card.shard*   # each < 50 MB; adjust 12 if not
+split -n l/24 -d --additional-suffix=.jsonl outputs/vision_card.jsonl cots/vision_card.shard && gzip cots/vision_card.shard*.jsonl
+ls -la cots/vision_card.shard*   # each < 50 MB; raise 24 if not
 ```
 `prep.py` and `build_cases.py` read both `outputs/vision_card.jsonl` and `cots/vision_card*.jsonl.gz`, and refuse a
 sample present in both. So once the shards exist, move `outputs/vision_card.jsonl` out of the way.
 
-**4. Summarise.** `python prep.py`. The last line must say the standard-run votes agree with
-`outputs/card_failures_questions.json` on all shared questions. If they don't, the scoring has drifted from the
-standard analysis: stop and find out why.
+**4. Summarise.** `python prep.py` prints maj@8 for both settings and maj@16 for vision. Its last line must say the
+standard-run votes agree with `outputs/card_failures_questions.json` on all shared questions. If they don't, the
+scoring has drifted from the standard analysis: stop and find out why.
 
-**5. Build the cases.** `python build_cases.py` writes `audit/cases/batch_XX.json` (16 cases each),
-`audit/images/` and `audit/correct_samples.json`.
+**5. Build the cases.** `python build_cases.py` writes one case for every question lost at maj@16 or at maj@8, into
+`audit/cases/batch_XX.json` (16 cases each), along with `audit/images/` and `audit/correct_samples.json`. Each case
+carries all 16 answers, `lost_at`, and one losing sample's reasoning.
 
 **6. First pass.** For every batch, one `general-purpose` subagent with this prompt (absolute paths):
 > You are a first-pass auditor in a root-cause audit of a vision-language model's wrong answers. Read the instructions
