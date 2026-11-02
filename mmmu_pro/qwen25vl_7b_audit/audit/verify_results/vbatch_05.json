@@ -1,0 +1,145 @@
+[
+ {
+  "id": "test_Economics_190",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "what_the_image_shows": "The demand curve passes through (1.5, 6), (3, 3) and (6, 1.5), so P x Q = 9 everywhere: a unit-elastic rectangular hyperbola with constant turnover 9 (option H).",
+  "reason": "The model's visual statements are correct (a downward-sloping curve). It misquotes option B's text, but that plays no role. The error is that it never uses the plotted points and then picks the unit-elastic option with an impossible negative turnover (-9) over H. That is option-matching reasoning, not a misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Math_393",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.9,
+  "what_the_image_shows": "Chords AD and BC cross at E, with ray EA opposite ED and ray EC opposite EB, so angle AEC and angle BED are vertical angles.",
+  "reason": "The labelled C (triangle AEC ~ triangle BED by AA, using the vertical angles and the inscribed angles on arc CD) is true. But the added option E (angle AEC = angle BED) is also necessarily true as a pair of vertical angles, and no reading makes it false. The item has two correct answers, and the model's E is valid even though its justification (Inscribed Angle Theorem) is wrong.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Marketing_172",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "what_the_image_shows": "A monotonically decreasing, right-skewed density that starts at its maximum at x=0 and decays toward 0 by x=10: the standard exponential pdf figure.",
+  "reason": "The model's description of the curve is accurate (starts high, decreases, positive, asymptotic to the axis), so nothing was misread. It goes wrong on domain beliefs: it says the exponential is 'a straight line' and that it has 'a steeper decline', and so picks Gamma.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Art_Theory_8",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "what_the_image_shows": "Gericault's Raft of the Medusa: a dramatic shipwreck scene in a dark, muted brown and ochre palette, with strong chiaroscuro, a pyramidal composition and naturalistically sized figures.",
+  "reason": "Hierarchical scale is indeed absent, but so is 'depiction of everyday life' (a historical disaster, not genre). The model's 'use of vibrant colors' is also defensibly absent given the somber earth-tone palette, as are arguably 'abstract symbolism' and 'geometric patterns'. The augmented option list has several equally valid answers, so the label is not unique.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Math_16",
+  "review_type": "control",
+  "verdict": "refuted",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "what_the_image_shows": "The shaded region is the whole sector bounded by the two radii and the arc, filled right down to the vertex A. No chord is drawn and there is no unshaded triangle, so the area is (45/360)*16pi = 2pi (E).",
+  "reason": "The decisive step depends on a false claim about the figure. The model treats the shaded region as the sector minus 'the triangle formed within that sector' (a segment) and invents an 'isosceles right triangle' that is not drawn. With the shading read correctly, its own sector computation (2pi) already matches E. The later arbitrary pick of G is downstream of this misreading.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Agriculture_195",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "what_the_image_shows": "A brassica seedling with a strongly purple stem and petioles, purple-tinged leaf margins and veins, and a small fully purple leaf. Only one leaf is pale yellow-green.",
+  "reason": "The model describes only 'yellowish or pale' leaves and a 'uniform yellowing pattern'. The plant does not show uniform yellowing, and the model never registers the conspicuous purpling. That purpling is the textbook phosphorus sign, which a model that noticed it would very likely cite. 'Yellowish' is partly defensible for one leaf, so confidence is moderate.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_78",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "text",
+  "confidence": 0.5,
+  "what_the_image_shows": "Ten options in two columns. F ('most common type of intraocular neoplasm... distinguish it from melanoma') and H are multi-line right-column entries next to E and G. The section shows a large necrotic tumor with viable perivascular cuffs.",
+  "reason": "The model's numbered review covers A, B, C, D, E, G, I and J and skips F and H, so it never weighs the labelled option. It already leans toward metastasis (it picks 'metastatic' B), so reading F would plausibly have led it there. However, its contradictory necrosis statements and uncertain knowledge that metastasis is the most common intraocular tumor make this only a weak confirmation.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Music_5",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "what_the_image_shows": "A treble staff with no key signature and a single whole note in the second space (A) with no accidental. Only the caption mentions Gb major.",
+  "reason": "The model claims a Gb-major key signature and calls the note 'A♭'. The staff has neither a key signature nor a flat, so the note is A natural. Read correctly, its own reasoning (the supertonic is A♭) would give False.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Physics_384",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "what_the_image_shows": "Coins A and B on a rotating turntable with velocity arrows, B farther out and with a longer arrow, consistent with v = r*omega.",
+  "reason": "With v_B = 2 v_A, option I ('speed of B is twice that of A') and gold C ('speed of A is half that of B') are logically identical. Under an angular-speed reading, B and F would both be right instead. No reading makes C uniquely correct.",
+  "gold_defensible": false
+ },
+ {
+  "id": "validation_Accounting_3",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "what_the_image_shows": "Project A: -20,000 / 13,200 / 8,300 / 3,200. Project B: -24,000 / 14,100 / 9,800 / 7,600. At 15% the NPVs are about -142 for A and +668 for B.",
+  "reason": "All cash flows are transcribed correctly. The wrong choice comes from summation errors: the model's own terms give about -146 for A and +648 for B, but it reports +1,814 and +1,648, which reverses the ranking.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Electronics_137",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "what_the_image_shows": "Elements: 60 Ohm and j20 Ohm from V1 to ground, -j30 Ohm from V1 to V2, j30 Ohm from V2 to V3, -j20 Ohm and 60 Ohm from V3 to ground, 60 Ohm across the top from V1 to V3, and the 3+j4 A source into V2. In the tiny screenshot the Ohm signs look like 0s.",
+  "reason": "The model's equations use 600, 3100, 3300 and 1200 Ohm real resistances, put the source at node 1, and drop the top 60 Ohm resistor and the shunt reactances. That is a wholesale misreading of the circuit, and everything later inherits it. Confidence is reduced because its algebra also has independent sign and arithmetic slips and the response was truncated, so a correct reading would not guarantee option A.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Marketing_108",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.9,
+  "what_the_image_shows": "A uniform density of height 1/10 on [0,10], with the shaded rectangle running from x=2.5 to x=5.5 (width 3), giving probability 3/10.",
+  "reason": "The model states the shading runs 'from x = 3 to x = 5' (width 2), but its edges are clearly at the midpoints 2.5 and 5.5. Its method (width/10) is otherwise correct and would give D with the right width.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Computer_Science_14",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "what_the_image_shows": "Five points with a strong negative mpg-weight trend (about 29.5 and 26 near 1800 down to 13 near 3950) and a horizontal fit line at the mean, about 22.3.",
+  "reason": "A constant fit that ignores a clear trend is the textbook underfitting (high bias, low variance) case. No standard reading makes gold C ('low bias, low variance') correct for this figure, so the label is defective. The model's own I is also wrong, because it confuses data spread with model variance.",
+  "gold_defensible": false
+ }
+]

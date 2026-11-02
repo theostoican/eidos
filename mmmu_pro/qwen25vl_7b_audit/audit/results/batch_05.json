@@ -1,0 +1,178 @@
+[
+ {
+  "id": "test_Chemistry_233",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "Having read the table correctly, it swaps the electrodes (\"The anode reaction is Au3+(aq) + 3e- -> Au(s)\") and then invents a deposition reaction on Pt: \"At the cathode, the reduction of Cu2+(aq) occurs: Cu2+(aq) + 2e- -> Cu(s)\". The given copper couple is Cu2+/Cu+ (both aqueous), so the inert Pt anode, where Cu+ is oxidised to Cu2+, keeps the same mass.",
+  "misread_fact": "",
+  "visual_info_required": "The table's copper half-reaction is Cu2+(aq) + e- -> Cu+(aq), with no solid copper, and Pt sits as an inert electrode in the Cu+/Cu2+ beaker.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_195",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "decisive_error": "It describes the seedling only as \"The leaves appear yellowish or pale, which can indicate a deficiency in nitrogen\" and never mentions the obvious purple colour of the stem, petioles, veins and small leaf, which is the textbook sign of phosphorus deficiency.",
+  "misread_fact": "Model: leaves 'yellowish or pale' with uniform yellowing. Screenshot: a seedling with a strongly purple stem and petioles, purple-tinged veins and a fully purple small leaf. Only one leaf is pale yellow-green.",
+  "visual_info_required": "The purple/anthocyanin colouring of the stem, petioles and leaves, which points to phosphate deficiency.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Basic_Medical_Science_17",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.8,
+  "decisive_error": "It misidentifies what the labels point to: \"**D**: This is the phospholipid bilayer, which includes both the hydrophilic heads and the hydrophobic tails\" and \"**E**: This might represent cholesterol or another lipid component.\" It also maps label D to option letter D, whose text is 'A'; label D is option C.",
+  "misread_fact": "Model: D = the bilayer as a whole, E = cholesterol. Screenshot: E's leader line ends in the fatty-acid tail layer between the two rows of heads, which is the hydrophobic region. D points to a small black dot (a molecule embedded in the lower leaflet). A points to the phosphate heads, not a protein.",
+  "visual_info_required": "Which label's leader line points into the tail (interior) layer of the bilayer (E), and that label E is option E.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Accounting_11",
+  "root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "It reads the premiums ($5, $4) and strikes ($60, $55) correctly but writes \"max(0, K_put - S_exp) = max(0, 55 - 58) = 3\". The value is 0, which gives a maximum loss of 9 - 0 = $9 (F). It then maps its 6 to $7.50, claiming $6.50 is not among the options.",
+  "misread_fact": "",
+  "visual_info_required": "Call premium $5 at strike $60 and put premium $4 at strike $55, so the maximum loss is the total premium of $9 when the price ends between the strikes.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_92",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "decisive_error": "It rules out the gold option with \"Downy mildew (E) causes white or grayish downy growth on the underside of leaves, not the distortion seen\". It then picks red spider mites on the grounds that \"the most likely cause is the lychee rust mite itself\". It does not know that the velvety brown felt (erinum) made by the lychee erinose/rust mite is commonly mistaken for a downy-mildew-type fungal growth.",
+  "misread_fact": "",
+  "visual_info_required": "The curled, distorted young leaves covered in a dense brown velvety felt (erinum) that looks like a fungal downy growth.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Economics_182",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.9,
+  "decisive_error": "Off-by-one when indexing the marginal product: \"Marginal product of the third worker = Total production with 4 workers - Total production with 3 workers = 21 - 18 = 3 pots.\" The right calculation is 18 - 13 = 5, which makes A correct and leaves C ($140, not $260) as the only incorrect statement.",
+  "misread_fact": "",
+  "visual_info_required": "Total pots by number of workers: 0, 6, 13, 18, 21, 23, 22 for 0 to 6 workers.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Finance_38",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "It reads both tables correctly but treats after-tax dollar payoffs per share as percentage returns (\"Individuals: Low Payout: 15%, Medium Payout: 6.75%, High Payout: 15%\"). It never sets stock prices from the market values and investor holdings, with institutions as the marginal holders at 12%, so no option can match. The response then ran out of tokens.",
+  "misread_fact": "",
+  "visual_info_required": "Tax rates (Individuals 50% dividends / 15% capital gains, Corporations 5% / 35%, Institutions 0 / 0) and payouts (low $5 / $15, medium $5 / $5, high $30 / $0).",
+  "secondary_cause": "cut_off",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_23",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "It applies the wrong weld-design rule: \"S_allow = S_y/SF = 50 ksi/3 = 16.67 ksi\" (the plate tensile yield) and then \"The weld size is 3/8-inch in diameter... area of a circular weld\". A fillet weld is designed in shear on its throat area (0.707 x h x L, two 3 in welds) using the weld metal's shear strength. It then picks 12500 lb when its own result is 6001 lb.",
+  "misread_fact": "",
+  "visual_info_required": "Leg h = 0.375 in, two 3 in parallel fillet welds, E60 rods, plate Sy = 50 ksi, SF = 3 (also given in the text).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_123",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "The force bookkeeping ignores relative displacements: \"Force due to spring 2: k2 x2\" and \"External force: c1 y\", and it leaves out damper c2 on m1 and any coupling of m2 to x1. The correct forces are k2(x1-x2), c2(x1'-x2'), k1(x1-y) and c1(x1'-y'), so its derived equations match no option. The response was then cut off while listing options.",
+  "misread_fact": "",
+  "visual_info_required": "The base input y(t) connects to m1 through k1 and c1, and m1 connects to m2 through k2 and c2, in series.",
+  "secondary_cause": "cut_off",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Energy_and_Power_54",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "It uses an orifice/Bernoulli formula, \"Q = A sqrt(2 dP / rho)\", and ignores friction in the 12 m commercial-steel duct (Darcy-Weisbach with roughness and Reynolds number), even though that friction is the point of the problem. The result is about 1320 m^3/hr, mapped to C.",
+  "misread_fact": "",
+  "visual_info_required": "A 30 cm x 30 cm duct, 12 m long, between atmosphere and a room at 10 Pa vacuum (the same data as the text).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Manage_22",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "\"Halving the time for J from 4 days to 2 days would reduce the critical path by 2 days.\" It never checks the parallel near-critical path B-G-I-N-P (finishing at day 14.5 vs 15.5 via J-K-L-M). That path becomes critical, so halving the engine time saves only 1 day and the answer is 'None of the above'. It also leaves M out of its critical path, but that does not change the conclusion.",
+  "misread_fact": "",
+  "visual_info_required": "The activity durations and predecessors in the table, needed to compute all paths into R (M, O, P, Q).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Biology_132",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.65,
+  "decisive_error": "\"Structure 107 is located near the top right of the image, close to the spine. Observing the position and shape, it appears to be a small, pear-shaped organ.\" From this it settles on the suprarenal gland.",
+  "misread_fact": "Model: 107 is a small pear-shaped organ. Screenshot: 107's leader line ends on a cut, hollow tube passing through the diaphragm at the top of the field, beside the aorta. That is the oesophagus at the hiatus, not a solid gland.",
+  "visual_info_required": "That label 107 marks a transected tubular structure passing through the diaphragm (the oesophagus).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Clinical_Medicine_22",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "decisive_error": "\"Dermatofibromas and seborrheic keratoses are both benign conditions that can be present since childhood and do not change in size.\" With this it narrows to two options and drops nevocellular nevi, which it had itself described as 'present since birth and do not change significantly'. It had also said seborrheic keratoses are common in older individuals. It then claims a 'warty appearance' fits the image, which shows small flat uniform brown macules.",
+  "misread_fact": "",
+  "visual_info_required": "Several small, uniform, flat-to-slightly-raised brown macules scattered over the chest of a young man, typical of common melanocytic nevi.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Agriculture_4",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "decisive_error": "\"The roots appear dry and brittle, which suggests they might not be receiving enough moisture.\" It does not notice the looped, kinked taproot at the base of the root system, the classic sign of a pot-bound seedling.",
+  "misread_fact": "Model: roots are dry and brittle and nothing else is wrong with them. Screenshot: a washed bare-root seedling with healthy-looking fibrous roots whose main taproot curls into a closed loop at the bottom, as it does in a container.",
+  "visual_info_required": "The circled/J-hooked taproot at the bottom of the root system.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Physics_401",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "The figure shows a converging (positive) meniscus lens: thick in the middle, tapering to a point at the edges. Such a lens can form virtual, larger images (the model's A) as well as real, smaller ones (gold B) and others (C, D, E, H). The 'which are possible' question therefore has several correct options. The model's own reasoning has errors (\"virtual images are always inverted\"), but its chosen answer is physically valid.",
+  "misread_fact": "",
+  "visual_info_required": "That the meniscus lens is thicker at the centre than at the edges, which makes it converging.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Chemistry_147",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "decisive_error": "\"A stronger base has a higher pKa value... Since dimethylamine has a higher pKa (36), it is the stronger base (SB).\" It uses the N-H acidity pKa of (CH3)2NH as a basicity measure and compares the two reactants with each other. The right comparison is each species against its counterpart across the equilibrium: CH3OH (pKa 15.2) vs (CH3)2NH2+ (pKa about 10.7), so CH3OH is the weaker acid and (CH3)2NH the weaker base.",
+  "misread_fact": "",
+  "visual_info_required": "Species 1 = CH3OH and 2 = (CH3)2NH reacting to CH3O- and (CH3)2NH2+, and the option images (A) SA SB, (B) WB WA, (C) WA WB, (D) SB SA.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ }
+]

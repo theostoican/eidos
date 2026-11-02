@@ -1,0 +1,178 @@
+[
+ {
+  "id": "validation_Chemistry_17",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "decisive_error": "It judges meso-ness by a conformational feature: \"For a meso compound... the hydroxyl groups should be on opposite sides of the Newman projection\", instead of checking whether the two carbons have opposite configurations (a centrosymmetric/mirror-symmetric arrangement after rotation). Its side-by-side descriptions are also wrong (P is called same-side, Q and S opposite-side), and it then maps its own conclusion \"Q and S\" to option G (Q, R).",
+  "misread_fact": "",
+  "visual_info_required": "The positions of Me, OH and H on the front and back carbons of each Newman projection P-S, to test which ones correspond to the (R,S) meso isomer (P and R are centrosymmetric when the methyls are anti).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Pharmacy_11",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.75,
+  "decisive_error": "It states \"Wave A: The peaks are relatively low\" and \"Wave C: The peaks are the highest among the three waves\", whereas wave (A) has the largest peak-to-trough height and (C) the smallest.",
+  "misread_fact": "Model: A has low peaks, C the highest peaks; screenshot: wave (A) has the tallest oscillation (about 75 px peak-to-trough vs about 50 px for B and 40 px for C); C only has the highest frequency.",
+  "visual_info_required": "Compare the vertical peak-to-trough heights of the three drawn waves (A, B, C).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Public_Health_25",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.75,
+  "decisive_error": "It states \"True negatives (B) are the number of people who do not have the disease and tested negative\", but in the table B is the positive-test/without-disease cell; true negatives are D, so specificity is D/(B+D) (option H). It then also matched B/(B+D) to \"(G) B/(A-B)\", although B/(B+D) is option C.",
+  "misread_fact": "Model: cell B = without disease and tested negative; table: B = Positive row x Group without disease (false positives), D = Negative row x Group without disease (true negatives).",
+  "visual_info_required": "Which cell of the 2x2 table is negative test / without disease (D) and the without-disease column total (B+D).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_23",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "It ignores the WCB column and adds the leg lengths as if collinear, \"D_horizontal = AB + BC + CD + DE = 901.06 m\", then derives a bearing from \"tan(theta) = D_vertical / D_horizontal\"; the bearing and length of AE require resolving each leg into latitudes/departures (and slope lengths into horizontal ones). It finally picks E, which matches none of its own numbers.",
+  "misread_fact": "",
+  "visual_info_required": "The whole-circle bearings of each leg (70 30'00\", 0 00'00\", 154 12'00\", 90 00'00\"), the measured lengths (150.00, 200.50, 250.00, 400.56 m) and the remarks (rising 1 in 10 on AB, falling 1 in 30 on DE).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_414",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.5,
+  "decisive_error": "It lists \"207.976 amu with 24.1%\" and \"208.980 amu with 52.4%\", but the 24.1% nucleus is 82p+124n (mass about 206) and the 52.4% nucleus is 82p+126n (about 208). With the depicted compositions its own weighted average gives about 207.2, i.e. 207 amu.",
+  "misread_fact": "Model: the 24.1% and 52.4% isotopes have masses 207.976 and 208.980 amu; screenshot: 24.1% is 82p+/124n0 (mass number 206) and 52.4% is 82p+/126n0 (mass number 208).",
+  "visual_info_required": "The proton and neutron counts in each of the four nuclei and the percentage printed under each.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_130",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "decisive_error": "It identifies the image as \"The Virgin of the Rocks\" by Leonardo da Vinci with \"a soft, hazy effect in the background and figures\"; the screenshot shows a close-up Madonna embracing a curly-haired Child (rose on his body) with crisp linear contours and no rocky grotto, kneeling figures or angel, i.e. a Botticelli Madonna and Child.",
+  "misread_fact": "Model: Virgin of the Rocks with sfumato haze; screenshot: tight close-up of Madonna (red veil) and Child with sharp outlines and no landscape or grotto.",
+  "visual_info_required": "The composition and linear style of the painting (Botticelli's Madonna and Child close-up).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_78",
+  "root_cause": "perception",
+  "perception_kind": "text",
+  "confidence": 0.45,
+  "decisive_error": "Its option-by-option analysis covers only eight options, jumping from \"5. **Prognosis Due to Tumor Size**\" (E) to \"6. **Benign Retinal Lesion**\" (G), so option F (the most common intraocular neoplasm, i.e. metastasis, needing work-up to distinguish it from melanoma) and H are never considered. It leans toward metastasis but picks B. It also contradicts itself on necrosis (\"not evident here\" vs \"due to the presence of areas of necrosis\").",
+  "misread_fact": "Model: considers only options A, B, C, D, E, G, I, J; screenshot: ten options including F and H in the right column.",
+  "visual_info_required": "A low-power H&E section of a globe filled by a tumor with perivascular viable cuffs and necrosis in a 55-year-old, plus reading all ten options including F.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Math_16",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "It plans to \"calculate the area of the sector ... and subtract the area of the triangle formed within that sector\", treating the shaded region as a segment, although the shaded region is the whole 45-degree sector (area 2pi, which it computed and which is option E). It then calls the triangle \"an isosceles right triangle because angle A = 45\" and picks G (4pi) arbitrarily.",
+  "misread_fact": "",
+  "visual_info_required": "That the shaded region is the full sector bounded by two radii and the arc with central angle A = 45 degrees.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_History_207",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "The labelled answer J (\"Architects were influenced by Mesoamerican building styles\") cannot be illustrated by a Mesopotamian ziggurat built c. 4500 B.C.E., so the label looks defective. The model's own choice is also weak: its conclusion cites \"the use of monumental architecture to demonstrate power\" (option I) yet it answers D.",
+  "misread_fact": "",
+  "visual_info_required": "The caption 'Remains of the Ziggurat of Warka, present-day Iraq, originally built circa 4500 B.C.E.' and the photo of the monumental ziggurat.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Biology_22",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.45,
+  "decisive_error": "It reduces the pedigree to one path, \"Individual A has a daughter who is the mother of individual B\", and computes 1/2^2 = 1/4. It ignores that B's mother was fathered by A's own son (A mated with her son), which adds a second path A->son->daughter->B (1/8), for a total of 3/8.",
+  "misread_fact": "",
+  "visual_info_required": "That A mates with both the top-left male and her own son, that the daughter of A and the son is B's mother, and that B's father is A's first mate.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Marketing_14",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.9,
+  "decisive_error": "\"From the image, there are 2 sections that are yellow\" - the wheel has only one yellow section out of eight, so P(Y) = 1/8 = 0.125.",
+  "misread_fact": "Model: 2 yellow sections; screenshot: 1 yellow section (left, just below the horizontal), with 4 red, 2 blue and 1 green.",
+  "visual_info_required": "The number of yellow sections among the 8 equal sections of the wheel.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_123",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "\"The key of Gb major has 5 flats\" - Gb major has 6 flats (Bb Eb Ab Db Gb Cb). It also miscounts the options (A as 4 flats, C as 5, D as 3), whereas all four staves show six flats and the real question is correct flat placement for each clef.",
+  "misread_fact": "",
+  "visual_info_required": "The clef of each staff (treble, alto, tenor, bass) and the vertical positions and order of the six flats in A-D.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Finance_6",
+  "root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "decisive_error": "It sets up (15,900/5,000)^(1/15) - 1 correctly but evaluates \"3.18^(1/15) approx 1.024\"; the true value is about 1.080, i.e. 8%. It then picks 12% as the 'closest' option to its 2.4%.",
+  "misread_fact": "",
+  "visual_info_required": "Investment B's single amount ($15,900) and life (15 years) in the table.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Energy_and_Power_230",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "Having already computed Q4 = 0.0333 m^3/s and A4 = 0.002025pi m^2, it does not take V4 = Q4/A4 (about 5.24 m/s). Instead it introduces an invalid relation \"Q3/Q4 = (D3/D4)^2\" and applies it to the 20%/10% condition, then runs out of tokens; the scored letter D comes from the cut-off text.",
+  "misread_fact": "",
+  "visual_info_required": "The exit diameter D4 = 9 cm (with Q4 = 120 m^3/h from the text); the other diameters are not needed for V4.",
+  "secondary_cause": "cut_off",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Materials_16",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "It models axial shortening with a flexural formula, \"u = PL^2/(2EI)\", using moments of inertia, instead of delta = PL/(AE) for segment AB carrying 2P1 over A = 36 in^2. It also asserts \"the problem does not specify different cross-sectional areas\" right after listing the 6x6 and 10x10 sections. (The gold 50.4 kip additionally needs E = 4.20x10^3 ksi for high-strength concrete, which is not shown.)",
+  "misread_fact": "",
+  "visual_info_required": "Segment lengths (10 ft each), section a-a 6 in x 6 in for AB, section b-b 10 in x 10 in for BC, and the two P1 loads acting at A (axial force 2P1 in AB).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_262",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "decisive_error": "\"Leaf A: Appears healthy with no visible signs of disease\" - leaf A has a large brown, dead, water-soaked lesion on its lower part (the late-blight symptom). It also says leaf C has \"a dark brown lesion with a concentric ring pattern\" (C is a shriveled leaf with no rings) and E \"appears healthy\" (E has a brown necrotic margin). It then concludes C and D but answers option C (C and E).",
+  "misread_fact": "Model: leaf A healthy, C shows concentric-ring lesion, E healthy; screenshot: A has a large brown necrotic lesion, C is shriveled and curled with no ring pattern, E has a brown necrotic patch at its margin.",
+  "visual_info_required": "Which leaf shows the large irregular brown/dark water-soaked lesion typical of late blight (leaf A), as opposed to interveinal chlorosis (B) or other damage.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ }
+]

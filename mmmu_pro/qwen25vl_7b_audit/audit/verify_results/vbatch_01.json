@@ -1,0 +1,145 @@
+[
+ {
+  "id": "validation_Public_Health_25",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.7,
+  "what_the_image_shows": "In the 2x2 table, B is the Positive-row / Group-without-disease cell (false positives) and D is the Negative-row / Group-without-disease cell (true negatives), so specificity = D/(B+D) = option H.",
+  "reason": "The model explicitly says 'True negatives (B) are ... do not have the disease and tested negative', which the table contradicts (B is in the Positive row). It got the denominator B+D right, so reading D as the true-negative cell gives D/(B+D) = H directly. Its later mismatch of B/(B+D) to '(G) B/(A-B)' is a second, text-level misread, but the decisive error is still visual.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Math_19",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "The unlabelled spanning tree has 5 edges, matching e2,e3 (top path), e5 (middle), and e1,e6 (bottom path), so there are 5 fundamental cut sets. Of the options, only C has 5 sets that include the correct {e1,e8}, {e5,e7,e8} and {e6,e8}.",
+  "reason": "The model does name a wrong 4-edge 'tree' (e2,e4,e5,e7, which even contains the cycle e4-e5-e7), but that is not decisive. Its cut-set method is nonsense: it gives {e1,e8} for every tree edge, then picks a 3-set option even though it listed 4 tree edges. A correct tree would not plausibly lead its own procedure to C. Note: under the drawn figure, C's {e2,e4,e8} and {e3,e7} look like source typos for {e2,e4,e7} and {e3,e4,e7}. C is still the unique best match, so the label is defensible as the intended answer.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Art_121",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "what_the_image_shows": "A Russian icon of the Nativity of John the Baptist, with a red velum draped between the tops of two buildings, which is the standard icon convention for an interior scene.",
+  "reason": "The model calls the cloth 'over a doorway or opening' (loosely worded), but the question text itself says what the cloth is. The choice of E comes from a wrong iconographic convention ('transitions or boundaries'), not from a misread. The velum means 'inside a building'.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Math_56",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "The scatter plot rises from about $150k (1985) to about $350k (2005), roughly +$10k/yr, so extrapolating to 2015 gives about $450k.",
+  "reason": "The model's readings ($150k in 1985, $350k in 2005, upward trend) are correct. It then interpolates ('between these two values') instead of extrapolating, which is a pure reasoning error with no earlier misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_109",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "Gomori trichrome muscle with blue fibers and white interstitium, plus small dark red-purple granular clusters at the edges of and inside several fibers (consistent with nemaline rods). There are no rimmed vacuoles.",
+  "reason": "The model's description ('blue-stained fibers with some areas appearing lighter, possibly ... abnormal material') is vague but not contradicted by the image: the fibers are blue and there are lighter areas. The auditor's complaint is an omission, not a false statement. The failure is not recognising the purple aggregates as nemaline rods and separating them from IBM inclusions/rimmed vacuoles. That is histopathology pattern knowledge, and even if the model had noted 'purple inclusions' it could still have said IBM.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Psychology_6",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.5,
+  "what_the_image_shows": "Curve A is the steepest, steady straight line with irregularly spaced reinforcement dashes and no pauses (variable ratio). B is a stair-step (fixed ratio), C is a moderate steady line (variable interval), D is scalloped (fixed interval), and E is flat.",
+  "reason": "Under the remapping (option D = curve A), the model eliminates the correct curve with a false visual claim: 'a series of sharp increases followed by plateaus, similar to Option C'. Under the alternative letter-to-letter reading, it says curve A 'levels off'. Either way curve A is misdescribed. Read correctly, curve A meets all three of the model's own VR criteria (keeps rising, irregular spacing, no plateau). Doubt remains because curve C also meets them and the model wrongly expects VR 'jumps', so knowledge could still have failed it.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Art_Theory_17",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "what_the_image_shows": "Le Corbusier's Villa Savoye: white box on pilotis, horizontal ribbon window, curved roof-garden screen.",
+  "reason": "The model's visual description (clean lines, large windows, flat roof, concrete and glass) is accurate enough, with no misread that drives the error. It fails to identify the building or architect, dismisses 'a house is a machine for living' as unsupported, and picks Mies's 'less is more'.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Clinical_Medicine_147",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.5,
+  "what_the_image_shows": "A pale dental periapical radiograph of maxillary molars with faint, regular horizontal striations across its upper half (roller marks), visible even in the small screenshot.",
+  "reason": "The model explicitly says lines or streaks are 'not present' and that the image 'does not suggest any such issue' for dirty rollers, which the visible striations contradict. Having ruled out every artefact, it falls back on J and contradicts itself. Had it seen the lines, its choice would narrow to scratches vs dirty rollers, so the misread is decisive, although choosing G over H would still need knowledge.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Manage_126",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "what_the_image_shows": "There are three cartoons. Top-left (1): only the adult is masked and the child is distressed. Top-right (2): the adult is masked and is masking the child, which is the reconciliation. Bottom-right (3): the unmasked, woozy adult masks the child.",
+  "reason": "The perception errors are real (picture 1 called 'child masked first', and picture 2 missing the child's mask). But the answer '8' comes from an arbitrary option-to-picture mapping ('Option C (8) corresponds to Image 3'). By that same mapping, picture 2 would give option B (5), not G (2), so fixing perception would not plausibly reach the label. The mapping reasoning error is co-decisive and is what directly produces the chosen letter.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Energy_and_Power_54",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "what_the_image_shows": "Fig. P6.92 shows a room drawing air through a 30 cm x 30 cm x 12 m duct from p_atm. The given values match what the model used.",
+  "reason": "The model read every given value correctly (10 Pa, 0.3 x 0.3 m, 12 m, 20 C) but used an orifice-style Q = A*sqrt(2dP/rho) and ignored duct friction. White's textbook solution (dp = f(L/D) rho V^2/2, f about 0.019) gives about 1520 m^3/h. The error is method/reasoning, with no visual misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Computer_Science_226",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "what_the_image_shows": "Elmasri-Navathe UNIVERSITY ER diagram: diamond relationship types annotated on each participation line with (min,max) pairs such as (1,1), (0,N), (0,1) and (5,N).",
+  "reason": "The model reads the entities and the numeric pairs essentially correctly (it lists a few relationships incompletely, which is irrelevant). It misnames the (min,max) pairs as 'cardinality ratios' and then picks the generic 'relationship sets'. Not knowing that (min,max) notation means structural constraints is a knowledge gap, not a misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Psychology_233",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "text",
+  "confidence": 0.5,
+  "what_the_image_shows": "The last sentences of the long cursive passage ask which model fits 'a central group of infected people such as sex workers [that] transmits disease out to others but does not pass infection directly among themselves'. Panel B (Inverse Core Model) shows core nodes linked outward but not to each other.",
+  "reason": "The model restates the task as the adolescent 'no core group' finding and never mentions the sex-worker sentence that is actually asked about, so it misread or dropped the rendered question. Since Panel B is option B, reading the real question would plausibly lead to B via the 'inverse core' label. Some risk remains that it would pick Panel A ('central hub radiating outward'), and its final letter D (= Panel A) does not even match its intended Panel D, which shows extra option-mapping noise.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Literature_4",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "what_the_image_shows": "An illustration of a teenage boy lunging toward a large woman's purse on a city sidewalk (the Roger / Mrs. Jones scene from 'Thank You, Ma'am').",
+  "reason": "The model does not misread the screenshot. It asserts a hallucinated story fact ('the main character is a young girl named Emily') as a fact about the story, not the picture, and picks D over F, which it also called correct. The decisive error is missing or wrong literary knowledge.",
+  "gold_defensible": true
+ }
+]

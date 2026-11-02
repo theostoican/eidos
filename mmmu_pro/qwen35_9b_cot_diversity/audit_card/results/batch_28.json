@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Art_35",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "After correctly describing the right image (red-haired woman at a window facing brick buildings) the model declares it is \"unmistakably 'Early Sunday Morning' (1930) by Edward Hopper ... a real, famous painting\" - that painting contains no figure; the right image is an AI Hopper pastiche, while the left is Hopper's real 'Hotel Room', which the model fails to recognise and then rationalises as AI.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the left panel as Hopper's actual painting (Hotel Room) and the right panel's over-smooth, simplified Hopper-style rendering as the AI imitation.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_4",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "The model labels the pattern \"interveinal chlorosis ... veins remain green\" and picks mineral deficiency; the gold is 'None of the answers are correct', which cannot be established from the image alone (the leaves actually show a yellow centre with a sharp green margin, an atypical pattern whose true cause is not derivable).",
+  "misread_fact": "",
+  "visual_info_required": "The yellowing is a broad central zone with a sharply demarcated green leaf margin, not classic interveinal chlorosis.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Design_148",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "The model recognises a Central African/Fang wooden figure but assigns it the function of a \"power figure ... vessel for a spirit\" instead of knowing that Fang byeri figures are reliquary guardians, so it never links it to the Reliquary of Sainte-Foy; it later also drifts into calling it the Nukuoro deity.",
+  "misread_fact": "",
+  "visual_info_required": "Identify the sculpture as a Fang reliquary guardian figure (byeri) from its style: dark wood, bulbous limbs, clasped hands, crested coiffure.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_220",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "\"Graph C ... The data is spread out over the x-axis, similar to B ... definitely wider than A\" - in the image curve C occupies roughly the same horizontal extent as A, so 'A has less variation than B or C' is not clearly true while 'B has more variation than A or C' is; the model even concedes H is 'likely true' but prefers E.",
+  "misread_fact": "Model: C is clearly wider than A and comparable to B. Image: C spans about the same narrow range as A; only B is clearly the widest.",
+  "visual_info_required": "Compare the horizontal spread of the three curves: B is clearly the widest, A and C are both narrow.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_392",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "The model reads the table correctly, correctly finds line CD differs by exactly 180 deg so C and D are free and A and B are affected, then chooses G ('A and B have local attraction') over the gold C ('C and D are free'), noting C is a \"True statement, but doesn't answer 'where is the attraction?'\". Both options are true; G answers the question more directly.",
+  "misread_fact": "",
+  "visual_info_required": "Read the four F.B./B.B. pairs and see that only CD (240 deg 15' / 60 deg 15') differs by exactly 180 deg.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Agriculture_17",
+  "root_cause": "knowledge",
+  "confidence": 0.65,
+  "decisive_error": "The model describes the reddish-purple blotches on the peach leaves adequately but dismisses the gold cause: \"Powdery mildew appears as white powder. It doesn't typically cause deep reddening\" and settles on environmental stress; it lacks the fact that powdery mildew on peach foliage can present as red/purple blotching.",
+  "misread_fact": "",
+  "visual_info_required": "Irregular reddish-purple blotches on both leaf surfaces of peach leaves without obvious white mycelium.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Manage_64",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "The model interprets the caption 'breakthroughs come through lateral connections' as associative logic/creativity and rules out the gold: \"F. Ask for help: Not suggested by the image.\" The gold 'Ask for help' is a subjective reading of the cartoon (two diggers in separate vertical shafts meeting through a sideways tunnel) and is no better supported than D/G/H.",
+  "misread_fact": "",
+  "visual_info_required": "The cartoon shows two workers in separate vertical shafts breaking through sideways and meeting/shaking hands, with the caption about lateral connections.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Art_8",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "The model judges the left bouquet as a real photo (\"The petals look realistic ... a standard stock photo\") and the right as AI because of \"strange teal/blue streaks ... digital blur\" and \"plastic-like sheen\"; in fact the right image is an ordinary photo with a colourful out-of-focus background and natural petal detail, while the left has the over-smooth, uniform rosettes and blobby filler flowers typical of generation.",
+  "misread_fact": "Model: left petals/baby's breath are realistic and right petals are mushy/plastic with a nonsensical background. Image: right roses show natural irregular petal edges and veining with a plain blurred striped backdrop; left roses are uniformly smooth with indistinct filler flowers.",
+  "visual_info_required": "Compare fine texture: the right roses have natural irregular petals and real bokeh, the left roses are unnaturally smooth and uniform.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Public_Health_248",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "The model counts 11 cases active on 2010/3/1, asserting every one of lines 1-11 spans that date (e.g. \"Line 2: Start ~Jan 1, End ~Dec 1. Active March 1. YES\"); in the graph case 2 recovers in late February, before 3/1, so only 10 cases are prevalent (10/2528 = 0.40%).",
+  "misread_fact": "Model: case 2 lasts until ~Dec 1 (and 11 lines cross 3/1). Image: case 2's line ends with a recovery triangle just before the 2010/3/1 tick; 10 lines cross 3/1.",
+  "visual_info_required": "Count the duration lines that cross the 2010/3/1 vertical position (cases 1,3,4,5,6,7,8,9,10,11 = 10).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_28",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model sees both feedback paths (\"a feedback loop with transfer function H(s) = s+3 ... and potentially a unity feedback path\") but, finding the system Type 1, concludes e_ss = 0 and then invents a different plant (\"G(s) = 5/((s+1)(s+2)) ... H(s) = 1/(s+3)\") to hit an option, instead of computing e = R - C with the combined feedback (s+4): C/R(0) = 1/4, e = 50(1-0.25) = 37.5.",
+  "misread_fact": "",
+  "visual_info_required": "Read the block diagram: forward 5/[s(s+1)(s+2)] with two negative feedback paths, (s+3) and unity, into the same summing junction.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_503",
+  "root_cause": "knowledge",
+  "confidence": 0.65,
+  "decisive_error": "The model computes absorbed asphalt as a volume/mass per 100 of total mix (0.746 -> \"0.761%\") and then picks 0.74% saying \"It is common ... to report the absorbed asphalt volume as a percentage\"; the standard definition is P_ba = 100*Gb*(Gse-Gsb)/(Gse*Gsb) by weight of aggregate (~0.81-0.84%), i.e. its value divided by 0.936.",
+  "misread_fact": "",
+  "visual_info_required": "Read the specific gravities (1.02, 2.51, 2.74, 2.69) and mix percentages (6.40, 52.35, 33.45, 7.80) from the table.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_207",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "The model mislocates the supports: \"The supports are at A (x=0) and I (x=60). The central joint is J (x=30)\" with a bottom joint under D. In the figure A is directly below D (x=15) and I below F (x=45); with reactions there, moments about J give 40*15 - 20*30 = 0, so F_DE = 0.",
+  "misread_fact": "Model: supports A and I at the truss ends x=0 and x=60. Image: A is under D (x=15) and I is under F (x=45); B and H are the end joints at mid-height.",
+  "visual_info_required": "The joint layout: pin A beneath D, roller I beneath F, J beneath E, loads 20/40/20 at C, E, G, height 20 ft.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Clinical_Medicine_11",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "With no clinical vignette supplied, the model assumes a bilateral facial-nerve lesion (\"The question likely implies a Facial Nerve lesion\") and selects the whole anterior two-thirds (1, 2 and 3); the gold (2 and 3) presupposes a unilateral right-sided lesion that is stated nowhere in the question or image.",
+  "misread_fact": "",
+  "visual_info_required": "Region 1 (unlabelled arrow) is the left anterior tongue, 2 and 3 are the right anterior two-thirds, 4 the right posterior third.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Math_122",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model answers k = CD/BA (image length over pre-image length), which is mathematically equal to the scale factor just as the gold EC/EA is (from the grid both equal 2/5); it only failed to prefer the centre-distance ratio. Its coordinate readings (\"E ... (-1, 6)\") were wrong, which stopped it confirming the A->C correspondence, but the chosen ratio is still correct.",
+  "misread_fact": "",
+  "visual_info_required": "Read grid coordinates E(-2,6), C(0,4), D(-4,2), A(3,1), B(-7,-4) to see A maps to C and B to D with k = 2/5.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Biology_285",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "The model describes 104 as \"an elongated, tubular structure descending in the paravertebral gutter\" that \"extends quite a bit\" upward and places it medial to the sympathetic trunk, concluding thoracic duct; in the drawing 104 points to a thin nerve formed by oblique branches converging from the sympathetic chain just above the diaphragm, i.e. the greater splanchnic nerve.",
+  "misread_fact": "Model: 104 is a long vertical tubular vessel in the prevertebral plane. Image: 104 is a thin strand formed by several oblique branches leaving the sympathetic trunk and merging low on the vertebral bodies near the diaphragm.",
+  "visual_info_required": "See that the leader for 104 ends on the thin nerve formed by converging branches of the sympathetic trunk on the lower thoracic vertebrae.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_History_100",
+  "root_cause": "reasoning",
+  "confidence": 0.45,
+  "decisive_error": "The table is read correctly, but the model equates the highest peak daily mortality of one outbreak with \"Bubonic plague led to most deaths in plagues of the first millennium\" (an over-generalisation from three rows and from a rate to totals) and rejects H because \"the table does not explicitly mention Constantinople\", not using the context that the Justinian Plague figures refer to Constantinople.",
+  "misread_fact": "",
+  "visual_info_required": "Read the three rows: Justinian Plague, 541-42 C.E., 5,000-10,000 per day, bubonic plague, versus lower rates for the smallpox/measles plagues.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ }
+]

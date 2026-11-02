@@ -1,0 +1,145 @@
+[
+ {
+  "id": "validation_Art_Theory_12",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "A Persian Shahnama manuscript page: a crowned rider in a wooded landscape between text panels, with the background trees and hills softening and receding to suggest depth.",
+  "reason": "The model makes no checkable false visual claim. Its rejections ('transition not smooth enough', 'lines are not converging') are subjective style judgments, and it then picks linear perspective against its own observation. The failure is not knowing the art-historical attribution (atmospheric perspective as the Western borrowing), plus inconsistent option choice.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_History_34",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "what_the_image_shows": "Timeline: 1419 Prince Henry/Portuguese exploration, 1492 Columbus, 1520 Magellan, 1602 Dutch East India Co.",
+  "reason": "The flagged defect is real. B is correct, but D (Dias 1488, Columbus 1492, Magellan 1520) and F (Constantinople 1453, Columbus 1492, Charles I 1649) are also correctly ordered, so B is correct only under a 'timeline events only' reading. The model's G, however, is wrong under every reading: it read the timeline correctly, noted that Dias came before Magellan, then put Dias last and picked an option without Columbus. The first pass's root cause, reasoning, therefore stands.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Design_168",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "what_the_image_shows": "A sleeveless lace dress whose bodice has curved vertical seams running from the armholes over the bust to the waist (princess seams), with no visible double topstitching of a flat-fell seam.",
+  "reason": "The model does say 'Princess Seam ... is not visible on the dress' and 'Flat-Fell Seam ... is visible on the dress', and both are false for the screenshot (the seams are faint but present). Its own definition of a princess seam (creates a fitted look) would lead it to H if it registered the seams. A knowledge-of-terminology alternative cannot be ruled out because the reasoning is formulaic, so confidence is moderate.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Pharmacy_11",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.8,
+  "what_the_image_shows": "Wave (A) has the tallest peak-to-trough height with the longest wavelength; (B) and (C) are visibly shorter, and (C) only has the highest frequency.",
+  "reason": "The model defines amplitude correctly as peak height but states that A's peaks are 'relatively low' and C's are 'the highest', which the figure contradicts. With heights read correctly, its own criterion gives A.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Energy_and_Power_101",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.9,
+  "what_the_image_shows": "Two concentric circles, with inner radius r1 for surface 1 and outer radius r2 for surface 2.",
+  "reason": "The model reads r1 = 5 cm and F21 = 0.6 correctly but uses a nonexistent formula, F21 = 4πr1²/(r2²−r1²), instead of F21 = A1/A2 = (r1/r2)², which gives r2 = 5/√0.6 ≈ 6.45 cm. There is no misreading upstream.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Basic_Medical_Science_24",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.7,
+  "what_the_image_shows": "A posterior view of the brain with the cerebellum in the lower half; the arrow points into the medial occipital cortex just above the cerebellum, beside the longitudinal fissure.",
+  "reason": "The model locates the arrow on the 'parietal lobe', but the view and the arrow put it at the medial occipital lobe. The model's own vessel list says 'PCA supplies the occipital lobe', so with a correct localization it would pick E.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Chemistry_17",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "P is fully anti (Me/Me, OH/OH, H/H anti, centrosymmetric, so meso); R is P with the back carbon rotated 120° (meso); Q and S have the front carbon's H and OH swapped (chiral).",
+  "reason": "The model does misread positions: it calls P's anti OHs 'same side' and Q's two right-hand OHs 'opposite sides'. But these misreads are not decisive. Its criterion (meso means the OHs are on opposite sides) can never select R, whose OHs are both on the left, so even a correct reading would give P plus possibly S, not P, R. The decisive error is the wrong conformational criterion for meso, with an option-mapping slip (Q,S to G) on top.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Computer_Science_10",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "Rows: [∞,3,1,15,1,9], [3,∞,3,13,∞,8], [1,3,∞,1,1,2], [15,13,1,∞,18,∞], [1,∞,1,18,∞,2], [9,8,2,∞,2,∞]. The MST is 1+1+1+2+3 = 8.",
+  "reason": "Conditions (a) and (b) hold: the model misreads almost every row, e.g. (0,1)=1, (0,2)=15, (4,2)=18. Condition (c) fails. On its own misread values it picks (4,2)=18 over the listed (4,5)=2, re-adds vertices already in the tree, builds a 6-edge 'tree', sums it to 33, and then answers 18, which is not even the option closest to 33. That algorithm and answer selection would not plausibly reach 8 even from a correctly read matrix.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Biology_132",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "what_the_image_shows": "Label 107's leader line ends on a hollow, cut tubular structure looping through the diaphragm at the top of the field, medial to the left kidney: the oesophagus at the hiatus. The adrenal region is nearer label 108.",
+  "reason": "The model describes 107 as 'a small, pear-shaped organ', which misses the obvious open lumen of a cut tube, and from that settles on a solid gland (suprarenal). Seeing it as a cut tube passing through the diaphragm would make oesophagus the natural pick. Recognizing it also takes anatomical knowledge, so confidence is moderate.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Architecture_and_Engineering_442",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "what_the_image_shows": "Frame with pin A, joint B 3 m right of and 4 m above A (AB is a 5 m diagonal), horizontal BC 4 m to roller C, and 60 kN down at B.",
+  "reason": "My own virtual-work check: Cy = 25.71 kN; with a unit horizontal load at C, cy = 4/7. The bending integrals total 705.3 kN·m³, which with the stated EI = 200 GPa × 200e6 mm⁴ = 40,000 kN·m² gives about 17.6 mm, or about 16.2 mm with axial terms at A = 500 mm². No option is near either value. The label 44.1 mm equals 705.3/16,000, i.e. I = 80e6 mm⁴, so it cannot be derived from the given data. The item is defective; the model's own reasoning (cantilever formula, then an asserted 42.1 mm) is invalid too, but it could not have reached the label legitimately.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Geography_301",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "what_the_image_shows": "The horizontal arrow starts at the 30° label and runs along that parallel; the vertical arrow runs up the meridian labelled 90°. They meet on the US Gulf coast at 30° N, 90° W.",
+  "reason": "The model places the point 'above the 30° N line but below 40° N' and 'west of 90° W', but the arrows lie exactly on the 30° parallel and the 90° meridian. With the correct reading, option F matches exactly.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_History_5",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.9,
+  "what_the_image_shows": "Table of EU accession dates: the founders in 1957, western and southern states 1973-1995, and the former Eastern Bloc states (Poland, Hungary, Czech Republic, Baltics, etc.) in 2004-2007.",
+  "reason": "The standard explanation, and the one the 2004/2007 accession dates point to, is Soviet control until the end of the Cold War (F), which the model chose. 'Agrarian populations supporting protectionism' (B) has no standard reading that makes it the best answer, so the label appears wrong.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Marketing_2",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "what_the_image_shows": "Expected frequencies are 125.2, 224.4, 10 and 40.4; observed are 140, 238, 2 and 20.",
+  "reason": "All values are read correctly and the terms are right (1.75, 0.82, 6.4, about 10.30), but the model writes their sum as 23.27 instead of about 19.27. The only label slip, 'From Table 11.56' for the observed counts, did not change any value.",
+  "gold_defensible": true
+ }
+]

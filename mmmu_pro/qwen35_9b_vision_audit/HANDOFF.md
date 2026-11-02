@@ -1,0 +1,163 @@
+# Handoff: why Qwen3.5-9B fails on MMMU-Pro **vision**, and what majority voting can and cannot fix
+
+**For:** the next Claude agent, on a machine with H100s (or other ≥80 GB GPUs). Everything needed is in this repo.
+**Owner:** Theo Stoican. Ask before spending money or pushing.
+
+## The task in one paragraph
+
+Generate 8 thinking samples from Qwen3.5-9B for **all 1,730 questions of MMMU-Pro's vision setting**: one screenshot
+holding question, options and figure, with the official `cot.vision` prompt. Use **the same model-card sampling as the
+existing standard-setting run**. Then audit every question the 8-sample vote gets wrong with the same two-pass
+Claude-subagent audit used before, and write `RESULT.md` and charts. The result is a question-by-question comparison of
+the same model on the same questions with typed text vs a screenshot, and a root-cause breakdown of what the vote loses.
+
+## What already exists (read these first)
+
+| what | where |
+|---|---|
+| Standard-setting run, same model and sampling (1,729 questions × 8) | `../qwen35_9b_cot_diversity/cots/card_t10.shard*.jsonl.gz` |
+| Its audit of all 464 vote failures (two passes) | `../qwen35_9b_cot_diversity/outputs/RESULT_CARD_FAILURES_AUDIT.md`, labels in `../qwen35_9b_cot_diversity/audit_card/final_labels.json`, instructions in `audit_card/*.md` |
+| The same method on Qwen2.5-VL-7B, vision setting, 200 questions, greedy + 8 samples | `../qwen25vl_7b_audit/RESULT.md`, `RESULT_MAJ8.md`, `charts/` |
+| The generator (vision support added in this PR) | `../qwen35_9b_cot_diversity/cot_gen_stream.py --setting vision` (prompt code in `cot_gen.py`) |
+
+Findings so far that this run should confirm or refute on a strong thinking model:
+- **9B, standard setting:**
+  - maj@8 0.732.
+  - The 464 vote failures split as perception 28%, knowledge 27%, reasoning 17%, ambiguous label 28%.
+  - Perception failures were often outvoted: the correct answer was sampled in 62% of them.
+- **7B, vision setting:**
+  - maj@8 0.393 vs pass@8 0.685.
+  - Perception errors are systematic: in 74% of perception vote losses one wrong answer got at least 5 of 8 votes, against 31% for reasoning losses.
+  - Almost all of the 7B's perception errors were in the figure (31 of 33), not the rendered text.
+
+## Questions to answer (decided before seeing the data)
+
+1. **Accuracy:** vision vs standard for the same model on the same questions: pass@1, maj@8, pass@8, with paired
+   question-bootstrap CIs (`report.py` section A).
+2. **Root causes of the vision vote losses:** perception, knowledge, reasoning, calculation, ambiguous label, and
+   cut-off. For perception, split figure vs rendered text (section D).
+3. **Questions lost only in the vision setting** (the standard vote was right): is the cause mostly *text*
+   perception, i.e. reading the screenshot (section F)?
+4. **Concentration:** are perception losses concentrated (one dominant wrong reading) more than reasoning losses, as for
+   the 7B? This is the case where more samples can't help (section E, chart 2).
+5. **Does a correct sample read the image differently?** On outvoted perception losses, does a correct sample read the
+   decisive fact differently and correctly (section G, as in the standard audit's section D)?
+
+## Machine and cost
+
+- **GPU:** the standard run measured about **6,400 output tokens/s per H100** (bf16 weights, fp8 KV cache, no
+  speculative decoding). At about 8,300 tokens per thinking answer, 1,730 × 8 samples is about 115M tokens: **about 5 h
+  on one H100, about 2.5 h on two**. A 24 GB RTX 4090 did about 510 tokens/s, which would take 2.5–3 days, so don't.
+- **Disk:** about 30 GB for the model and data, plus about 500 MB of output.
+- **Software:** Python 3.12; `vllm==0.30.0` (the standard run used 0.26; both load Qwen3.5); `datasets`, `aiohttp`,
+  `numpy`, `scipy`, `pillow`, `matplotlib`. `serve.sh` activates `/venv/vllm` if it exists, otherwise the current environment.
+- **Audit:** each case cost about 7k subagent tokens in the first pass and about 8k in the second. With maj@8 around
+  0.6–0.7 expect 500–700 vote losses: about 35–45 first-pass batches, about 20 review batches, about 6–8M tokens. Run
+  the subagents in waves of about 10.
+
+## Steps
+
+All commands run from `mmmu_pro/qwen35_9b_vision_audit/` unless stated otherwise.
+
+**0. Setup.**
+```bash
+pip install vllm==0.30.0 datasets aiohttp numpy scipy pillow matplotlib
+export HF_HOME=/workspace/.hf_home
+huggingface-cli download Qwen/Qwen3.5-9B          # about 19 GB; MMMU-Pro downloads on first use
+```
+
+**1. Smoke test (about 10 min).** Six questions, 4,096-token cap, separate output file.
+```bash
+ENV_FILE=serve_gpu0.env OUT=smoke_vision ./generate.sh 1 8 --limit 6 --max-tokens 4096
+python prep.py --vision ../qwen35_9b_cot_diversity/outputs/smoke_vision.jsonl --out outputs/smoke_questions.json
+```
+Check:
+- 48 rows;
+- every row has `"setting": "vision"`;
+- `text` starts with thinking and ends with `Answer: X` (or hit the cap);
+- no `[reject]` or `[error]` lines in the log;
+- the engine log has no `--reasoning-parser`.
+
+Then delete the smoke files (`../qwen35_9b_cot_diversity/outputs/smoke_vision*`, `outputs/smoke_questions.json`).
+
+**2. Generate.**
+```bash
+./generate.sh 2 8        # two GPUs; ./generate.sh 1 8 for one. Re-run the same command to resume after any stop.
+```
+Watch `../qwen35_9b_cot_diversity/logs/vision_card_metrics.jsonl` (tokens/s) and the `[gen] ... eta` lines. When done:
+- 13,840 rows (1,730 × 8), none duplicated (the generator refuses duplicates);
+- cut-off share near the standard run's 0.2%;
+- no rejected prompts.
+
+Optional, if time allows: `./generate.sh 2 16` adds samples 8–15. maj@8 still uses samples 0–7; `prep.py` adds
+maj@16 / pass@16.
+
+**3. Commit the generations.** GitHub refuses files over 100 MB, so split them into gzip shards of under 50 MB, named
+like the standard run's:
+```bash
+cd ../qwen35_9b_cot_diversity
+split -n l/12 -d --additional-suffix=.jsonl outputs/vision_card.jsonl cots/vision_card.shard && gzip cots/vision_card.shard*.jsonl
+ls -la cots/vision_card.shard*   # each < 50 MB; adjust 12 if not
+```
+`prep.py` and `build_cases.py` read both `outputs/vision_card.jsonl` and `cots/vision_card*.jsonl.gz`, and refuse a
+sample present in both. So once the shards exist, move `outputs/vision_card.jsonl` out of the way.
+
+**4. Summarise.** `python prep.py`. The last line must say the standard-run votes agree with
+`outputs/card_failures_questions.json` on all shared questions. If they don't, the scoring has drifted from the
+standard analysis: stop and find out why.
+
+**5. Build the cases.** `python build_cases.py` writes `audit/cases/batch_XX.json` (16 cases each),
+`audit/images/` and `audit/correct_samples.json`.
+
+**6. First pass.** For every batch, one `general-purpose` subagent with this prompt (absolute paths):
+> You are a first-pass auditor in a root-cause audit of a vision-language model's wrong answers. Read the instructions
+> at `<ABS>/audit/INSTRUCTIONS.md` and follow them exactly. Your case file: `<ABS>/audit/cases/batch_XX.json`. Write your
+> output (a JSON list, one object per case, same order, every case) to: `<ABS>/audit/results/batch_XX.json`. Open every
+> case's screenshot and reference images with the Read tool before judging it. Do not read any other file, do not write
+> any other file, and do not run inference or scripts other than what you need to write and validate your JSON. When
+> finished, reply with only a one-line count per root_cause.
+
+Then run `python audit/assemble.py`.
+- **Missing results or id mismatches:** re-run that batch.
+- **Quote-check flags:** mostly LaTeX rewritten as plain text, or text between two quotes, so they are harmless. Check
+  that no flagged quote occurs in *another* case's trace, which would mean contamination; if one does, re-run that
+  batch.
+
+**7. Second pass.** Run `python build_verify.py`. It selects every perception call, every ambiguous or
+label-questionable call, and 40 random controls, and attaches a correct sample to outvoted cases. Then one subagent per
+`audit/verify_cases/vbatch_XX.json`:
+> You are an adversarial second reviewer in a root-cause audit of a vision-language model's wrong answers. Read the
+> instructions at `<ABS>/audit/VERIFY_INSTRUCTIONS.md` and follow them exactly. Your case file:
+> `<ABS>/audit/verify_cases/vbatch_XX.json`. Write your output (a JSON list, one object per case, same order, every case)
+> to: `<ABS>/audit/verify_results/vbatch_XX.json`. Open every case's screenshot and reference images with the Read tool
+> yourself before weighing the first auditor's argument. Do not read any other file, do not write any other file, and do
+> not run scripts other than what you need to validate your JSON. When finished, reply with only: counts of confirmed /
+> refuted per review_type.
+
+Reviewers sometimes skip a case. `python build_verify.py --missing` writes new batches holding only the cases that came
+back without a result; review those the same way. `report.py` warns while any are missing.
+
+**8. Report.** Run `python report.py`, then `python charts.py`. Open every PNG and look for overlaps and clipped
+labels. Spot-check at least two confirmed perception cases yourself against their screenshots, and say so in the
+summary.
+
+**9. Deliver.** Commit `RESULT.md`, `charts/`, `audit/` (without `audit/images/`, already in `.gitignore`),
+`outputs/questions.json` and the generation shards on a new branch. Push and give the owner the compare link; the
+owner's token can push but not open PRs.
+
+## Pitfalls (each one cost time before)
+
+- **Waiting on a process:** never `pkill -f` or `pgrep -f` a pattern that also matches your own shell command. Wait on a
+  PID with `kill -0`.
+- **Scripts that start vLLM** need an `if __name__ == "__main__":` guard, or the engine's spawned process re-runs the
+  script.
+- **The server must run without `--reasoning-parser`.** The generator aborts if the server splits the thinking out.
+- **Don't change any sampling flag in `generate.sh`.** The comparison with the standard run depends on identical
+  sampling. The resume guard refuses to mix configs, and the vision rows carry `"setting": "vision"` in their
+  `sampling_cfg`.
+- **The judge is never the model under test.** The original 7B notebook let the model judge itself, and that recovered
+  under half the real perception errors.
+- **Wrong answers, not test failures:** a sample counts as an answer only if it finished (`finish_reason == "stop"`);
+  cut-off samples are spoiled ballots, wrong for pass@1 and absent from the vote.
+- **Report noise honestly:** with 8 samples, group counts move by a few percent between two independent runs (for the
+  7B, up to 10 of 200 questions).

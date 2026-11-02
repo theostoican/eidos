@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_Art_79",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "Model describes the sitter's visible features correctly (red curly hair, blue gown, white ruffles) but asserts 'This is a portrait of Marie Spartali Stillman ... by John Collier', a fabricated attribution; it never considers Emilie Barrington.",
+    "misread_fact": "",
+    "visual_info_required": "The portrait must be recognised as the specific painting of Emilie Barrington (no text in the image identifies her).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Physics_20",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "Model fixes the x-intercept at 4: 'The line appears to start exactly at x = 4. So, f0 = 4 x 10^14 Hz', then computes h*f0 = 1.66 -> 1.7 eV.",
+    "misread_fact": "Model: line meets the frequency axis at 4 (x10^14 Hz). Image: the line meets the axis clearly left of the 4 tick, at about 3.6-3.7, giving h*f0 ~ 1.5 eV.",
+    "visual_info_required": "The threshold frequency (x-intercept of the line, ~3.6e14 Hz) or equivalently the extrapolated y-intercept.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Music_74",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "Model knows cello tuning should appear in bass clef as ledger C2, bottom-line G, middle-line D, top-line A, but assigns that pattern to image 4 ('Note 1: Ledger line... Note 2: Bottom line... Note 4: Top line') and calls image 3 a 'C-clef'.",
+    "misread_fact": "Model: image 3 has a C-clef with notes on ledger/2nd space/3rd space/top line; image 4 has notes on ledger, bottom, middle and top lines. Image: image 3 is a bass clef with notes on the 2nd ledger line below, bottom line, middle line, top line (C-G-D-A); image 4 is a bass clef with notes on one ledger line and in spaces (E-A-D-G, double bass).",
+    "visual_info_required": "The clef of each image and the exact line/space position of each of the four notes.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Agriculture_12",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "The question text asks for the rings of muscle at the stomach's entrance/exit (sphincter muscles, option H), which the model answered; the gold 'Cholera' only fits the image (a curved flagellated bacterium), so text and label conflict.",
+    "misread_fact": "",
+    "visual_info_required": "The image shows a comma-shaped bacterium with a single polar flagellum (Vibrio cholerae), which is what the gold label matches.",
+    "secondary_cause": "perception",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Manage_6",
+    "root_cause": "knowledge",
+    "confidence": 0.45,
+    "decisive_error": "Model infers from the cartoon that 'the most prominent difference illustrated is speed' and picks 'speed dependent'; the intended textbook contrast (hare brain analytical vs tortoise mind synthetic) is not known to it and is not derivable from the picture.",
+    "misread_fact": "",
+    "visual_info_required": "Only that the figure is the hare-and-tortoise illustration (Figure 2.3); the answer depends on the source text's concept, not on visual detail.",
+    "secondary_cause": "ambiguous",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Agriculture_5",
+    "root_cause": "reasoning",
+    "confidence": 0.6,
+    "decisive_error": "Model correctly recalls the taxonomy 'Cultural, Mechanical, Biological, Chemical (often subdivided into natural/botanical and synthetic)' but then rejects Chemical as 'too broad if Natural is an option' and picks Natural.",
+    "misread_fact": "",
+    "visual_info_required": "The bottle label 'Neem Oil Extract' (insecticide/fungicide/miticide), i.e. a botanical pesticide applied as a chemical control.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Literature_60",
+    "root_cause": "knowledge",
+    "confidence": 0.8,
+    "decisive_error": "Model dismisses the correct term: 'Beast Tale (Not a standard broad category like the others)' and asserts that 'folktales featuring talking animals' is 'the standard definition for a Fable'.",
+    "misread_fact": "",
+    "visual_info_required": "Only the book cover title 'Goldilocks and the Three Bears', confirming the example; the answer rests on the folktale-type definition.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_12",
+    "root_cause": "perception",
+    "confidence": 0.5,
+    "decisive_error": "Model identifies the section as cerebellar: 'This looks like a classic tangential section of the Dentate Nucleus' with 'vacuolated or spongiform' change, and then answers by naming the depicted structure instead of the brainstem site sharing its pathology.",
+    "misread_fact": "Model: lobulated dentate nucleus of the cerebellum with spongiform vacuoles. Image: a low-power H&E section with the rolled/curled architecture of the hippocampal formation (dentate gyrus/Ammon's horn, subiculum); no vacuolation is resolvable at this magnification.",
+    "visual_info_required": "Recognise the low-power section as hippocampus/subiculum, so the paired brainstem site (pontosubicular necrosis -> basis pontis) can be recalled.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_History_87",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "Model correctly identifies the fall of Constantinople and states both D and H are true, then chooses D because it 'is a more immediate and direct physical consequence'; D is a historically valid consequence, so the single-answer key is contestable.",
+    "misread_fact": "",
+    "visual_info_required": "The image must be recognised as a depiction of the siege/fall of Constantinople.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Manage_12",
+    "root_cause": "reasoning",
+    "confidence": 0.65,
+    "decisive_error": "After reading the chart correctly (our candidates ~59% white, ~6% African-American, ~27% Hispanic/Other), the model hedges: 'Is it certain? No, because of potential confounding variables... Therefore, E is better than F', choosing Likely instead of Yes.",
+    "misread_fact": "",
+    "visual_info_required": "The bar chart values showing 'our candidates' lost every minority group by wide margins and won only among white voters.",
+    "secondary_cause": "ambiguous",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Accounting_5",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "Model reads the table correctly and computes the correct weighted-average conversion EUs (245,000; 261,000; 283,370; 295,900); none of the ~130k options matches any of them, so it reverse-engineers a 'sum / 8' fit to pick A. The option set/gold does not correspond to the data shown.",
+    "misread_fact": "",
+    "visual_info_required": "The table values: beginning WIP, units started, units transferred out and ending conversion % for each quarter.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Music_14",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "Model places the lower note inside the staff: 'The lower note is in the second space from the bottom. That's an A', giving A-F# (a simple major 6th) and then forcing 'compound major 6th'.",
+    "misread_fact": "Model: lower note is A4 in the second space. Image: the lower whole note hangs just below the bottom line (D4), and the upper note is on the top line (F#5 with the key signature), a compound major 3rd.",
+    "visual_info_required": "The staff positions of the two notes (D below the bottom line, F on the top line) and the F-sharp key signature.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Art_113",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "Model describes the portrait accurately but invents an attribution: 'there is a painting by David Gauld titled \"Louis\" (c. 1894-1900)', dismissing James Irvine as 'known for landscapes/flowers'.",
+    "misread_fact": "",
+    "visual_info_required": "The painting must be recognised as the specific oil sketch of Louis Black (bearded man, checked neckerchief, waistcoat); no signature is legible.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Clinical_Medicine_5",
+    "root_cause": "perception",
+    "confidence": 0.5,
+    "decisive_error": "Model describes the cluster as a single branching stone on the left: 'It has a branching, coral-like appearance... classic for a staghorn calculus' in 'the left kidney', and rules out gallstones as 'wrong side'.",
+    "misread_fact": "Model: one branching staghorn calculus in the left renal fossa. Image: a tight cluster of several separate faceted stones with dense rims and lucent centres, lying lateral to the spine on the image-left (patient's right) side - the appearance of gallstones.",
+    "visual_info_required": "The morphology (multiple discrete faceted, rim-calcified stones packed together) and the side/position relative to the spine.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Agriculture_42",
+    "root_cause": "knowledge",
+    "confidence": 0.55,
+    "decisive_error": "Model first notes 'a distinct band of necrosis running along the midrib' but holds that nitrogen deficiency is 'a uniform pale green/yellowing, not a distinct central band', and assigns tip die-back to potassium 'marginal scorching'; the midrib V-shaped die-back from the tip is the classic nitrogen sign.",
+    "misread_fact": "",
+    "visual_info_required": "The necrosis runs from the leaf tip back along the midrib in a V/wedge while the leaf margins stay green.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Mechanical_Engineering_58",
+    "root_cause": "reasoning",
+    "confidence": 0.45,
+    "decisive_error": "Model sets up energy balance and spring rate correctly (N ~ 34.7-35) but decides the 10% clash allowance has no effect: 'the full working deflection x=150 mm is used', never applying the ~10% factor that takes the result to ~38.",
+    "misread_fact": "",
+    "visual_info_required": "Essentially only the 150 mm working deflection labelled in the figure (also given in the text).",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  }
+]

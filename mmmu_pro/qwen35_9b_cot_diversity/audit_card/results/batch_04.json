@@ -1,0 +1,162 @@
+[
+ {
+  "id": "validation_Finance_21",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "Readings and arithmetic are right, but the model decides that 'IBM stock ... stocks are generally considered liquid assets' and finally builds liquid assets as Cash+Checking+Savings+IBM stock = $6,500 (dropping money-market funds) to hit option E, instead of the textbook cash/checking/savings set ($4,500 - $2,400 = $2,100) which it had computed and rejected.",
+  "misread_fact": "",
+  "visual_info_required": "The dollar amounts and labels of each asset/liability line in the table.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Music_18",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "'Top note: Top space. That is an E' and 'The note with the sharp is on the second line. That would be a G#' - both note positions and the accidental are misread, giving E/G# and a G-sharp-minor answer.",
+  "misread_fact": "Model: upper note in the top space (E5) and lower note on the 2nd line with a sharp (G#). Image: upper whole note sits on/above the top line (F5/G5 region), lower whole note is in the 2nd space (A4), and the accidental in front of it looks like a natural sign rather than a sharp (A-natural, the raised 6th of c melodic minor).",
+  "visual_info_required": "Exact staff positions of the two whole notes in treble clef and the type of accidental on the lower note.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_298",
+  "root_cause": "knowledge",
+  "confidence": 0.55,
+  "decisive_error": "Order (Alfisols) is identified correctly, but the moisture-regime rule is inverted: 'Udic (wetter) soils are darker and redder ... than Ustic (drier) soils which are lighter and yellower/paler ... Image 1 is likely Ustic (Ustalf), Image 2 Udic (Udalf)'. The pale leached E horizon under forest roots (img1) indicates a Udalf; the red profile with white carbonate accumulation under dry grass (img2) indicates a Ustalf.",
+  "misread_fact": "",
+  "visual_info_required": "Profile 1: dark root-filled surface over a pale eluvial layer and brown subsoil; profile 2: reddish clayey profile with whitish carbonate zone at depth under dry grassland.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_64",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "The model describes the section adequately ('a large, pale, somewhat ... area surrounded by darker pink brain parenchyma') but lets the vignette decide: 'AIDS + Fever + Multifocal cortical lesions = Toxoplasmosis until proven otherwise', dismissing VZV as 'Rare compared to Toxo'. It does not know that a sharply demarcated, non-mass-forming pale (demyelinating/necrotizing) lesion at the grey-white junction in AIDS is the pattern of VZV encephalitis.",
+  "misread_fact": "",
+  "visual_info_required": "Whole-mount brain section with a well-circumscribed pale, rarefied (myelin-loss/necrosis) lesion without abscess wall or mass effect.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_83",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model reads step C correctly (ArNO2 -> ArNH2 with H2, Pd/C) and answers 'Reduction', explicitly noting 'Functional group transformation: Technically true ... Reduction is a specific type'. The gold label (functional group transformation) is merely a less specific description of the same reaction; both options are correct.",
+  "misread_fact": "",
+  "visual_info_required": "Step C: nitro group on the pyrazole converted to an amino group under H2, Pd/C.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Mechanical_Engineering_205",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model derives that the bottom feature 'is a cylindrical boss. In Left View (side), it appears as a rectangle at the bottom' and so expects only straight junction lines, never considering that a vertical cylinder meeting the horizontal cylinder produces a curved intersection line in the left view (while the square prism on top gives a straight line). It therefore picks the all-straight figure (d) instead of (b).",
+  "misread_fact": "",
+  "visual_info_required": "Front view: circle with rectangular bosses top and bottom; top view: square (top prism) and dashed circle (bottom cylinder); candidate left views differ in whether the top/bottom junction lines are straight or curved.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_193",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "'Fungi are generally *not* considered graft-transmissible ... Scientific consensus: Viruses and Bacteria. Fungi generally do not.' The needed fact is that viruses, bacteria and fungi can all move across a graft union; the image is only illustrative.",
+  "misread_fact": "",
+  "visual_info_required": "Only that the photo shows a graft union on a fruit tree; the answer is recall, not image-dependent.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_92",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The question has no text, only the image. The model correctly describes 'yellow-white ... exudate covering the cerebral cortex ... characteristic of acute purulent meningitis' and picks 'Meningitis', reasoning that 'Without microscopy, we can't distinguish' the organism. The gold (Group B Streptococcus) is a specific etiology that cannot be determined from the gross photo, and 'Meningitis' is itself a correct description.",
+  "misread_fact": "",
+  "visual_info_required": "Gross brain, superior view, with creamy purulent exudate in the leptomeninges over the convexities.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Chemistry_216",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "After correctly considering the base-catalysed enediol tautomerism, the model concludes '2-hydroxycyclohexanone is an aldol product ... Dehydration gives 2-cyclohexenone'. An alpha-hydroxy ketone is not a beta-hydroxy (aldol) ketone; traces of base give the acyloin (enediol) isomerisation, moving the carbonyl onto the 14C-labelled carbon (option image 3). It also initially misplaced the label ('Bottom left vertex: CH2 (marked with label)') and mis-ordered the option images.",
+  "misread_fact": "",
+  "visual_info_required": "Starting material is 2-hydroxycyclohexanone with the 14C star on the carbinol carbon; option structures show where the C=O, OH and star end up.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_203",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "The top view is read as a flanged/counterbored head with a shaft: 'Right Side: A rectangular section ... Inside this rectangle, there are parallel lines. This could indicate a shaft, a handle, or a part with grooves/thread' and the concentric circles as 'a counterbore'. Building on that, it wants the section on the left ('Option D shows a sectional view on the left ... revealing the stepped geometry').",
+  "misread_fact": "Model: solid rectangular shaft/handle with grooves on the right and a counterbored head on the left. Image: a split clamp ring - a slot runs from the bore out between two separate lugs, and the lugs carry local broken-out hatched sections showing the cross bolt hole; the inner circle is a through bore with a dashed hidden circle.",
+  "visual_info_required": "The slit between the two clamp lugs, the local hatched sections on the lugs, and the bore/hidden circle in the top view, to match hatching and visible edges in the candidate front views.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_History_9",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "The map is read correctly (Indian Removal routes of the Five Tribes to Indian Territory). The model picks the Pueblo Revolt because it 'was a successful uprising ... The Pueblo people did not migrate'. 'Least similar' among nine wars/battles has no objectively determinable answer; the gold (King Philip's War) is no more defensible than the Pueblo Revolt or the French and Indian War, and the 8 ballots scatter over A/B/E/I.",
+  "misread_fact": "",
+  "visual_info_required": "Map legend and arrows showing forced removal routes of southeastern tribes westward after 1830.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Agriculture_217",
+  "root_cause": "knowledge",
+  "confidence": 0.85,
+  "decisive_error": "'Nothing can be done (F) - Incorrect because pruning works.' The model correctly recognises mosaic virus symptoms but believes cutting off symptomatic tissue stops within-plant spread; plant viruses are systemic, so nothing stops spread inside an infected plant.",
+  "misread_fact": "",
+  "visual_info_required": "Bean leaves with mosaic/mottle symptoms identifying a systemic viral infection.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_338",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "The maximum spring deflection/force is not given in the text or image (it depends on the handle rotation range from the unreferenced Figures P2.2/P2.3). The model invents it: 'Assuming a max deflection of about 4.0 in. (or resulting in a max force of ~25 lb ...)' chosen so that n comes out near an option (1.04 -> 1.05), plus guessed material constants. It also misdescribes the mechanism ('Fixed end of spring is at the center', 'springs are coiled around an axle').",
+  "misread_fact": "",
+  "visual_info_required": "That each coil spring lies curved inside the hollow ring between a fixed end near the centre junction and a free end pushed by the D-handle, so deflection = arc swept by the handle.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_310",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "The score is misread from the start: 'It's 6/8 time signature' (it is 3/4) and the harmonies are invented, e.g. 'Bar 16: The bass plays a C major chord (C-E-G) ... Bar 17: the bass moves up by step to a D minor chord ... The note being held is Bb'. None of this is in the score, and the real tied-over upper notes resolving over the moving left hand in bars 14-15 are never read.",
+  "misread_fact": "Model: 6/8 metre; bar 16 bass C-E-G, bar 17 bass D-F-A, treble Bb tied across. Image: 3/4 metre in C minor; bars 13-16 have a descending chain of tied treble notes over left-hand chords (bar 14 B-natural/F dyad, bar 15 E-flat/G etc.), bar 16 bass B-natural/D with rests, bar 17 is a pp triplet figure with a G7 chord on beat 3.",
+  "visual_info_required": "Exact pitches and ties of the right-hand notes and the left-hand bass notes in bars 13-17 to find a tied 7th resolving down to a 6th.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Sociology_25",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "The image is read correctly ('value-neutrality' with reporter, researcher with clipboard, official). The model chooses F because it 'is a purely factual statement ... without expressing whether it was a good or bad thing', which is the standard meaning of value-neutrality; the gold option E ('... are a fundamental part of a child's education') is a normative claim. All 8 ballots chose F; the labelled answer looks defective.",
+  "misread_fact": "",
+  "visual_info_required": "The caption 'value-neutrality' naming the concept.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Sociology_181",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model identifies the concept and its principles correctly and even notes 'Predictability means products are standardized ... standardization reduces variety', but then over-fits to the cover artwork: 'Applied to supply chains (the image): Just-in-Time delivery ... issues with supply chain reliability is a direct consequence', choosing A instead of the standard homogenisation critique (less variety).",
+  "misread_fact": "",
+  "visual_info_required": "The book title 'The McDonaldization of Society' identifying the concept; the conveyor-belt artwork is decorative.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ }
+]

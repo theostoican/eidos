@@ -1,0 +1,134 @@
+[
+ {
+  "id": "validation_Music_20",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "Four short unmetered fragments with no time signatures, separated by double bars. The compound meter can only be inferred from rhythm (dotted half plus dotted quarter in B, triple-eighth and dotted groupings, a marked quadruplet in D), and the staff is tiny in the screenshot.",
+  "reason": "The model does invent '3/4' for every fragment, so (a) and (b) hold, but the invented signature is not decisive. Its only test for compound meter is a 6/8 or 12/8 signature. With no signature visible it would still have to infer compound meter from dotted-beat groupings, which it shows no sign of knowing, so it is unlikely to reach ABCD. Its final pick E (CD) also contradicts its own conclusion that none are compound.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Materials_7",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "Central plate A, loaded by P, is bonded between two rubber blocks of thickness a that are attached to fixed outer plates, so each block carries P/2 in shear over area b*h.",
+  "reason": "The model correctly notes that there are blocks ('each rubber block') and states no wrong visual fact. Its error is the mechanics step tau = P/(bh), which ignores the load split between two blocks. That gives Pa/(bhG) instead of Pa/(2bhG).",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Pharmacy_414",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "what_the_image_shows": "Nuclei 82p+/122n (1.4%), 82p+/125n (22.1%), 82p+/124n (24.1%), 82p+/126n (52.4%), i.e. mass numbers 204, 207, 206 and 208.",
+  "reason": "The model gets the masses of the top two nuclei right (204, 207) but gives the 24.1% nucleus (124n, about 206) a mass of 207.976 and the 52.4% nucleus (126n, about 208) a mass of 208.980. These assignments contradict the compositions shown. Its own weighted-average method applied to the shown compositions gives about 207.2, i.e. option I, so the misbinding is decisive.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Biology_267",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "what_the_image_shows": "Left lateral view of the mediastinum; the 103 leader ends on a slender longitudinal vessel in the upper posterior mediastinum beside the vertebral bodies and behind the subclavian artery, not on the thick aortic arch.",
+  "reason": "The model never describes where 103 points. It picks the aorta because it is 'often labeled as such' and dismisses the other options as 'not typically labeled as 103'. That is a prior-based selection strategy, not a misreading of a specific visual detail; it is the same pattern the first pass classed as reasoning in test_Biology_157. Its many knowledge errors (vagus nerve and trachea 'not in the mediastinum', reversed oxygenation of the pulmonary vessels) also make it doubtful that correct localization alone would lead it to the thoracic duct.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Basic_Medical_Science_17",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.8,
+  "what_the_image_shows": "E's leader line ends in the fatty-acid tail layer between the two rows of phospholipid heads; D points to a small black dot in the lower leaflet; A points to the head groups.",
+  "reason": "The model explicitly misassigns the labels: D as 'the phospholipid bilayer' and E as 'cholesterol', and it calls A a protein. Its own correct criterion (the hydrophobic region is the tails) applied to the correct label reading gives label E, which is option E. The extra slip of mapping label D to option letter D (whose text is 'A') is secondary.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Manage_22",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "Table with B=8, J=4, K=2, L=1 (after F,H,K), M=0.5, G=2, I=1, N=2, P=1.5, R (after M,O,P,Q)=1, S=0.5, T=1. Path J-K-L-M reaches R at 15.5 and B-G-I-N-P reaches it at 14.5.",
+  "reason": "The model reads every duration correctly. Its errors are in path analysis: it omits M and never checks the near-critical path B-G-I-N-P, so it misses that halving J saves only 1 day. No upstream misreading of the table drives the answer.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Biology_157",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "Inferior view of half the skull base; 210 points to a small dark irregular opening near the midline, anterior and medial to the larger openings labelled 209, consistent with the foramen lacerum.",
+  "reason": "The model's only visual remark ('near the base of the skull but not directly at the base') is vague, not a concrete misreading, and the answer does not depend on it; the answer even contradicts it. It picks the jugular foramen by using 'Base of Skull' as a positional filter, which is a reasoning error compounded by wrong anatomy facts.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_93",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.75,
+  "what_the_image_shows": "Coronal contrast T1 MRI showing a solid, intensely and homogeneously enhancing midline mass at the foramen of Monro within dilated lateral ventricles; it is not ring-enhancing and not in the temporal lobe.",
+  "reason": "The model's 'ring-enhancing lesion in the left temporal lobe' is clearly contradicted by the image and is what drives the abscess diagnosis. Read correctly, a solid enhancing lesion at the lateral ventricles in a child with tuberous sclerosis fits the model's own note that SEGA occurs 'near the lateral ventricles', so it plausibly reaches A despite its 'cystic' misconception.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_28",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.9,
+  "what_the_image_shows": "A building outline on a plinth with a doorway, topped by one large central dome and two smaller side domes, with no cross.",
+  "reason": "The model's 'flat roof and a cross on top' is plainly false, and it alone drives the choice of 'Church'. The model itself says a mosque 'has a dome', so with the domes read correctly it would pick E.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_History_87",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "what_the_image_shows": "A Byzantine-style fresco (the Moldovita 'Siege of Constantinople') showing a walled city under attack, conventionally used to illustrate the fall of Constantinople.",
+  "reason": "Under the standard 1453 reading, 'Constantinople became a Muslim city' (Ottoman capital, Hagia Sophia made a mosque) is as standard a consequence as Moscow's 'Third Rome' rise. No textbook convention makes H uniquely correct over D, which looks like a true distractor added in the 10-option augmentation. The model's rejection of H is a secondary knowledge error.",
+  "gold_defensible": false
+ },
+ {
+  "id": "validation_Music_24",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "what_the_image_shows": "Chord C (beat 2, bar 3) has Bb, F and D above an F bass, which the next chord keeps. The progression is cadential I6/4 to V to I, and there is no Eb.",
+  "reason": "The model's only concrete visual anchor, 'built on ... F', matches the real bass note. Its error is treating the dominant-bass pre-cadence chord as root-position V (the classic cadential-6/4 misconception) instead of identifying a Bb triad in second inversion (Ic). The made-up 'seventh' does not affect the option chosen (Va either way), so no decisive misreading is shown.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Agriculture_4",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "what_the_image_shows": "A bare-root citrus seedling with healthy green leaves and abundant fine tan fibrous roots; the main taproot curls into a closed loop at its tip, the typical circling root of a container-bound plant.",
+  "reason": "The model's 'dry and brittle' roots is unsupported (they look like normal washed fibrous roots), and it misses the conspicuous looped taproot. That loop is the decisive diagnostic feature, and with it noticed, 'Pot bound' is a direct and plausible step.",
+  "gold_defensible": true
+ }
+]

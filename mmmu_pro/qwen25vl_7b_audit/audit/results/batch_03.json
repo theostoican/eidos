@@ -1,0 +1,178 @@
+[
+ {
+  "id": "validation_Literature_30",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "The model dismisses the target term with a wrong definition: \"Castle Tales: These are stories set in castles, which could include tales about the ruling class, but they are not specifically about portraying them as heroic and benevolent.\" In folk-tale classification, castle tales are the ones that portray the ruling class as heroic and benevolent (as opposed to cottage tales).",
+  "misread_fact": "",
+  "visual_info_required": "Read the question and option list (the castle photo hints at the 'Castle Tales' term); the answer then depends on knowing the folk-tale classification.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Marketing_44",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "It computes the correct value 21/33 from correct table readings, then says \"since the options provided do not match this simplified fraction... the closest match is: Answer: A\". It fails to match 21/33 to option J (21/33) and picks 24/33 instead.",
+  "misread_fact": "",
+  "visual_info_required": "Read the <=210 column (21, 6, 6) and the 1-33 row from the table, then find 21/33 among the options (J).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Pharmacy_24",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "The model identifies the fluoroquinolone scaffold (calls it \"a quinoline derivative\" with F and CO2H) and concludes \"Quinolines are known to act as DNA gyrase inhibitors\", choosing F. Ciprofloxacin is a DNA gyrase inhibitor, and DNA gyrase is a type II topoisomerase. So F is also a correct description, although the gold C (topoisomerase poison) states the mechanism more precisely.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the structure as ciprofloxacin (4-quinolone-3-carboxylic acid, 6-F, 7-piperazinyl, N1-cyclopropyl).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Biology_156",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "The model makes an unsupported inference: \"This change in diet would likely lead to a situation where the hybrids produced might not be as fit as the purebred species because they are now forced to consume the same food sources.\" Removing the dietary difference removes an ecological barrier between the species, so reproductive barriers weaken and the species fuse.",
+  "misread_fact": "",
+  "visual_info_required": "Read the figure's definitions of Reinforcement, Fusion (barriers weaken until two species become one) and Stability.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_555",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "The model rejects the correct purpose on a false belief: \"To prevent macro plastics to enter the ocean: This is more related to physical barriers rather than air bubble barriers.\" It then defaults to oxygenation. A bubble barrier like this is placed diagonally across a canal to push floating plastic to a catchment at the bank.",
+  "misread_fact": "",
+  "visual_info_required": "See the diagonal bubble curtain in the canal diagram, which guides surface flow and floating debris to a collection unit at the bank.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_History_5",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "The model answers \"Control of Eastern European countries by the Soviet Union until the end of the Cold War\" (F), which is the standard and historically correct explanation. The gold B (agrarian support for protectionist trade policies) is not a recognised explanation, so the label looks wrong.",
+  "misread_fact": "",
+  "visual_info_required": "Read from the table that Eastern European states (Poland, Hungary, Czech Republic, Baltics, Bulgaria, Romania, etc.) joined in 2004/2007, after the Cold War.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Marketing_172",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "It describes the curve correctly (starts high at x=0 and decreases monotonically to the right) but applies wrong beliefs about the exponential pdf: first \"The curve is not a straight line, ruling out Exponential Distribution (G)\", then \"the Exponential Distribution typically has a steeper decline than what we see here\". It picks Gamma instead.",
+  "misread_fact": "",
+  "visual_info_required": "See that the density is highest at x=0 and decays monotonically toward zero with a long right tail, the canonical exponential pdf shape.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Computer_Science_10",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "decisive_error": "It misreads the matrix rows from the start: \"The edges connected to vertex 0 are (0, 1) with weight 1, (0, 2) with weight 15, (0, 4) with weight 1, and (0, 5) with weight 9\", and later \"(4, 2) = 18, (4, 3) = 13\". The misread 18 enters its tree. Its Prim execution is also broken (it reselects edges to vertices already in the tree and picks 18 over 2), and it maps its sum of 33 to option 18.",
+  "misread_fact": "Model: (0,1)=1, (0,2)=15, (4,2)=18, (4,3)=13. Screenshot: row 0 is [inf,3,1,15,1,9], so (0,1)=3, (0,2)=1, (0,3)=15; row 4 is [1,inf,1,18,inf,2], so (4,2)=1, (4,3)=18.",
+  "visual_info_required": "Read the 6x6 adjacency matrix exactly; the MST uses edges (0,2)=1, (0,4)=1, (2,3)=1, (2,5)=2 and (0,1) or (1,2)=3, total 8.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_147",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.45,
+  "decisive_error": "The model denies the visible artefact: for scratches it says lines or streaks across the image are \"not present\", and for dirty rollers \"the image quality does not suggest any such issue\". It then picks underexposure, even though it had just said underexposure \"is not the case here\".",
+  "misread_fact": "Model says no lines or streaks and no processing artefact. The radiograph shows faint regular horizontal striations/marks across its upper part, consistent with roller marks from a dirty automatic processor.",
+  "visual_info_required": "Notice the faint regularly spaced horizontal lines/streaks across the dental film, which are the processor roller-mark artefact.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Math_56",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "Its readings are right (about $150,000 in 1985, about $350,000 in 2005), but it then says \"the sales in 2015 should be somewhere between these two values but closer to the higher end\". That interpolates instead of extending the upward trend (about +$10,000/yr), which gives about $450,000.",
+  "misread_fact": "",
+  "visual_info_required": "Read the scatter-plot trend, from about 150 (thousand) in 1985 to about 350 in 2005, and extrapolate 10 more years.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_234",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "The model rejects the right diagnosis with a wrong belief: \"Leaf miner tunnels: These are often visible as small, winding lines or galleries within the leaf tissue, not as distinct yellow areas.\" The holly leaf miner makes exactly this kind of irregular yellow blotch mine. It then attributes the blotch to spider mites \"especially in the veins\".",
+  "misread_fact": "",
+  "visual_info_required": "See the single irregular, discrete yellow blotch (mine) with brownish frass flecks on an otherwise glossy green holly leaf.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_40",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "decisive_error": "Having inferred that box 1 is fed by plants and decomposers, the model asserts \"Snails and insects can feed on plants but not directly on decomposers\" and \"Small fishes can feed on both decomposers ... and plants\". Snails and insects are classic detritivores. It also ignores that box 1 feeds shrews, mice/rats and sparrows, which do not eat fish.",
+  "misread_fact": "",
+  "visual_info_required": "Trace the arrows: box 1 (over the marsh plants) receives input from marsh plants and decomposers and feeds shrews, mice/rats and sparrows (and the right-hand box 1 feeds rails and sandpipers), which identifies invertebrates such as snails and insects.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_121",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "It applies the wrong iconographic convention: \"In religious iconography, such elements often symbolize transitions or boundaries\", then picks \"A passage to another realm\". In Orthodox icons a red cloth (velum) draped between two buildings conventionally means the scene takes place indoors.",
+  "misread_fact": "",
+  "visual_info_required": "Notice the red cloth stretched across the tops of the two buildings above the Nativity scene.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Art_Theory_12",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.45,
+  "decisive_error": "The model rejects the correct technique: \"The image shows depth, but the transition is not smooth enough to be atmospheric perspective.\" It apparently does not know that this Persian (Shahnama) painting is cited for its Western-influenced atmospheric perspective. It then picks linear perspective despite having said \"the lines are not converging in a way that suggests linear perspective\".",
+  "misread_fact": "",
+  "visual_info_required": "See that the landscape recedes into a softened, hazy background behind the rider and trees, not into converging orthogonals.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Physics_16",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "It identifies the topology correctly (1 and 2 in series, in parallel with 3) but then concludes \"Bulb 3 has the same voltage drop as the series combination of bulbs 1 and 2, so it will also have the same brightness as bulbs 1 and 2\". This confuses the branch voltage with the per-bulb voltage: bulb 3 gets V while bulbs 1 and 2 get V/2 each. So it chooses D and misses E. The single-letter gold E is defective: A and I are also true, and the scored letter A is itself a true statement.",
+  "misread_fact": "",
+  "visual_info_required": "Read the circuit: bulbs 1 and 2 in series in the top branch, bulb 3 alone in a parallel branch, both across the battery.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Sociology_20",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "The model picks \"overwhelmed\" and dismisses J as \"an extreme reaction\". The question asks for a subjective feeling with several defensible answers (frustrated, anxious, overwhelmed), and the gold \"feel it is being rude\" reflects one textbook's framing of personal-space norms. The question cannot be answered from the image alone.",
+  "misread_fact": "",
+  "visual_info_required": "See that the train is packed to the doors, with no personal space.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ }
+]

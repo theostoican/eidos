@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_History_208",
+    "root_cause": "knowledge",
+    "confidence": 0.55,
+    "decisive_error": "The model asserts as historical consensus that 'The Qing consolidated control over the Silk Road and trans-Caspian trade routes' and that this revenue financed the conquests, then dismisses J as 'a generic statement about warfare'. The standard explanation for 1660-1760 Qing expansion into Inner Asia is gunpowder weaponry and military organisation, not land-trade profits.",
+    "misread_fact": "",
+    "visual_info_required": "Read the legend to see that the 1660-1760 pattern covers the large inland western/northern area (Mongolia, Xinjiang, Tibet), i.e. overland military expansion.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_19",
+    "root_cause": "knowledge",
+    "confidence": 0.4,
+    "decisive_error": "The model describes the visible pattern roughly correctly ('multiple, scattered, pale, whitish areas within the darker pink brain parenchyma') but maps it to demyelination ('These look like demyelinating plaques') and hence PML, rejecting HSV because 'This looks too diffuse and white matter focused'. It does not consider that patchy pale foci at the tissue edge in a 1-month psychiatric presentation can be necrotising encephalitis.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the multifocal pale (rarefied/necrotic) patches clustered along the outer, cortical edge of the H&E section as necrotising encephalitis rather than white-matter demyelination.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Computer_Science_14",
+    "root_cause": "ambiguous",
+    "confidence": 0.8,
+    "decisive_error": "No clear model error: it reads the plot correctly (flat fit line at about 22.5 through five points with a clear downward trend) and concludes high bias, low variance (J), which is the standard reading. The labelled answer 'low bias, low variance' does not match a horizontal line that ignores the trend.",
+    "misread_fact": "",
+    "visual_info_required": "See that the fit line is horizontal at about 22.5 mpg while the five points fall from about 30 to 13 as weight rises.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Clinical_Medicine_1",
+    "root_cause": "perception",
+    "confidence": 0.5,
+    "decisive_error": "The model reads the brain surface as showing 'small, pinpoint hemorrhages (petechiae) on the surface of the brain', which leads it to meningococcal disease specifically and then to 'Low Complement is a specific pathophysiological feature of N. meningitidis' (A) instead of the generic acute-inflammation marker, elevated ESR (D).",
+    "misread_fact": "Model: pinpoint petechial hemorrhages / 'flea-bite' spots on the cortical surface. Image: congested meningeal vessels with opaque whitish-yellow exudate clouding the sulci (purulent leptomeningitis); no discrete petechiae.",
+    "visual_info_required": "Recognise the cloudy cream-coloured exudate in the sulci over the cerebral convexity as acute purulent (bacterial) meningitis.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Physics_384",
+    "root_cause": "ambiguous",
+    "confidence": 0.9,
+    "decisive_error": "The model derives v_B = 2 v_A correctly and notes that options C ('speed of A is half that of B') and I ('speed of B is twice that of A') are equivalent; it picks I on stylistic grounds. Both options are correct, so the item has a duplicate key.",
+    "misread_fact": "",
+    "visual_info_required": "Only that coin B sits farther from the axis than coin A on the same turntable (already stated in the text).",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Music_293",
+    "root_cause": "knowledge",
+    "confidence": 0.45,
+    "decisive_error": "At the start the model counts five flats correctly but states 'This usually indicates C Minor or Eb Major' (five flats is B-flat minor / D-flat major). Analysing everything in C minor, it treats the 5th-line bass alternation as 'Natural minor to Harmonic minor' instead of natural major to harmonic major (D-flat major with the lowered sixth, B-double-flat).",
+    "misread_fact": "",
+    "visual_info_required": "Read the five-flat key signature, the raised 6th and 7th naturals in the melody of line 4, and the double-flat accidentals in the bass of line 5 measure 1 against a major-key context.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Manage_202",
+    "root_cause": "ambiguous",
+    "confidence": 0.65,
+    "decisive_error": "The model reads the grid correctly (Country Club, Team Leader, Impoverished, Produce or Perish) and picks F because 'Autocracy (1/1)' pairs a high-production label with the 1/1 coordinate. The option list contains several labels that are not in the five-style grid (Bureaucracy 5/1, Autocracy 1/1, Laissez-faire 1/5, Paternalism 9/5) as well as the gold 'Unity (1/9)', so the item does not single out one answer.",
+    "misread_fact": "",
+    "visual_info_required": "Read the four quadrant labels and the two axes (concern for people vs. concern for production) of the managerial grid cartoon.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_History_207",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "No identifiable model error: it reads the caption (Ziggurat of Warka, Iraq, c. 4500 B.C.E.) and chooses the religious-monument continuity (G). The labelled answer J, 'Architects were influenced by Mesoamerican building styles', is historically impossible for a Mesopotamian structure of that date.",
+    "misread_fact": "",
+    "visual_info_required": "Read the caption identifying the ruin as a Mesopotamian ziggurat and recognise it as a monumental temple platform.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Pharmacy_280",
+    "root_cause": "knowledge",
+    "confidence": 0.7,
+    "decisive_error": "The model describes all four curves correctly but asserts 'Graph B: Linear decrease. This is not typical for a chemical battery' and that a dry cell shows 'a rapid initial drop ... then slow decline'. The textbook dry-cell (Leclanche) discharge characteristic is a steadily falling voltage, i.e. the linear plot.",
+    "misread_fact": "",
+    "visual_info_required": "Distinguish the four voltage-time shapes: flat then rounded drop (img1), steep early drop then plateau (img2), flat then vertical drop (img3), steady linear decline (img4).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Public_Health_169",
+    "root_cause": "ambiguous",
+    "confidence": 0.8,
+    "decisive_error": "The model classifies every column correctly and observes that options C and D both consist entirely of qualitative variables; it then breaks the tie with the invented rationale that 'Social class is considered quantitative ... because it is ranked'. The item has two equally valid options (neither lists all five qualitative variables).",
+    "misread_fact": "",
+    "visual_info_required": "Read the column headers and sample values to tell categorical columns (Gender, Blood group, Feeling happy?, Smoke?, Social class) from numeric ones.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Materials_27",
+    "root_cause": "perception",
+    "confidence": 0.55,
+    "decisive_error": "The model misreads the geometry of section a-a: 'The blue line is labeled a-a. It is a horizontal cut through the wood', and ends up with a single shear plane carrying the full load ('V = P', tau = 2000/4 = 500 psi). In the figure a-a is a vertical plane along the grain in the T-shaped head, and there are two such planes (one on each side of the stem), each 4 in. by 2 in. and each carrying P/2, giving 250 psi.",
+    "misread_fact": "Model: a-a is a horizontal cut, one shear plane, and the 2 in. dimension is 'likely the distance between grips'. Image: a-a is a vertical line through the specimen head beside the 1 in. stem; the head overhangs on both sides (two shear planes); 2 in. is the specimen depth and 4 in. the head length.",
+    "visual_info_required": "See that the specimen head is a T whose two shoulders bear on the grip, that a-a is a vertical plane 4 in. long and 2 in. deep on one side of the 1 in. by 2 in. stem, and that there is a matching plane on the other side.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Geography_492",
+    "root_cause": "knowledge",
+    "confidence": 0.45,
+    "decisive_error": "The model sees the Y-shaped confluence at the top but rejects statement C using a wrong picture of the local geography: 'In the image, the top-right river flows Left (West). This is opposite to the West Branch flow (East). So ... C is definitely wrong.' At Sunbury the West Branch arrives from the north and the main (North) branch from the east/northeast, which is what the image shows; it also accepts the doubled scale in D as 'plausible' without any check.",
+    "misread_fact": "",
+    "visual_info_required": "See the river confluence at the top with branches entering from the top centre and the right, the NW-SE curving ridges, the field patchwork between them, and judge the ground extent (roughly 30 by 38 km, not 60 by 76 km).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Physics_406",
+    "root_cause": "ambiguous",
+    "confidence": 0.9,
+    "decisive_error": "The model's physics is correct and it explicitly lists B, E, F, H and J as all true statements for SHM; it then picks B (velocity zero at x = A). The gold H (displacement maximum at x = A) is only one of several correct options, so the item is multi-keyed.",
+    "misread_fact": "",
+    "visual_info_required": "Only that x = 0 is the equilibrium position and x = +/-A are the extremes of the motion.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Pharmacy_198",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "The model reads all four side chains correctly but misnames them: for the para-aminobenzyl structure it says 'H2N-Ph-CH2-CO-NH- ... This matches Image A ... that's Ampicillin', and it fails to recognise the alpha-aminobenzyl (phenylglycyl) structure as ampicillin, calling it 'Phenethicillin (or a similar derivative)'. p-Aminobenzylpenicillin is a biosynthetic penicillin obtainable by precursor-fed fermentation; ampicillin is not.",
+    "misread_fact": "",
+    "visual_info_required": "Identify the acyl side chain in each structure: benzyl (img1), phenoxymethyl (img2), alpha-aminobenzyl (img3), para-aminobenzyl (img4).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Clinical_Medicine_16",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "The model misidentifies the specimen: 'The image shows a cross-section of a blood vessel. It looks like an artery. There are concentric layers, resembling an onion skin appearance', later 'a cross-section of a berry aneurysm'. The specimen is a transverse section of brainstem (pons) with attached cerebellum showing dark midline Duret haemorrhages, a complication of herniation from a mass lesion.",
+    "misread_fact": "Model: cross-section of an artery / saccular aneurysm with a laminated wall and thrombus in the lumen. Image: cerebellum (the 'layers' are cerebellar folia) with the pons below containing irregular dark haemorrhages in its midline tegmentum, about 5 cm across.",
+    "visual_info_required": "Recognise the specimen as pons plus cerebellum with secondary (Duret) brainstem haemorrhages, implying downward herniation from an expanding supratentorial mass.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Art_Theory_11",
+    "root_cause": "knowledge",
+    "confidence": 0.75,
+    "decisive_error": "The model describes the visible scene adequately (seated woman on a throne-like chair looking up, two shadowy figures behind, one with a goblet) but dismisses the correct option with a wrong definition: 'the Grand Style ... usually refers to the French Academic style of the 19th century', and attributes the work to Artemisia Gentileschi ('Truth', c. 1625) rather than Reynolds's 18th-century Grand Manner portrait of Mrs Siddons as the Tragic Muse.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the picture as an 18th-century British allegorical portrait (enthroned sitter flanked by shadowy personifications holding dagger and cup) in Reynolds's Grand Manner.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  }
+]

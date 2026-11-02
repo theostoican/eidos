@@ -1,0 +1,162 @@
+[
+  {
+    "id": "validation_Computer_Science_1",
+    "root_cause": "ambiguous",
+    "confidence": 0.75,
+    "decisive_error": "No clear model error: it reads every edge correctly (P1->R1, R1->P2, P2->R3, R3->P3, R2->P1, R2->P2, P3->R2) and concludes 'Everyone is blocked ... This is a deadlock'. With the P3->R2 request edge drawn in the image, the cycle P1->R1->P2->R3->P3->R2->P1 exists and both R2 instances are held, so the keyed answer 'P1' appears inconsistent with the picture.",
+    "misread_fact": "",
+    "visual_info_required": "The direction of every arrow (request vs. assignment), in particular the P3-to-R2 edge, and the number of instance dots in each resource box.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Biology_318",
+    "root_cause": "ambiguous",
+    "confidence": 0.5,
+    "decisive_error": "The model reads the graph correctly (A steepest, E. coli intermediate, B shallowest) and argues 'Since Respiration_production > 0, for a given growth rate the total respiration should be higher', choosing line A / lower efficiency. The key instead says the E. coli line represents both strains with the same growth efficiency; this rests on a contestable premise (toxin production does not alter the respiration-growth relation) and the model dismisses option C in one line: 'Incorrect. Strain 1 ... has a different metabolism.'",
+    "misread_fact": "",
+    "visual_info_required": "The relative slopes of lines A, E. coli and B on the specific-respiration vs growth-rate axes.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Agriculture_207",
+    "root_cause": "reasoning",
+    "confidence": 0.8,
+    "decisive_error": "The model misparses the question, deciding 'the question is effectively asking: To which insect group does Phylloxera belong?' and answering Aphids, although it itself states 'Mites definitely cause galls' and that galls are atypical for aphids. The question asks which group such galls are MORE COMMONLY associated with (mites).",
+    "misread_fact": "",
+    "visual_info_required": "That the leaf carries many small raised bead-like galls (the image mostly illustrates the symptom; the answer hinges on the question wording).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Design_154",
+    "root_cause": "ambiguous",
+    "confidence": 0.55,
+    "decisive_error": "The model describes the image correctly ('progressively smaller circles ... progressive rhythm') and picks 'different sizes of elements', rejecting the key with 'rare form is subjective and vague'. The keyed answer ('a more rare form of repetition') is a textbook phrase for progressive rhythm, but the model's option is also a true description of the image, so the item has two defensible answers.",
+    "misread_fact": "",
+    "visual_info_required": "That the same circle shape is repeated with steadily decreasing size along a diagonal (progressive rhythm).",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Art_Theory_39",
+    "root_cause": "knowledge",
+    "confidence": 0.8,
+    "decisive_error": "After recognising a Botticelli Adoration of the Magi, the model asserts an art-historical 'fact' that is not the textbook one: 'It's often noted for its connection to the medieval illumination tradition', and dismisses the key with 'Leonardo used complex pyramidal compositions ... This composition is more scattered'. The expected fact is that this centralised composition anticipates Leonardo's.",
+    "misread_fact": "",
+    "visual_info_required": "Recognising the work as Botticelli's Adoration of the Magi with the Holy Family centred under the ruin and the crowd arranged symmetrically around it.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Basic_Medical_Science_12",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "The model recalls the wrong tract for the milk-ejection reflex afferent: 'The spinal input from the nipples ascends in the Spinothalamic tract', rejecting 'Spinoreticular' as a mere 2-step route. The keyed physiology fact is that touch/pressure from the nipple reaches the neurosecretory nuclei via spinoreticular pathways.",
+    "misread_fact": "",
+    "visual_info_required": "Essentially none; the painting of a woman at the breast only sets the lactation context.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Design_8",
+    "root_cause": "knowledge",
+    "confidence": 0.7,
+    "decisive_error": "The model describes the scene correctly (Annunciation, kneeling angel on the left, seated Virgin, arcaded loggia) but maps it to the wrong painter: 'it bears a strong resemblance to works by Piero della Francesca', even attributing the San Marco Annunciation to Piero and claiming 'Fra Angelico's Annunciations usually have the angel standing'. It also invents a legible inscription ('Sancta Maria placata esto') as a 'dead giveaway'.",
+    "misread_fact": "",
+    "visual_info_required": "Recognising the fresco as Fra Angelico's San Marco Annunciation from its composition (bowing angel with multicoloured wings, Virgin on a stool, vaulted loggia, fenced garden).",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Psychology_155",
+    "root_cause": "reasoning",
+    "confidence": 0.7,
+    "decisive_error": "The model reads the bars correctly (10, 21, 34, 47) and states the right principle, even admitting option I 'is also theoretically true', but then selects D by a wording heuristic: 'D describes the observed behavioral effect ... Stating the pellet is a stronger reinforcer is an inference', so 'D is the better answer'. The error is in option matching, not in facts.",
+    "misread_fact": "",
+    "visual_info_required": "That button presses rise across trials 1-4 (about 10, 21, 34, 47); the answer itself rests on the immediacy principle.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Geography_160",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "The very first description is wrong: 'The image shows a large, circular depression in the arid landscape', later hardened into 'Stepped walls (benches)' and 'Rectangular structures ... buildings', giving an open-pit mine. The image shows an alluvial fan spreading from a mountain-front canyon mouth onto a plain, with crop fields on its outer apron.",
+    "misread_fact": "Model: a circular bowl-shaped depression with stepped mine benches and buildings on its rim. Image: a convex fan-shaped sediment deposit with radiating distributary channels issuing from a mountain valley onto flat desert, ringed by green fields (an alluvial fan at an abrupt break in slope).",
+    "visual_info_required": "Recognising the fan shape radiating from the canyon mouth at the mountain front, i.e. an alluvial fan formed where the slope abruptly decreases.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Public_Health_470",
+    "root_cause": "knowledge",
+    "confidence": 0.55,
+    "decisive_error": "All table values are read correctly, but the model applies 'PYLL = sum(Number of Deaths x Life Expectancy)' with the life expectancy at the start of each age interval, getting 20993.8 and snapping to the nearby distractor 21003.67 ('likely due to rounding'). The key (19200.86) corresponds to adjusting each group's life expectancy for deaths occurring within the interval (roughly e minus ~3 years: sum d*(e-3) = 19202.8).",
+    "misread_fact": "",
+    "visual_info_required": "The life-expectancy value and the malignant-neoplasm death count for each of the eight age groups.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Geography_144",
+    "root_cause": "perception",
+    "confidence": 0.6,
+    "decisive_error": "The model eliminates the keyed rock at the outset on a colour claim: 'Image C (right) shows distinct black, white, and pinkish/flesh-colored crystals ... Pink orthoclase. This is definitely Granite.' Rock C is a coarse, roughly half-and-half black-and-white 'salt and pepper' rock, the classic look of diorite, without distinct pink feldspar crystals.",
+    "misread_fact": "Model: rock C has three colours including pink/flesh-coloured K-feldspar crystals (granite). Image: rock C is coarse-grained with only black (hornblende/biotite) and white (plagioclase) grains in about equal amounts; any pink is a faint overall tint, not separate crystals.",
+    "visual_info_required": "The grain size and mineral colour mix of each of the three specimens, especially the coarse black-and-white speckling of the right-hand rock.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_History_34",
+    "root_cause": "ambiguous",
+    "confidence": 0.7,
+    "decisive_error": "The model reads the timeline correctly (1419, 1492, 1520, 1602) and finds B correct, but notes D (Dias 1488 -> Columbus 1492 -> Magellan 1520) is also in correct chronological order and picks it because 'Dias appears in several distractors'. D (and F) are genuinely correct orderings, so the item has several valid answers; the model's only slip is not preferring the option fully supported by the image.",
+    "misread_fact": "",
+    "visual_info_required": "The dates attached to the events on the timeline: 1419 Portuguese exploration, 1492 Columbus, 1520 Magellan, 1602 Dutch East India Co.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Biology_157",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "The model mis-orients the drawing from the first line: 'The image shows a lateral view of the base of the skull', and then assigns landmarks accordingly ('207: Mastoid process', '208: Styloid process', '209 ... Mandibular fossa') and places 210 'superior and posterior to 209', i.e. foramen spinosum. The drawing is an inferior (basal) view of half the skull with the teeth at the top; 210 is the irregular opening next to the midline, medial and anterior to the carotid/jugular openings (foramen lacerum).",
+    "misread_fact": "Model: lateral view, with 207 mastoid process, 208 styloid process, 209 mandibular fossa, and 210 a small hole above the jaw joint. Image: inferior view of the skull base (dental arch at top, foramen magnum notch at the left edge); 208 points to the occipital condyle region, 209 to a large dark opening behind 210, and 210 to a dark opening near the midline at the apex of the petrous bone.",
+    "visual_info_required": "The viewing orientation (inferior view, teeth anterior, midline at left) and the position of the leader line of 210 relative to the midline and the neighbouring openings.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Design_144",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "The sculpture is identified correctly ('The Burghers of Calais ... Auguste Rodin', read off the plinth), but the model then relies on invented history: 'The Duke of Grammont commissioned a version for the Hotel de Ville in Paris', and dismisses the key with 'F. elevating the sculpture on a raised platform: This is how it's currently displayed, but not necessarily the patron's specific response'. The expected fact is that the patrons, against Rodin's wish for ground-level placement, set the group on a raised pedestal.",
+    "misread_fact": "",
+    "visual_info_required": "Identifying the work as Rodin's Burghers of Calais (inscribed plinth) and noting it stands on a raised base.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_27",
+    "root_cause": "ambiguous",
+    "confidence": 0.75,
+    "decisive_error": "The model identifies the lesion correctly (pituitary adenoma: monotonous sheets on H&E with a broken-down reticulin network) and finds A, D, E and G all true, but rejects the key because 'If the answer is J, then B, C, F, H, I must be true ... So J is impossible'. With the ten listed options, 'all are correct' is literally false (cannot be detected without biopsy, typically in lungs, always malignant, etc.), so the keyed answer is defective for this option set.",
+    "misread_fact": "",
+    "visual_info_required": "Sheets of uniform cells on H&E and loss of the normal acinar reticulin pattern on the reticulin stain, indicating pituitary adenoma.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Psychology_5",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "The model gets the brain's orientation backwards: 'Pink/Magenta area (front-ish): This is at the front of the cerebrum. This corresponds to the Frontal Lobe' and 'Yellow area (back) ... Occipital Lobe'. The brain faces right: the cerebellum and brain stem sit directly beneath the magenta region on the left, so the arrowed magenta area is the posterior (occipital) lobe and the yellow area on the right is the frontal lobe.",
+    "misread_fact": "Model: the magenta region on the left is the anterior-most part of the brain and the yellow region on the right is the back. Image: the magenta region lies directly above the striped cerebellum at the rear of a right-facing brain, and the large yellow region is at the front.",
+    "visual_info_required": "Which coloured region the arrow touches and the brain's facing direction, given by the cerebellum and brain stem lying under the arrowed magenta region.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  }
+]

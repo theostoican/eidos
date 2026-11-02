@@ -1,0 +1,162 @@
+[
+ {
+  "id": "validation_Agriculture_1",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "The model notices the brown/green clumps and even considers galls, but decides 'they turn brown and shrivel. That is normal' and that the 'unusual formations' are just normal leaf scars and flower clusters; it does not know these dense proliferated masses are a pest/pathogen-induced (biotic) abnormality.",
+  "misread_fact": "",
+  "visual_info_required": "The dense, deformed brown-green proliferated clusters on the branches must be recognised as abnormal growths caused by a living agent.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_124",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "'In the bottom left corner, there is a signature that looks like \"Vrubel\"' (later 'Vrubel 05'); this hallucinated signature anchors the attribution to Vrubel instead of recognising Petrov-Vodkin's Bathing of a Red Horse.",
+  "misread_fact": "Model: signature reads 'Vrubel 05'. Image: only a small Cyrillic monogram (KPV-like) with a date at bottom left, no 'Vrubel'; the picture is the well-known red horse with nude boy rider.",
+  "visual_info_required": "Recognise the painting (red horse, nude youth, flat colour style / monogram) as Petrov-Vodkin's Bathing of a Red Horse.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_135",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "The model admits the low-power image is non-specific ('no obvious clusters of neoplastic cells visible at this low magnification') and falls back on epidemiology: 'Clinical data strongly favors DITG (Astrocytoma)', choosing Glial; the gold 'None of the above' (presumably a germ-cell/other category) cannot be determined from this tiny low-power image.",
+  "misread_fact": "",
+  "visual_info_required": "The low-power architecture (heterogeneous haemorrhagic tissue fragment) would have to be recognised as a tumour type outside all listed categories.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_17",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model correctly reads pallor of the substantia nigra and even states 'PSP patients also have substantia nigra involvement, so they can show some pigment loss', yet concludes 'PD is the prototypical disease' and picks B rather than 'Either of the above', although the gross finding does not discriminate.",
+  "misread_fact": "",
+  "visual_info_required": "Midbrain section shows depigmented substantia nigra (and pons section), a finding shared by PD and PSP.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Math_4",
+  "root_cause": "perception",
+  "confidence": 0.95,
+  "decisive_error": "'At x=0, the graph passes through y=0 and is increasing. So it looks like y = sin(bx)' / 'Graph passes through (0,0)... Eliminates all cosine options.'",
+  "misread_fact": "Model: curve passes through the origin. Image: curve has a maximum y=1 at x=0 (and at every integer), i.e. cos 2πx.",
+  "visual_info_required": "The value at x=0 (a peak at y=1) and the period (1).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_144",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "'There is a large area of pink material which looks like bone or cartilage matrix' ... 'The large pink area is likely the skull cap (calvarium)... large empty spaces... CSF-filled sacs' -> hydranencephaly.",
+  "misread_fact": "Model: pink tissue is skull bone enclosing fluid sacs. Image: a whole-mount section of cerebral cortex/white matter with shrunken, narrowed gyri and widened sulci (ulegyria); no bone.",
+  "visual_info_required": "Recognise the tissue as brain with atrophic, mushroom-shaped gyri and widened sulcal spaces.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_19",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "Regions are identified correctly (C Philippines, A Indonesia/Java, E Vietnam), but the model asserts 'Indonesia has the second largest Catholic population in Asia... approx. 16 million vs. approx. 6 million' and picks A and C over the expected Philippines and Vietnam.",
+  "misread_fact": "",
+  "visual_info_required": "Identify which countries boxes A-E enclose (C = Philippines, E = Vietnam, A = Java/Indonesia).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Manage_22",
+  "root_cause": "reasoning",
+  "confidence": 0.9,
+  "decisive_error": "After finding the 18-day critical path via J-K, it claims 'reducing its duration by 2 days reduces the total project duration by 2 days... New critical path duration: 18 - 2 = 16', without re-checking parallel paths: B-G-I-N-P-R-S-T is 17 days, so halving engine time saves only 1 day (it also only listed the O branch, 16.5, not P).",
+  "misread_fact": "",
+  "visual_info_required": "All durations and predecessor lists from the activity table (read correctly by the model).",
+  "secondary_cause": "calculation",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_70",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "'Image A: ... second line (G), third line (B), and fourth line (D)... G Major', 'Image C: ... C Major', 'Image D: ... F Major' - it misreads staff positions, finds three major triads, then picks via a contrived option-label match.",
+  "misread_fact": "Model: A = G-B-D, C = C-E-G (upper spaces), D = F-A-C (spaces). Image: A = C-E-G (ledger line, 1st and 2nd lines), B = B-D-F below the staff, C = B-D-F on lines 3-5 (diminished), D = E-G-B on lines 1-3 (minor); only A is major.",
+  "visual_info_required": "Exact line/space positions of the three noteheads in each of the four triads.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_2",
+  "root_cause": "perception",
+  "confidence": 0.9,
+  "decisive_error": "'Note 1: On the middle line (B). Accidental: Flat. So Bb' then reads an ascending Bb, Cb, Db, Eb, F sequence and declares a whole step.",
+  "misread_fact": "Model: scale starts on middle-line Bb and ascends Bb-Cb-Db-Eb-F. Image: scale starts on high Bb above the staff and descends by semitones (Bb, A, Ab, G, Gb, F, E, Eb, D, Db, C, ...) down to middle-line Bb.",
+  "visual_info_required": "Pitch and accidental of each of the 13 notes and the descending direction of the scale.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_246",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "The model correctly recognises both butane (image 2) and the plain octagon/cyclooctane (image 4) as having only single bonds and picks butane as the 'classic' saturated hydrocarbon; the gold (octagon) is not uniquely correct because butane is unquestionably saturated.",
+  "misread_fact": "",
+  "visual_info_required": "Which structures contain C=C double bonds (images 1 and 3) versus only single bonds (images 2 and 4).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Geography_530",
+  "root_cause": "reasoning",
+  "confidence": 0.85,
+  "decisive_error": "Images are identified correctly ('Salt Crystals -> First Image. Quartz Crystals -> Second Image'), but the model does not read the option text and assumes 'Option A is \"Salt: Image 1, Quartz: Image 2\"', whereas that pairing is option B.",
+  "misread_fact": "",
+  "visual_info_required": "Image 1 shows cubic (halite) crystals and image 2 shows elongated hexagonal quartz prisms.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_123",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "'Option A: Has 4 flats. (Bb, Eb, Ab, Db). This is Ab Major. Incorrect.' - eliminates the treble-clef option by miscounting, then chooses the bass-clef D.",
+  "misread_fact": "Model: A has 4 flats. Image: A (treble clef) has 6 flats in the standard Gb-major pattern; B and C are C clefs (read as illegible '13'), D is bass clef with 6 flats.",
+  "visual_info_required": "Number and staff positions of the flats in each clef's signature.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Public_Health_239",
+  "root_cause": "ambiguous",
+  "confidence": 0.85,
+  "decisive_error": "The model reads the table correctly and computes 1003/1233 - 581/645 = -0.0873, which matches no option; it picks the nearest (-0.086) while the gold is -0.081, which does not follow from the table.",
+  "misread_fact": "",
+  "visual_info_required": "Vaccinated counts and totals for School A (1003/1233) and School C (581/645).",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Computer_Science_6",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "'There is a large gap between the test error (J_test) and the training error (J_train). The top curve is much higher than the bottom curve.' -> high variance.",
+  "misread_fact": "Model: large persistent gap, J_train stays low. Image: the two curves converge and plateau almost together at a relatively high error with only a tiny gap (high bias).",
+  "visual_info_required": "That J_train and J_test converge to nearly the same high plateau as m grows.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_128",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "It correctly recalls the forgetting curve ('drops rapidly then levels off') but dismisses the matching figure: 'An L-shape. Just a corner. Doesn't represent a relationship' / 'Image 1: Just axes', concluding no decay curve is present and choosing the staircase curve.",
+  "misread_fact": "Model: the L-shaped figure is an empty axis frame with no data. Image 2: a curve that drops almost vertically at the start and then runs flat - the steep-then-flat forgetting curve (no separate axes drawn).",
+  "visual_info_required": "Recognise the L-shaped line in image 2 as a curve of rapid initial loss followed by a plateau.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ }
+]

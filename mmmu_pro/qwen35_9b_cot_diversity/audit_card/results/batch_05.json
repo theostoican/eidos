@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_History_117",
+    "root_cause": "ambiguous",
+    "confidence": 0.5,
+    "decisive_error": "The model correctly identifies Versailles and picks G ('decline of feudalism due to the rise of centralized governments'), dismissing the keyed option with 'I: Tax revenues (No)... the image doesn't directly show taxes or revenue collection'. The key (I) expects the link 'monumental palace = display of wealth from increased tax revenue', but G is at least as defensible a reading of the same image.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the building as the Palace of Versailles, i.e. monumental royal architecture of an absolutist state financed by state revenue.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Design_20",
+    "root_cause": "knowledge",
+    "confidence": 0.8,
+    "decisive_error": "The model describes the geometric metal teapot accurately but attributes it to the 20th century: 'This is characteristic of Modernism, specifically the Bauhaus movement ... from the mid-20th century', then invents attributions ('Barbara Bestor teapot (c. 1954)'). The object is a 19th-century (Christopher Dresser, c. 1879) piece of the industrial era, which the model did not know; it also rejected G because 'Industrialization is a process, not typically a design period'.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the specific object (the square, diamond-set electroplated teapot with ebonised handle by Christopher Dresser) rather than only its geometric style.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Psychology_78",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "The model reads both figures correctly (deprived-eye acuity jumps from ~3 to ~6.7 after darkness; NF-L falls from ~87 to ~45 to ~25) and concludes E ('darkness increases neuroplasticity'), rejecting the key with 'Exp 2 measures a protein (NF-L). It doesn't directly show rerouting.' That objection is valid: E follows more directly from the data than the keyed I ('evidence that visual nerves can be rerouted').",
+    "misread_fact": "",
+    "visual_info_required": "Read from Fig. 1 that the deprived eye recovers to normal acuity after the dark period and from Fig. 2 that NF-L density falls with 10 and 15 days of dark rearing.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Sociology_40",
+    "root_cause": "knowledge",
+    "confidence": 0.7,
+    "decisive_error": "After correctly identifying Durkheim, the model decides 'In multiple choice questions about theorists, usually the specific jargon word is the answer ... it's highly probable that I is the intended answer' and picks Collective Effervescence. Durkheim's actual claim is that religion is the root/origin of everything social; the model did not recall that and substituted a test-taking heuristic.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the portrait as Emile Durkheim.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Energy_and_Power_202",
+    "root_cause": "knowledge",
+    "confidence": 0.6,
+    "decisive_error": "The model recalls wrong ammonia saturation-table values: 'T = 60°C: s_f = 1.2140, s_g = 5.1190' and 'P = 200 kPa -> T_sat = 10°C' (190 kPa ammonia saturates near -20°C). The keyed value 4.6577 kJ/kg K is s_g of ammonia at 60°C (state 2 = state 3 entropy); with no usable table values the model matched a guessed s_fg at the low pressure to option J.",
+    "misread_fact": "",
+    "visual_info_required": "From the T-s diagram: the cycle is a rectangle under the dome with state 1 on the saturated-liquid line and state 2 on the saturated-vapor line at T_H, and 2-3 isentropic, so the entropy sought is s_g at 60°C.",
+    "secondary_cause": "ambiguous",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Geography_10",
+    "root_cause": "ambiguous",
+    "confidence": 0.7,
+    "decisive_error": "No clear model error can be isolated: it reads the figure correctly ('the rectangle is clearly taller than wide', v axis oblique in (b)) and derives I_u(a) < I_v(a) and I_u(b) = I_v(b) by valid mechanics. The option strings are OCR-garbled ('l.(a) >L(a);l(b)>l,(b)') so which symbol is I_u vs I_v cannot be determined, and the keyed J asserts an inequality for (b) although a centred circle in a square gives equal centroidal moments about any axis.",
+    "misread_fact": "",
+    "visual_info_required": "See that the rectangular hole in (a) is taller than wide with u horizontal and v vertical, and that in (b) the circular hole is centred in the square with v an oblique centroidal axis.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Psychology_29",
+    "root_cause": "reasoning",
+    "confidence": 0.65,
+    "decisive_error": "The model maps the scenario onto the review curves: 'Summer 2: Retake (Review 1). You are now on the \"Second review\" trajectory' and concludes 'Score increases each year'. The question only says the test is retaken (no relearning of the course), so the single 'First learning exposure' forgetting curve applies: sharp decline at first, then less and less (E). Retaking a test was treated as equivalent to relearning the material.",
+    "misread_fact": "",
+    "visual_info_required": "Read the shape of the forgetting curve(s): steep initial drop that flattens out over time (and that later-review curves start later and decay more slowly).",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_21",
+    "root_cause": "ambiguous",
+    "confidence": 0.45,
+    "decisive_error": "The model asserts 'It looks like sheets of small blue cells. That is the hallmark of Medulloblastoma' and then falls back on the prior '3 year old + Posterior Fossa = Medulloblastoma'. The image is a tiny whole-slide scanning view of two purple tissue fragments with haemorrhage in which neither small blue cells nor perivascular pseudorosettes can be resolved, so the image itself does not discriminate ependymoma from medulloblastoma; the choice was made on epidemiology.",
+    "misread_fact": "",
+    "visual_info_required": "At scanning power, a lobulated cellular tumour with paler nucleus-free (perivascular) zones suggesting ependymoma rather than uniform sheets; essentially not resolvable at the supplied resolution.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Design_66",
+    "root_cause": "ambiguous",
+    "confidence": 0.65,
+    "decisive_error": "The model correctly identifies a Japanese ukiyo-e landscape print and Japonisme, then notes 'A, B, and E all describe features largely absent in the work ... This suggests a flawed question' and picks E (linear perspective). With the 10-option expansion several options (religious iconography, chiaroscuro, linear perspective, historical events) are also not ways ukiyo-e influenced Western painting, so the keyed F is not uniquely correct; the model additionally asserted 'F. fascination with urban settings ... definitely influenced Westerners'.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the image as a Japanese ukiyo-e woodblock landscape (flat colour planes, cropped tree and building, rural snow scene with travellers on a bridge), not an urban scene.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Materials_30",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "The model states 'Looking at the diagram, the x-axis (labeled x and x') is horizontal' and computes strain along the horizontal line through A, 5/(800 sin45°) = 0.00884. In the figure only x' is horizontal; the x axis runs along the inclined lower 800 mm edge of the plate, so epsilon_x = (sqrt(800^2+5^2-2*800*5*cos135°) - 800)/800 = 0.00443.",
+    "misread_fact": "Model: x axis is horizontal (same as x'). Image: x' is the horizontal axis through A; x is the oblique axis along the lower 800 mm side (label at bottom-left), with y along the upper side.",
+    "visual_info_required": "Read the axis labels: x lies along the inclined 800 mm side (45° to the fixed vertical base) while x' is the horizontal axis, and A moves 5 mm horizontally.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Agriculture_278",
+    "root_cause": "perception",
+    "confidence": 0.6,
+    "decisive_error": "The model describes the scene as 'a row of potato plants growing next to an irrigation pipe' and says 'the grass is okay', then builds its diagnosis on 'there is a definite reddish-purple coloration on the stems of the yellowing plants ... Purple stems + Yellowing leaves = Phytoplasma'. The image shows a strip of yellowed, dying weeds/grass along the lawn edge next to a metal edging strip, exactly beside the affected potatoes (herbicide sprayed along the edge and drifting), and the potato stems are green.",
+    "misread_fact": "Model: grass is okay; stems of yellowing plants are definitely reddish-purple; white object is an irrigation pipe. Image: a band of yellow, dead/dying vegetation runs along the bed edge beside the affected plants; potato stems are green; the white object is a border/edging strip.",
+    "visual_info_required": "Notice the band of killed, yellowed weeds/grass along the edge of the bed directly adjacent to the yellowing potato tops, indicating herbicide applied along the edge.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Agriculture_4",
+    "root_cause": "reasoning",
+    "confidence": 0.55,
+    "decisive_error": "The model notices the decisive feature ('The loop near the bottom looks like a \"girdle root\" where the root grew in a circle ... This can happen when a plant is in a container') but dismisses it: 'It looks like a natural curve' and concludes 'G. There is no problem' because the foliage is green, ignoring that the question presupposes an issue and that a coiled taproot is the sign of a pot-bound plant.",
+    "misread_fact": "",
+    "visual_info_required": "See that the taproot ends in a tight closed coil/loop at the bottom, the mark of root circling in a too-small pot, while the foliage is healthy.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Electronics_19",
+    "root_cause": "perception",
+    "confidence": 0.95,
+    "decisive_error": "The model reads the dot convention wrongly: 'Left coil: Top is a dot. Right coil: Top is a dot.' In the image the dot on L2 is at the bottom terminal, so with v2 defined + at the top, v2 = -M di1/dt = -90 cos t; the model's otherwise correct method gave +90 cos t.",
+    "misread_fact": "Model: both coils have their dots at the top terminal. Image: L1's dot is at the top, L2's dot is at the bottom (the M arrow points to the top of L1 and the bottom of L2).",
+    "visual_info_required": "Read the dot positions on the two coupled coils (top on L1, bottom on L2), the v2 polarity (+ at top), and the values i1 = 10 sin t, i2 = 0, M = 9 H.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Agriculture_39",
+    "root_cause": "reasoning",
+    "confidence": 0.5,
+    "decisive_error": "The model considers the keyed option and rejects it on a literal reading: '\"False sense of security\" is a side effect. So C is the best descriptor of \"effectiveness\"'. The intended point is that a substandard nuisance mask is not merely weaker protection but makes the operator believe they are protected; the model chose the literal-physical option 'Provides limited protection', which is itself a defensible statement.",
+    "misread_fact": "",
+    "visual_info_required": "See that the left mask is a thin, uncertified single-strap nuisance dust mask next to a certified 3M 8810 FFP2 respirator.",
+    "secondary_cause": "ambiguous",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_History_217",
+    "root_cause": "reasoning",
+    "confidence": 0.75,
+    "decisive_error": "The model reads the edicts correctly (shogunal control of marriages, dress, frugality, officials) but eliminates the key with 'J. Period of civil war: That was the Sengoku period *before* the Tokugawa' / 'J is the cause of the Tokugawa, not the context of their laws', then picks Sakoku because it is 'the big keyword associated with Tokugawa'. Edicts restraining daimyo alliances are a response to the preceding daimyo civil wars; they have nothing to do with foreign isolation.",
+    "misread_fact": "",
+    "visual_info_required": "Read the table text: the edicts regulate daimyo/samurai marriages (factional alliances = treason), dress, frugality and choice of officials, i.e. internal control of the warrior class.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Computer_Science_273",
+    "root_cause": "knowledge",
+    "confidence": 0.6,
+    "decisive_error": "The model reads all four trees correctly but applies the wrong B-tree insertion procedure: it inserts G into the full leaf first and then splits the 4-key node choosing the pivot arbitrarily ('If we promote G: Left child gets B, Right child gets H, I ... This keeps the cluster H, I intact'). The standard t=2 algorithm splits a full node before insertion around its median: leaf B H I splits on H (H moves up, giving H L under root P) and G then joins B, i.e. leaves 'B G' and 'I' (image 3).",
+    "misread_fact": "",
+    "visual_info_required": "Read the keys of the original tree (root L P U; leaves B H I, N, Q T, V X Z) and of each candidate tree (image 2: G L with leaves B / H I; image 3: H L with leaves B G / I; image 4: root I P U).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  }
+]

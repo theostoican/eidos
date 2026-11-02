@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_Geography_150",
+    "root_cause": "knowledge",
+    "confidence": 0.75,
+    "decisive_error": "The model equates Cohen's shatterbelts with the Pivot Area: \"Cohen's main thesis is the Pivot Area *is* the Shatterbelt. So conflicts occur *in* the Shatterbelt (Pivot Area).\" It also invents a wrong definition of the zones (Inner Crescent = wealthy West, Outer Crescent = developing world), whereas these are Mackinder's zones and Cohen's shatterbelts lie in the Inner Crescent (rimland) between the Pivot Area and the Outer Crescent.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the Mackinder-style map: solid polygon = Pivot Area (heartland), band between solid polygon and dashed arc = Inner Crescent, beyond dashed arc = Outer Crescent.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Computer_Science_158",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "No genuine model error: its SRTF simulation (P1 0-6, P4 6-9, P3 9-16, P2 16-24) is correct for bursts 6,8,7,3 and no chart shows it, so 'None of the other answers' is defensible. The gold chart (image 4: P1 0-1, P2 1-5, P4 5-10, P1 10-17, P3 17-26) is the textbook answer for bursts 8,4,9,5, not for the bursts stated in the question.",
+    "misread_fact": "",
+    "visual_info_required": "Read the process order and time boundaries of each of the five Gantt charts and compare with the computed preemptive-SJF schedule.",
+    "secondary_cause": "perception",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Agriculture_37",
+    "root_cause": "reasoning",
+    "confidence": 0.6,
+    "decisive_error": "The model notices the rings (\"several clearly have ring-like structures... look like target boards\") but then argues \"'Spots' is the better descriptor because it applies to the entire collection of symptoms\" and that ringspot is 'usually viral/chlorotic', choosing the generic option over the specific one that best describes the lesions.",
+    "misread_fact": "",
+    "visual_info_required": "See that almost every lesion is a dark ring with a green centre (ring-shaped, often coalescing), not a solid spot.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Art_Theory_8",
+    "root_cause": "perception",
+    "confidence": 0.45,
+    "decisive_error": "It rules out the gold option early by asserting \"E. hierarchical scale: The central standing figure is larger than the others below him\" (later: \"the black man is huge\", \"significantly larger than the others\"), so E is treated as exhibited and it falls back on 'vibrant colors'.",
+    "misread_fact": "Model: the standing figure at the top of the pyramid is much larger than the other figures. Image: all figures are drawn at naturalistic, consistent scale; the signalling figure at the apex is if anything smaller (further back) than the foreground bodies - there is no hierarchical scaling.",
+    "visual_info_required": "Compare the relative sizes of the figures to see that they follow natural perspective rather than importance-based (hierarchical) scale.",
+    "secondary_cause": "ambiguous",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Clinical_Medicine_2",
+    "root_cause": "perception",
+    "confidence": 0.7,
+    "decisive_error": "The model reads the strip as 1:1 sinus conduction: \"Every QRS is preceded by a P wave. And every P wave is followed by a QRS\" and \"Atrial flutter: Sawtooth waves. I don't see clear flutter waves\"; it later invents a single dropped beat \"between the 3rd and 4th QRS\" to reach Mobitz II.",
+    "misread_fact": "Model: one P wave per QRS, rate ~75, with one isolated dropped beat. Image: R-R intervals are regular throughout and there are several regular small atrial deflections (about 3) between every pair of QRS complexes in all three leads, i.e. a rapid regular atrial rhythm with fixed block (flutter waves), no isolated pause.",
+    "visual_info_required": "Count the atrial deflections between consecutive QRS complexes and note the regular ventricular rhythm.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Sociology_17",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "Image correctly read as 'SOCIETY', but the model misattributes the definitions: \"Society = A (Broader...). Community = C (Shared territory/culture)\", claiming A is 'a direct quote from many textbooks'. The standard sociology textbook definition of society is 'people who interact in a defined territory and share a culture' (C); A is the dictionary definition of community.",
+    "misread_fact": "",
+    "visual_info_required": "Read the caption 'SOCIETY' under the illustration of diverse people.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Pharmacy_23",
+    "root_cause": "ambiguous",
+    "confidence": 0.8,
+    "decisive_error": "No clear model error: the N-OMe nitrogen adds to the terminal CH2 of the 2-substituted acrylate (sp2 carbon) giving a six-membered ring containing both alkene carbons, i.e. 6-endo-trig (allowed), which is what the model answered. The gold '6-endo-tet' is inconsistent with attack on a trigonal carbon.",
+    "misread_fact": "",
+    "visual_info_required": "Identify that the electrophile is the exocyclic C=CH2 of the acrylate, that N bonds to the terminal CH2, and count the atoms of the new piperidine ring.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_24",
+    "root_cause": "perception",
+    "confidence": 0.45,
+    "decisive_error": "The model asserts a texture that is not visible at this scan magnification: \"The brain tissue shows diffuse vacuolation (spongiosis). The neuropil looks like a sponge with many small empty spaces\" / \"looks like a sheet of foam rubber\", and from that concludes CJD.",
+    "misread_fact": "Model: diffuse lace-like/spongy vacuolation of the whole section. Image: a whole-slide low-power H&E of cortex and underlying white matter with smooth, solid parenchyma and ill-defined patchy areas of pallor in the white matter (cortical ribbon preserved); no spongiform texture is discernible.",
+    "visual_info_required": "Recognise patchy, multifocal pale (demyelinated) areas confined to the white matter with spared cortex on a low-power brain section.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Music_17",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "The model misreads the note positions and accidentals: \"1. Eb (Flat symbol on the bottom line) ... 5. Bbb (Double flat symbol on the third line) ... 6. Cb (Open note ... implied flat)\", then fits an 'Eb natural minor' in alto clef.",
+    "misread_fact": "Model: first note on the bottom line, 8th note in the fourth space, a double flat on note 5, flats 'implied' on notes 6-7. Image: eight stepwise notes starting on the second line and ending above the top line, with single flats only on notes 1, 3, 4 and 8 and no double flat - in bass clef this is Bb C Db Eb F G A Bb (B-flat melodic minor).",
+    "visual_info_required": "Read the exact staff position of each of the eight notes and which ones carry a flat, then test each clef.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Chemistry_21",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "The option set has several true statements: G (carboxyl C and its three neighbours coplanar) names exactly the same four atoms as gold J (both C and both O coplanar), and I (N tetrahedral in -NH3+) is also true. The model recognised all three as true and picked G; there is no identifiable error.",
+    "misread_fact": "",
+    "visual_info_required": "Read the Lewis structure: N with four single bonds (+ charge), CH2 carbon, and a carboxyl carbon bonded to the CH2 carbon, =O and -OH.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Materials_4",
+    "root_cause": "perception",
+    "confidence": 0.55,
+    "decisive_error": "The model misreads the figure geometry: \"Section a-a is located at a horizontal distance of 300 mm from the support D ... distance from the load P to section a-a is 600 - 300 = 300 mm\", takes B as the bottom extreme fibre, and approximates the section \"as a solid rectangle of width b = 50 mm and height ... 45 mm\", then applies the straight-beam formula.",
+    "misread_fact": "Model: moment arm 300 mm, B at the bottom fibre, solid 50x45 rectangle. Image: 600 mm is the horizontal distance from P to section a-a, 300 mm is the radius of the curved bar to point A, B is the intermediate point between A (inner) and C (outer) at the flange/web junction, and the cross-section is a T-shape (50 mm wide x 20 mm part plus a 25 mm x 25 mm stem).",
+    "visual_info_required": "Read the 600 mm lever arm, the 300 mm radius of curvature, the positions of A, B, C across the depth, and the T-section dimensions.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Agriculture_262",
+    "root_cause": "knowledge",
+    "confidence": 0.5,
+    "decisive_error": "The model initially notes A's lower leaf is brown/dead and 'fits', but then maps late blight to the dry tan necrosis of C and E (\"C, E = Late Blight\"; \"A = ? (Maybe insect)\"), i.e. it does not know that the dark, greasy, water-soaked collapsing lesion (as on A) is the typical late-blight symptom while dry tan/papery lesions indicate other problems.",
+    "misread_fact": "",
+    "visual_info_required": "Distinguish the dark grey-brown water-soaked, collapsing lesion on leaf A from interveinal chlorosis (B), dry shrivelled tissue (C) and tan papery necrotic patches (D, E).",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Materials_327",
+    "root_cause": "perception",
+    "confidence": 0.65,
+    "decisive_error": "The model misreads the load/dimension layout: \"From A to first load: 2m. From first load to second load: 2m. From second load to C: 1.5m\" and puts a \"Load 1.5 kN at x=4\" on the bottom beam with B at 7 m, then ignores the contact force at C, getting F_B ~1.7 kN instead of 4.4 kN.",
+    "misread_fact": "Model: bottom beam carries 3 kN at 2 m and 1.5 kN at 4 m, C at 5.5 m and B at 7 m from A. Image: the bottom beam carries only the 3 kN load (2 m from A); C is 4 m and bolt B 5.5 m from A; the 1.5 kN and 2 kN loads are both on the upper beam, 1.5 m and 3 m to the right of B, with D 1.5 m beyond.",
+    "visual_info_required": "Read which beam each load acts on and the positions of A, C, B, the loads and D along the dimension chain (2, 2, 1.5, 1.5, 1.5, 1.5 m).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Accounting_99",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "No model error found: cash flows are read correctly and PI(Alpha)=2744.95/2100=1.307, PI(Beta)=4961.5/3700=1.341 are both > 1, so for independent projects the PI rule accepts both (the model's answer). The gold answer (Beta only) treats the projects as mutually exclusive, contradicting the question.",
+    "misread_fact": "",
+    "visual_info_required": "Read the Year 0-3 cash flows for Project Alpha (-2,100; 1,200; 1,100; 900) and Project Beta (-3,700; 800; 2,300; 2,900).",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Design_56",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "The model counts only three plants: \"1 (large left), 1 (mantle), 1 (right side). Total = 3 plants\" and dismisses the fourth as \"a bowl of fruit or something green\" on the coffee table.",
+    "misread_fact": "Model: 3 plants; the only green bowl is decor on the coffee table. Image: 4 plants - the large palm-like plant by the window, the plant in the vase on the mantel, a green potted plant in a dark bowl sitting on the hearth ledge immediately left of the firebox, and the flower arrangement on the side table at right.",
+    "visual_info_required": "Count the plants, including the small potted plant on the hearth directly left of the fire opening.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Clinical_Medicine_23",
+    "root_cause": "perception",
+    "confidence": 0.5,
+    "decisive_error": "Early on the model states \"Kidneys: I don't see obvious renal shadows that are displaced, but they might be obscured or normal size\" and assigns the large flank soft-tissue density to the spleen (\"extends from the diaphragm down to the left iliac crest. That is massive splenomegaly\"), treating the right side as liver.",
+    "misread_fact": "Model: kidneys not enlarged; a single left upper-quadrant mass (spleen). Image: large soft-tissue masses occupy BOTH flanks alongside the spine, extending down to the iliac crests and displacing bowel gas, i.e. bilateral massively enlarged renal outlines.",
+    "visual_info_required": "See the bilateral, paraspinal flank soft-tissue masses reaching the iliac crests and displacing bowel gas, and recognise them as renal outlines.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  }
+]

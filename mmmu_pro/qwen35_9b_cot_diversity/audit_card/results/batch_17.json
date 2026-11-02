@@ -1,0 +1,162 @@
+[
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_20",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "Model treats the round structure as a lesion: 'a large, well-circumscribed, round lesion compressing the adjacent brain tissue. This lesion represents a cyst or nodule', and reads the circled area as a scolex, leading to cysticercosis.",
+  "misread_fact": "Model: large round 'cyst/nodule/mass' with a scolex in the circled area. Image: the round homogeneous structure is a normal brainstem cross-section beside cerebellum; the circled abnormality is exudate/thickened tissue in the leptomeninges at the base (a basilar meningitis), not a parenchymal cyst.",
+  "visual_info_required": "That the pathology is a basilar meningeal exudate (circled) next to normal cerebellum and brainstem, not a cystic parenchymal mass.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_Theory_53",
+  "root_cause": "ambiguous",
+  "confidence": 0.9,
+  "decisive_error": "No model error: the image is Goya's 'El sueno de la razon produce monstruos' (legible inscription) and the model answered Goya; the labelled answer (Piranesi) is wrong.",
+  "misread_fact": "",
+  "visual_info_required": "The inscription and imagery identifying the print as Goya's Capricho 43.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Chemistry_345",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "Model ranks 'Isolated amine basicity > Conjugated amine basicity' and treats the imine/ring-NH compound as a weak base ('imine nitrogens are less basic than amine nitrogens'), missing that the 4-iminopyridine (vinylogous amidine) protonates to an aromatic, resonance-stabilised cation and is the strongest base.",
+  "misread_fact": "",
+  "visual_info_required": "The four structures: benzylamine, benzamide, 4-imino-1,4-dihydropyridine (ring NH plus exocyclic =NH), aniline.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_299",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "Model: 'Box 1 (A): Shows a treble clef with 4 flats' and 'Box 3 ... bass clef with 5 flats ... standard placement', so it rejects box 1 and picks box 3.",
+  "misread_fact": "Model: box 1 is a treble clef with 4 flats; box 3 bass-clef flats are in standard positions. Image: box 1 is a C (alto) clef with 5 flats correctly placed; box 3's bass-clef signature has the last flat misplaced (too high); box 4 is the treble clef.",
+  "visual_info_required": "The clef in each box and the exact staff positions/order of the five flats.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_135",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "Model dismisses the keyed option with 'did they use \"perspective\" as a technical innovation? No, they rejected European perspective', then settles on printing press; Hokusai's landscape prints are known for adopting imported Western linear perspective.",
+  "misread_fact": "",
+  "visual_info_required": "That this is a Hokusai-style ukiyo-e landscape with a receding bridge showing Western-style spatial recession.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_470",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "The expansion-factor tables (4.6-4.8) are not in the image and the model invents them: 'For March, the factor is typically around 1.1 (or 1.15 ...)' and assumes a uniform 24-hour expansion, tuning factors to hit 7320.",
+  "misread_fact": "",
+  "visual_info_required": "The seven hourly volumes (sum 1865); the hourly, daily and monthly expansion factors are needed but not shown.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_55",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "Model: 'The colon loops (ascending, transverse, descending) are smooth and tubular. The haustral folds are gone' -> lead-pipe colon -> ulcerative colitis.",
+  "misread_fact": "Model: peripheral loops are colon that is smooth, featureless, haustra absent. Image: a small-bowel follow-through; the peripheral loops show prominent transverse fold markings (not smooth), and the abnormality is in clumped/separated, irregular small-bowel (ileal) loops in the lower abdomen/pelvis.",
+  "visual_info_required": "That the study is a small-bowel series with abnormal, separated/narrowed ileal loops while other loops retain a fold pattern.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Computer_Science_25",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "Model: 'In the top-left region, there is a blue dot at approximately (30, 15) and a red triangle slightly to its right ... Blue class is to the left of the Red class', concluding the classes are interleaved and a line cannot work.",
+  "misread_fact": "Model: at the top a blue point lies left of a red triangle, so ordering flips. Image: all top blue circles are to the right of the red triangles; classes are cleanly split left/right by a slanted line except a single blue outlier inside the red cluster.",
+  "visual_info_required": "That the two clusters are linearly separable apart from one blue outlier among the red triangles.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_23",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "Model: 'Time Signature: The image shows 6/8. This is a compound duple meter', then cannot make the bar add up and picks the 4/4 box.",
+  "misread_fact": "Model: time signature 6/8 (two beats). Image: time signature is 9/8 (three dotted-crotchet beats), so the simple-time equivalent is 3/4 with a triplet on beat 1 (box 3).",
+  "visual_info_required": "The 9/8 time signature and the note values/duplet in the bar, plus the time signatures and triplet/dot markings of the three options.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Physics_20",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "Model applies Lenz's law correctly: magnet moving away is attracted back, 'the force on the magnet is attractive, pulling it to the Right'. The key says force to the left, which contradicts Lenz's law for a receding magnet.",
+  "misread_fact": "",
+  "visual_info_required": "Magnet orientation (S facing the solenoid), velocity to the left, winding sense and which coil end connects to A and B.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Art_Theory_249",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "Model recognises Hagia Sophia and pendentives ('there are four great pendentives') but discards option A ('\"penthouses\" is wrong') and instead argues the plan's corner curves are squinches, choosing J.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the building as Hagia Sophia, whose dome sits on pendentives carried by four massive piers.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Materials_96",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "Model: 'The small blue spheres in the bottom phase (brown matrix) are sitting between the large brown spheres. They are occupying the void spaces (interstices)'.",
+  "misread_fact": "Model: blue atoms in the lower phase are small and sit in gaps between host atoms. Image: the blue atoms in the brown phase are the same size as the brown atoms and occupy regular lattice sites (substitutional), as do the brown atoms in the blue phase; no interstitial atoms.",
+  "visual_info_required": "Whether impurity atoms are the same size and on lattice sites (substitutional) or smaller and between sites (interstitial) in each phase.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_173",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "Model misdescribes the views from the start (top view has 'a larger rectangular area with hatching'; '(a) and (b) and (d) have flat top edges (no notch)') and infers an asymmetric notch at the back, choosing (c).",
+  "misread_fact": "Model: top view contains hatched regions and is asymmetric front/back; option (b) is flat-topped. Image: top view is an unhatched symmetric ring with a slot across the full diameter; (b) shows the slot gap across the top, symmetric hatched walls and the side-hole circle.",
+  "visual_info_required": "Hollow cylinder with a through slot across the top and transverse side holes; compare with the four sectioned left views.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Materials_6",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "Model places the vector as 'Start (1/2, 0, 1/2). End (0, 1/3, 1)', giving a nonzero z component and [-323].",
+  "misread_fact": "Model: tail at (1/2,0,1/2), head at (0,1/3,1). Image: the vector lies entirely in the top face (z=c): tail on the front top edge at y=b/2, head on the right top edge at x=a/3, i.e. (1,1/2,1)->(1/3,1,1), giving [-430].",
+  "visual_info_required": "The tail and head positions on the top-face edges and what the 1/2 and 1/3 labels measure.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Biology_8",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "Model guesses from half-remembered behaviour that the looping path B lets the crow 'retrieve the whelk faster'; the keyed rationale (path A for a wider view against theft) is not derivable from the drawing and does not match the usual account of Zach's study, and the 8 samples scatter over 7 options.",
+  "misread_fact": "",
+  "visual_info_required": "Path A is a vertical ascent and straight drop; path B is an arcing/looping flight before the drop.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Mechanical_Engineering_17",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "Model: 'Image C: Shows a circle with a small rectangular notch on the right' and prefers it over A on size; it also calls the keyway outline 'dashed lines'.",
+  "misread_fact": "Model: option C has an open rectangular notch at the right; keyway drawn dashed. Image: option C shows a closed rectangle inside the section that does not break the circular outline; only A (right), B (left) and D (top) are open keyway notches, and the keyway in the main view is drawn with solid lines (visible, facing the viewer).",
+  "visual_info_required": "The keyway's position on the shaft relative to the viewing direction of A-A, and which option shows an open slot on the correct side.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ }
+]

@@ -1,0 +1,446 @@
+[
+ {
+  "id": "validation_Music_20",
+  "subject": "Music",
+  "question": "Among the following melody fragments, which are compound meters? \n <image 1>",
+  "options": {
+   "A": "CBD",
+   "B": "ABCD",
+   "C": "BD",
+   "D": "BAC",
+   "E": "CD",
+   "F": "ACD",
+   "G": "BC",
+   "H": "AC",
+   "I": "AB",
+   "J": "BCD"
+  },
+  "correct_answer": "B",
+  "model_answer": "E",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Music_20_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Music_20_ref1.png"
+  ],
+  "model_reasoning": "To determine which melody fragments are in compound meters, we need to understand the characteristics of compound meters. Compound meters typically have a time signature that includes a 6/8 or 12/8 signature, indicating a combination of three beats per measure.\n\nLet's analyze each fragment:\n\n- **Fragment A**: The time signature is 3/4, which is a simple meter.\n- **Fragment B**: The time signature is 3/4, which is a simple meter.\n- **Fragment C**: The time signature is 3/4, which is a simple meter.\n- **Fragment D**: The time signature is 3/4, which is a simple meter.\n\nSince none of the fragments have a time signature of 6/8 or 12/8, they are all in simple meters.\n\nTherefore, there are no compound meters among the given fragments.\n\nAnswer: E",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.7,
+   "decisive_error": "The model claims \"Fragment A: The time signature is 3/4\" (and the same for B, C and D), but no time signatures appear in the fragments; the meter has to be inferred from note durations and groupings, such as dotted values and groups of three.",
+   "misread_fact": "Model: each fragment is marked 3/4; screenshot: no time signatures are shown, and the rhythms (dotted half + dotted quarter, triple groupings) indicate compound meters.",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Materials_7",
+  "subject": "Materials",
+  "question": "A shear spring is made from two blocks of rubber, each having a height h, width b, and thickness a. The blocks are bonded to three plates as shown. If the plates are rigid and the shear modulus of the rubber is G, determine the displacement of plate A if a vertical load P is applied to this plate. Assume that the displacement is small so that $\\delta $=a tan$\\gamma $ $\\approx $ a $\\gamma $. <image 1>",
+  "options": {
+   "A": "Pab/(bhG)",
+   "B": "Pab/(2baG)",
+   "C": "2Pa/(2bhG)",
+   "D": "2Pa/(2baG)",
+   "E": "Pab/(2hG)",
+   "F": "Pa/(2baG)",
+   "G": "Pa/(2bhG)",
+   "H": "Pab/(4bhG)",
+   "I": "2Pa/(bhG)",
+   "J": "Pa/(bhG)"
+  },
+  "correct_answer": "G",
+  "model_answer": "J",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Materials_7_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Materials_7_ref1.png"
+  ],
+  "model_reasoning": "To determine the displacement of plate A in the given shear spring configuration, we need to use the concept of shear deformation in solids.\n\n1. **Identify the given parameters and relationships:**\n   - Height of each rubber block: \\( h \\)\n   - Width of each rubber block: \\( b \\)\n   - Thickness of each rubber block: \\( a \\)\n   - Vertical load applied: \\( P \\)\n   - Shear modulus of rubber: \\( G \\)\n   - Displacement of plate A: \\( \\delta \\)\n\n2. **Understand the deformation:**\n   - The load \\( P \\) causes the rubber blocks to deform laterally.\n   - The displacement \\( \\delta \\) can be approximated as \\( \\delta = a \\tan \\gamma \\approx a \\gamma \\), where \\( \\gamma \\) is the angle of shear strain.\n\n3. **Calculate the shear strain \\( \\gamma \\):**\n   - The shear strain \\( \\gamma \\) is related to the load \\( P \\) and the dimensions of the rubber block.\n   - The shear stress \\( \\tau \\) in the rubber block is given by:\n     \\[\n     \\tau = \\frac{P}{bh}\n     \\]\n   - The shear strain \\( \\gamma \\) is related to the shear stress \\( \\tau \\) and the shear modulus \\( G \\):\n     \\[\n     \\gamma = \\frac{\\tau}{G} = \\frac{P}{bhG}\n     \\]\n\n4. **Relate the shear strain to the displacement:**\n   - The displacement \\( \\delta \\) is given by:\n     \\[\n     \\delta = a \\gamma = a \\left( \\frac{P}{bhG} \\right) = \\frac{Pa}{bhG}\n     \\]\n\n5. **Compare with the given options:**\n   - The calculated displacement \\( \\delta \\) matches option (J).\n\nAnswer: J",
+  "first_pass": {
+   "root_cause": "reasoning",
+   "perception_kind": "",
+   "confidence": 0.75,
+   "decisive_error": "The model takes the full load as acting on a single block: \"The shear stress \\( \\tau \\) in the rubber block is given by: \\tau = \\frac{P}{bh}\". Plate A is bonded between two blocks, so each block carries P/2 (tau = P/(2bh)), giving delta = Pa/(2bhG).",
+   "misread_fact": "",
+   "secondary_cause": "",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Pharmacy_414",
+  "subject": "Pharmacy",
+  "question": "The four isotopes of lead are shown below, each with its percent by mass abundance and the composition of its nucleus. Using these data, calculate the approximate atomic mass of lead. <image 1>",
+  "options": {
+   "A": "209amu",
+   "B": "211amu",
+   "C": "202amu",
+   "D": "205amu",
+   "E": "204amu",
+   "F": "208amu",
+   "G": "203amu",
+   "H": "210amu",
+   "I": "207amu",
+   "J": "206amu"
+  },
+  "correct_answer": "I",
+  "model_answer": "F",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Pharmacy_414_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Pharmacy_414_ref1.png"
+  ],
+  "model_reasoning": "To calculate the approximate atomic mass of lead using the given isotopes and their abundances, we need to use the weighted average of the masses of each isotope.\n\nThe formula for the atomic mass \\( A \\) is:\n\\[ A = \\sum (\\text{mass of isotope} \\times \\text{abundance of isotope}) \\]\n\nGiven isotopes and their abundances:\n1. \\( 203.97 \\, \\text{amu} \\) with \\( 1.4\\% \\)\n2. \\( 206.975 \\, \\text{amu} \\) with \\( 22.1\\% \\)\n3. \\( 207.976 \\, \\text{amu} \\) with \\( 24.1\\% \\)\n4. \\( 208.980 \\, \\text{amu} \\) with \\( 52.4\\% \\)\n\nNow, let's calculate the contribution of each isotope to the total atomic mass:\n\n1. Contribution from \\( 203.97 \\, \\text{amu} \\):\n\\[ 203.97 \\, \\text{amu} \\times 0.014 = 2.85558 \\, \\text{amu} \\]\n\n2. Contribution from \\( 206.975 \\, \\text{amu} \\):\n\\[ 206.975 \\, \\text{amu} \\times 0.221 = 45.717775 \\, \\text{amu} \\]\n\n3. Contribution from \\( 207.976 \\, \\text{amu} \\):\n\\[ 207.976 \\, \\text{amu} \\times 0.241 = 50.089216 \\, \\text{amu} \\]\n\n4. Contribution from \\( 208.980 \\, \\text{amu} \\):\n\\[ 208.980 \\, \\text{amu} \\times 0.524 = 108.99952 \\, \\text{amu} \\]\n\nSumming these contributions gives the total atomic mass:\n\\[ 2.85558 + 45.717775 + 50.089216 + 108.99952 = 207.661091 \\, \\text{amu} \\]\n\nRounding to the nearest whole number, the atomic mass is approximately \\( 208 \\, \\text{amu} \\).\n\nTherefore, the correct answer is:\nAnswer: F",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.5,
+   "decisive_error": "It lists \"207.976 amu with 24.1%\" and \"208.980 amu with 52.4%\", but the 24.1% nucleus is 82p+124n (mass about 206) and the 52.4% nucleus is 82p+126n (about 208). With the depicted compositions its own weighted average gives about 207.2, i.e. 207 amu.",
+   "misread_fact": "Model: the 24.1% and 52.4% isotopes have masses 207.976 and 208.980 amu; screenshot: 24.1% is 82p+/124n0 (mass number 206) and 52.4% is 82p+/126n0 (mass number 208).",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "test_Biology_267",
+  "subject": "Biology",
+  "question": "In the Mediastinum, identify the 103 structure. <image 1>",
+  "options": {
+   "A": "Pulmonary veins",
+   "B": "Trachea",
+   "C": "Thoracic duct",
+   "D": "Inferior vena cava",
+   "E": "Pulmonary artery",
+   "F": "Vagus nerve",
+   "G": "Pericardium",
+   "H": "Oesophagus",
+   "I": "Greater splanchnic nerve",
+   "J": "Aorta"
+  },
+  "correct_answer": "C",
+  "model_answer": "J",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Biology_267_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Biology_267_ref1.png"
+  ],
+  "model_reasoning": "To identify the structure labeled as 103 in the mediastinum, let's analyze the image and the options provided:\n\n1. **Option (A) Pulmonary veins**: These are blood vessels that carry deoxygenated blood from the lungs to the heart. They are typically located near the heart but not at the top of the mediastinum.\n2. **Option (B) Trachea**: This is the windpipe that carries air to and from the lungs. It is located anteriorly in the neck and does not extend into the mediastinum.\n3. **Option (C) Thoracic duct**: This is a lymphatic vessel that drains lymph from the lower half of the body. It is located in the mediastinum but is not typically labeled as 103.\n4. **Option (D) Inferior vena cava**: This vein carries deoxygenated blood from the lower body to the heart. It is located in the mediastinum but is not typically labeled as 103.\n5. **Option (E) Pulmonary artery**: This artery carries oxygenated blood from the heart to the lungs. It is located in the mediastinum but is not typically labeled as 103.\n6. **Option (F) Vagus nerve**: This is a cranial nerve involved in autonomic functions. It is not typically located in the mediastinum.\n7. **Option (G) Pericardium**: This is the sac surrounding the heart. It is not typically labeled as 103.\n8. **Option (H) Oesophagus**: This is the tube that carries food from the mouth to the stomach. It is located in the mediastinum but is not typically labeled as 103.\n9. **Option (I) Greater splanchnic nerve**: This is a branch of the sympathetic nervous system. It is not typically located in the mediastinum.\n10. **Option (J) Aorta**: This is the largest artery in the body, carrying oxygenated blood from the heart. It is located in the mediastinum and is often labeled as such.\n\nGiven the location and typical labeling in anatomical diagrams, the structure labeled as 103 is most likely the Aorta.\n\nAnswer: J",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.4,
+   "decisive_error": "The model never locates the target of label 103. It concludes: \"Given the location and typical labeling in anatomical diagrams, the structure labeled as 103 is most likely the Aorta.\" In fact, the 103 leader line ends on a thin vessel in the upper posterior mediastinum beside the vertebral column, not on the large aortic arch or descending aorta.",
+   "misread_fact": "Model: 103 is the aorta. Screenshot: the 103 pointer ends on a slender longitudinal vessel near the vertebral bodies at the top of the posterior mediastinum, distinct from the thick arched aorta.",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Basic_Medical_Science_17",
+  "subject": "Basic_Medical_Science",
+  "question": "<image 1>Hydrophobic region of the cell membrane?",
+  "options": {
+   "A": "C",
+   "B": "B",
+   "C": "D",
+   "D": "A",
+   "E": "E"
+  },
+  "correct_answer": "E",
+  "model_answer": "D",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Basic_Medical_Science_17_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Basic_Medical_Science_17_ref1.png"
+  ],
+  "model_reasoning": "To determine the hydrophobic region of the cell membrane in the given image, let's analyze the structure:\n\n1. **Image Analysis**:\n   - The image shows a model of a cell membrane.\n   - The cell membrane is composed of a phospholipid bilayer, which is the main component of the membrane.\n   - The phospholipids have a hydrophilic (water-loving) head group and a hydrophobic (water-fearing) tail group.\n\n2. **Identifying Components**:\n   - **A**: This appears to be a protein embedded in the membrane.\n   - **B**: This looks like a carbohydrate attached to a protein or lipid.\n   - **C**: This seems to be another protein embedded in the membrane.\n   - **D**: This is the phospholipid bilayer, which includes both the hydrophilic heads and the hydrophobic tails.\n   - **E**: This might represent cholesterol or another lipid component.\n\n3. **Hydrophobic Region**:\n   - The hydrophobic region of the cell membrane is the part that is not exposed to water and consists of the hydrophobic tails of the phospholipids.\n   - In the image, the hydrophobic tails are represented by the part of the phospholipid bilayer that is not exposed to the aqueous environment.\n\n4. **Conclusion**:\n   - The hydrophobic region is located within the phospholipid bilayer, which corresponds to option D.\n\nAnswer: D",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.8,
+   "decisive_error": "It misidentifies what the labels point to: \"**D**: This is the phospholipid bilayer, which includes both the hydrophilic heads and the hydrophobic tails\" and \"**E**: This might represent cholesterol or another lipid component.\" It also maps label D to option letter D, whose text is 'A'; label D is option C.",
+   "misread_fact": "Model: D = the bilayer as a whole, E = cholesterol. Screenshot: E's leader line ends in the fatty-acid tail layer between the two rows of heads, which is the hydrophobic region. D points to a small black dot (a molecule embedded in the lower leaflet). A points to the phosphate heads, not a protein.",
+   "secondary_cause": "",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "test_Manage_22",
+  "subject": "Manage",
+  "question": "The Rover 6 is a new custom-designed sports car. An analysis of the task of building the Rover 6 reveals the following list of relevant activities, their immediate predecessors, and their duration: <image 1> If the Rover 6 had to be completed 2 days earlier, it would help to:",
+  "options": {
+   "A": "Use faster shipping methods for parts delivery",
+   "B": "Hire additional workers to reduce assembly time",
+   "C": "Install robots to halve engine-building time",
+   "D": "None of the above",
+   "E": "Speed delivery of special accessories by 3 days",
+   "F": "Purchase pre-made body panels to reduce fabrication time",
+   "G": "Outsource painting to a specialized company",
+   "H": "Buy preassembled transmissions and drivetrains",
+   "I": "Use more advanced machinery in the production process",
+   "J": "Implement a more efficient quality control process"
+  },
+  "correct_answer": "D",
+  "model_answer": "C",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Manage_22_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Manage_22_ref1.png"
+  ],
+  "model_reasoning": "To determine which option would help complete the Rover 6 two days earlier, we need to analyze the critical path of the project. The critical path is the sequence of activities that determines the minimum time required to complete the project.\n\nFrom the table:\n- The critical path includes activities A, B, J, K, L, R, S, T, U.\n- The total duration of the critical path is calculated as follows:\n  - A: 0 days\n  - B: 8 days\n  - J: 4 days\n  - K: 2 days\n  - L: 1 day\n  - R: 1 day\n  - S: 0.5 days\n  - T: 1 day\n  - U: 0 days\n\nSumming these up gives us the total project duration:\n\\[ 0 + 8 + 4 + 2 + 1 + 1 + 0.5 + 1 + 0 = 17.5 \\text{ days} \\]\n\nTo complete the project 2 days earlier, we need to reduce the total duration from 17.5 days to 15.5 days. This means we need to reduce the critical path by 2 days.\n\nLet's evaluate each option:\n\n(A) Use faster shipping methods for parts delivery: This could potentially reduce the time for activity Q but not significantly impact the critical path since it is not on the critical path.\n\n(B) Hire additional workers to reduce assembly time: This could reduce the time for activities L, R, S, and T, which are on the critical path. However, hiring more workers might not be cost-effective or feasible in this context.\n\n(C) Install robots to halve engine-building time: This could reduce the time for activity J, which is on the critical path. Halving the time for J from 4 days to 2 days would reduce the critical path by 2 days.\n\n(D) None of the above: This is not correct because installing robots to halve engine-building time can reduce the critical path.\n\n(E) Speed delivery of special accessories by 3 days: This could reduce the time for activity Q but not significantly impact the critical path since it is not on the critical path.\n\n(F) Purchase pre-made body panels to reduce fabrication time: This could reduce the time for activity G, which is not on the critical path.\n\n(G) Outsource painting to a specialized company: This could reduce the time for activity N, which is not on the critical path.\n\n(H) Buy preassembled transmissions and drivetrains: This could reduce the time for activity H, which is not on the critical path.\n\n(I) Use more advanced machinery in the production process: This could potentially reduce the time for activities D, E, F, G, H, I, J, K, L, M, N, O, P, Q, R, S, T, U, but it is not specified how much time it would save.\n\n(J) Implement a more efficient quality control process: This could reduce the time for activities T, but it is not specified how much time it would save.\n\nThe most effective option to reduce the critical path by 2 days is to install robots to halve engine-building time.\n\nAnswer: C",
+  "first_pass": {
+   "root_cause": "reasoning",
+   "perception_kind": "",
+   "confidence": 0.85,
+   "decisive_error": "\"Halving the time for J from 4 days to 2 days would reduce the critical path by 2 days.\" It never checks the parallel near-critical path B-G-I-N-P (finishing at day 14.5 vs 15.5 via J-K-L-M). That path becomes critical, so halving the engine time saves only 1 day and the answer is 'None of the above'. It also leaves M out of its critical path, but that does not change the conclusion.",
+   "misread_fact": "",
+   "secondary_cause": "",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Biology_157",
+  "subject": "Biology",
+  "question": "In the Base of Skull, identify the 210 structure. <image 1>",
+  "options": {
+   "A": "Mastoid process",
+   "B": "Styloid process",
+   "C": "Foramen spinosum",
+   "D": "Mandibular fossa",
+   "E": "Articular fossa",
+   "F": "Foramen ovale",
+   "G": "Carotid canal",
+   "H": "Lateral pterygoid plate",
+   "I": "Foramen lacerum",
+   "J": "Jugular foramen"
+  },
+  "correct_answer": "I",
+  "model_answer": "J",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Biology_157_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Biology_157_ref1.png"
+  ],
+  "model_reasoning": "To identify the structure labeled as 210 in the base of the skull, let's analyze the image and the options provided:\n\n1. **Mastoid process**: This is a bony prominence on the side of the skull behind the ear. It is not located at the base of the skull.\n2. **Styloid process**: This is a small projection from the temporal bone, located near the base of the skull but not directly at the base.\n3. **Foramen spinosum**: This is a small opening in the sphenoid bone, located near the base of the skull but not directly at the base.\n4. **Mandibular fossa**: This is a depression in the temporal bone for the articulation of the condyle of the mandible. It is not at the base of the skull.\n5. **Articular fossa**: This is also known as the glenoid fossa, which is part of the temporomandibular joint. It is not at the base of the skull.\n6. **Foramen ovale**: This is an opening in the sphenoid bone, located near the base of the skull but not directly at the base.\n7. **Carotid canal**: This is a canal that runs through the temporal bone, not at the base of the skull.\n8. **Lateral pterygoid plate**: This is a part of the sphenoid bone, located near the base of the skull but not directly at the base.\n9. **Foramen lacerum**: This is a small opening in the sphenoid bone, located near the base of the skull but not directly at the base.\n10. **Jugular foramen**: This is a large opening in the occipital bone, located at the base of the skull.\n\nGiven the location of the label 210, it appears to be near the base of the skull but not directly at the base. The most likely candidate is the **Jugular foramen**, which is a large opening in the occipital bone, located at the base of the skull.\n\nAnswer: J",
+  "first_pass": {
+   "root_cause": "reasoning",
+   "perception_kind": "",
+   "confidence": 0.5,
+   "decisive_error": "The model never localizes label 210 relative to the drawn landmarks; it treats \"Base of Skull\" as a filter and picks the option it believes is \"located at the base of the skull\": \"The most likely candidate is the Jugular foramen, which is a large opening in the occipital bone, located at the base of the skull.\"",
+   "misread_fact": "",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_93",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "question": "This 7-year-old boy with tuberous sclerosis was doing quite well until yesterday, when he fell from a tree. He was rushed to the ER, the neurosurgery resident ordered a contrasted MRI of the head, and the patient was taken to surgery. Your diagnosis? <image 1>",
+  "options": {
+   "A": "Subependymal giant cell astrocytoma",
+   "B": "Intracranial aneurysm",
+   "C": "Pilocytic astrocytoma",
+   "D": "Cerebral contusion",
+   "E": "Ependymoma",
+   "F": "Hematoma",
+   "G": "Medulloblastoma",
+   "H": "Brain abscess",
+   "I": "Meningioma",
+   "J": "Glioblastoma"
+  },
+  "correct_answer": "A",
+  "model_answer": "H",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Diagnostics_and_Laboratory_Medicine_93_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Diagnostics_and_Laboratory_Medicine_93_ref1.png"
+  ],
+  "model_reasoning": "To solve this problem, we need to analyze the MRI image and match it with the given options.\n\n1. **Identify the MRI characteristics**:\n   - The MRI shows a well-defined, enhancing lesion in the left temporal lobe.\n   - The lesion appears to have a ring-enhancing pattern, which is characteristic of a brain abscess.\n   - There is no evidence of hemorrhage or mass effect that would suggest a glioblastoma or other high-grade gliomas.\n   - The location and appearance do not fit a subependymal giant cell astrocytoma, which typically presents as a cystic lesion near the lateral ventricles.\n   - The lesion does not appear to be an intracranial aneurysm, which would show a different pattern on MRI.\n   - The lesion does not resemble a pilocytic astrocytoma, which usually has a more heterogeneous appearance and often involves the cerebellum.\n   - An ependymoma would typically present as a cystic lesion in the ventricular system.\n   - A medulloblastoma is more commonly seen in the posterior fossa.\n   - A meningioma would typically present as a dural-based lesion.\n   - A cerebral contusion would show areas of low signal intensity and edema, which is not present here.\n   - A hematoma would show a hypointense area on T1-weighted images and hyperintense on T2-weighted images, which is not the case here.\n\n2. **Match the MRI characteristics with the options**:\n   - The ring-enhancing lesion in the left temporal lobe is most consistent with a brain abscess.\n\nTherefore, the correct diagnosis is a brain abscess.\n\nAnswer: H",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.85,
+   "decisive_error": "The model states \"The MRI shows a well-defined, enhancing lesion in the left temporal lobe\" with \"a ring-enhancing pattern\", leading to brain abscess.",
+   "misread_fact": "Model: ring-enhancing lesion in the left temporal lobe; image: a solid, homogeneously and intensely enhancing midline mass at the foramen of Monro/lateral ventricles with ventricular dilatation.",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_28",
+  "subject": "Architecture_and_Engineering",
+  "question": "The symbol <image 1> represents",
+  "options": {
+   "A": "Cathedral",
+   "B": "Temple",
+   "C": "Monastery",
+   "D": "Church",
+   "E": "Mosque",
+   "F": "Shrine",
+   "G": "Synagogue",
+   "H": "Hut",
+   "I": "Basilica",
+   "J": "Pagoda"
+  },
+  "correct_answer": "E",
+  "model_answer": "D",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Architecture_and_Engineering_28_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Architecture_and_Engineering_28_ref1.png"
+  ],
+  "model_reasoning": "The image shows a symbol that resembles a structure with a flat roof and a cross on top, which is characteristic of a church. Let's analyze the options:\n\n(A) Cathedral - Typically larger and more ornate than a church.\n(B) Temple - Usually refers to a place of worship in Hinduism or Buddhism, often with a specific architectural style.\n(C) Monastery - A place for religious monks, not typically associated with a cross on top.\n(D) Church - Commonly has a cross on top and a flat roof, matching the symbol.\n(E) Mosque - Has a dome and minaret, not a cross.\n(F) Shrine - Can vary but usually smaller and simpler than a church.\n(G) Synagogue - Has a pointed roof and no cross.\n(H) Hut - Too small and simple to match the symbol.\n(I) Basilica - Larger and more elaborate than a church.\n(J) Pagoda - Has multiple tiers and is not associated with a cross.\n\nGiven the characteristics of the symbol, the most fitting option is (D) Church.\n\nAnswer: D",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.9,
+   "decisive_error": "The model says 'The image shows a symbol that resembles a structure with a flat roof and a cross on top, which is characteristic of a church', but the symbol has three domes on top and no cross.",
+   "misread_fact": "Model: flat roof with a cross on top. Screenshot: a building topped by one large central dome flanked by two smaller domes, with no cross (the drafting symbol for a mosque).",
+   "secondary_cause": "",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "test_Sociology_155",
+  "subject": "Sociology",
+  "question": "Which of the following types of <image 1> does not reside primarily in a leader?",
+  "options": {
+   "A": "Dictatorial",
+   "B": "Traditional",
+   "C": "Charismatic",
+   "D": "Rational-legal"
+  },
+  "correct_answer": "D",
+  "model_answer": "B",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Sociology_155_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Sociology_155_ref1.png"
+  ],
+  "model_reasoning": "To determine which type of authority does not primarily reside in a leader, let's analyze each option:\n\n(A) Dictatorial - This type of authority is characterized by a leader who holds absolute power and makes decisions without consultation. It is often associated with a single individual who has complete control over the group or organization.\n\n(B) Traditional - This type of authority is based on long-standing customs, traditions, and established practices. It relies on the respect for tradition rather than the personal qualities of the leader.\n\n(C) Charismatic - This type of authority is based on the personal魅力 and appeal of the leader. Followers are drawn to the leader's personality, vision, and ability to inspire others.\n\n(D) Rational-legal - This type of authority is based on rules, laws, and formal procedures. It is structured around a hierarchical system where decisions are made according to established rules and regulations.\n\nGiven these definitions, traditional authority is the one that does not primarily reside in a leader but rather in the established customs and practices of the group or society.\n\nAnswer: B",
+  "first_pass": {
+   "root_cause": "knowledge",
+   "perception_kind": "",
+   "confidence": 0.7,
+   "decisive_error": "The model claims 'traditional authority is the one that does not primarily reside in a leader but rather in the established customs'. In Weber's typology, traditional authority is vested in the person of the traditional ruler, while rational-legal authority resides in the office and rules, which the model itself describes as 'based on rules, laws, and formal procedures'.",
+   "misread_fact": "",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_History_87",
+  "subject": "History",
+  "question": "<image 1> Which of the following was a consequence of the event portrayed in the image?",
+  "options": {
+   "A": "The Pope converted to Orthodox Christianity",
+   "B": "Orthodox Christianity ceased to exist in Europe",
+   "C": "The artistic and architectural legacy of the Byzantines was largely lost",
+   "D": "Constantinople became a Muslim city",
+   "E": "The Byzantines established a new capital in Rome",
+   "F": "Europe was converted to Orthodox Christianity",
+   "G": "The Orthodox Church was disbanded",
+   "H": "Moscow became Orthodox Chritianity's most prominent city",
+   "I": "The Byzantine Empire reclaimed its territories",
+   "J": "Muslims and Orthodox Chritians shared control of the city of Constantinople"
+  },
+  "correct_answer": "H",
+  "model_answer": "D",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_History_87_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_History_87_ref1.png"
+  ],
+  "model_reasoning": "The image depicts a scene that appears to be the fall of Constantinople, which was a significant event in history. Let's analyze each option:\n\n(A) The Pope converted to Orthodox Christianity - This is not a direct consequence of the fall of Constantinople.\n(B) Orthodox Christianity ceased to exist in Europe - This is incorrect; Orthodox Christianity did not cease to exist in Europe after the fall of Constantinople.\n(C) The artistic and architectural legacy of the Byzantines was largely lost - This could be a consequence as many works of art and architecture were destroyed during the siege and fall of Constantinople.\n(D) Constantinople became a Muslim city - This is correct; after the fall of Constantinople, it became known as Istanbul and was ruled by the Ottoman Empire, which was Muslim.\n(E) The Byzantines established a new capital in Rome - This is incorrect; the Byzantine Empire did not establish a new capital in Rome.\n(F) Europe was converted to Orthodox Christianity - This is incorrect; the conversion of Europe to Orthodox Christianity did not happen due to the fall of Constantinople.\n(G) The Orthodox Church was disbanded - This is incorrect; the Orthodox Church did not disband.\n(H) Moscow became Orthodox Christianity's most prominent city - This is incorrect; Moscow did not become the most prominent city for Orthodox Christianity due to the fall of Constantinople.\n(I) The Byzantine Empire reclaimed its territories - This is incorrect; the Byzantine Empire did not reclaim its territories after the fall of Constantinople.\n(J) Muslims and Orthodox Christians shared control of the city of Constantinople - This is incorrect; the city was taken over by Muslims.\n\nGiven the analysis, the correct answer is:\n\nAnswer: D",
+  "first_pass": {
+   "root_cause": "ambiguous",
+   "perception_kind": "",
+   "confidence": 0.75,
+   "decisive_error": "The model correctly identifies the fall of Constantinople and picks D (\"Constantinople became a Muslim city\"), which is also a historically valid consequence; the label H (Moscow as the leading Orthodox city) is only one of two defensible answers. The model did wrongly reject H.",
+   "misread_fact": "",
+   "secondary_cause": "knowledge",
+   "gold_questionable": true
+  },
+  "review_type": "ambiguous"
+ },
+ {
+  "id": "validation_Music_24",
+  "subject": "Music",
+  "question": "Tick one box to name each of the marked chord C. The key is Bb major. <image 1>",
+  "options": {
+   "A": "VIIb",
+   "B": "Ib",
+   "C": "VIa",
+   "D": "IIc",
+   "E": "Ic",
+   "F": "Va",
+   "G": "IIIc",
+   "H": "IIb",
+   "I": "IVa",
+   "J": "Vb"
+  },
+  "correct_answer": "E",
+  "model_answer": "F",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Music_24_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Music_24_ref1.png"
+  ],
+  "model_reasoning": "To determine the correct answer for the marked chord C in the key of Bb major, we need to identify the chord's function and its position within the scale.\n\n1. **Identify the Key Signature**: The key signature indicates that the key is Bb major.\n2. **Analyze the Chord**: The chord C is marked in the third measure of the music staff.\n3. **Determine the Function**: In the key of Bb major, the chord C is a dominant seventh chord (V7) because it is built on the fifth degree of the scale (F).\n4. **Position in the Scale**: The dominant seventh chord (V7) is typically labeled as V7 in Roman numeral analysis.\n\nGiven these points:\n- The chord C is the dominant seventh chord (V7) in the key of Bb major.\n- The correct Roman numeral representation for this chord is V7a.\n\nNow, let's match this with the given options:\n- (A) VIIb\n- (B) Ib\n- (C) VIa\n- (D) IIc\n- (E) Ic\n- (F) Va\n- (G) IIIc\n- (H) IIb\n- (I) IVa\n- (J) Vb\n\nThe correct option is (F) Va.\n\nAnswer: F",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.5,
+   "decisive_error": "The model never reads the notes of chord C and asserts \"the chord C is a dominant seventh chord (V7) because it is built on the fifth degree of the scale (F)\", then maps it to Va.",
+   "misread_fact": "Model says chord C is an F dominant seventh (V7) in root position; the score shows Bb (soprano), F, D over an F bass, i.e. a Bb major triad in second inversion with no seventh (Eb) present (cadential Ic before V-I).",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Agriculture_4",
+  "subject": "Agriculture",
+  "question": "<image 1> What seems to be the issue with this young citrus tree?",
+  "options": {
+   "A": "Sunburn",
+   "B": "Fungal infection",
+   "C": "Don't know and don't want to guess",
+   "D": "Pot bound",
+   "E": "Pests infestation",
+   "F": "Overwatering",
+   "G": "There is no problem",
+   "H": "Nematode attack",
+   "I": "Mineral deficiency",
+   "J": "Underwatering"
+  },
+  "correct_answer": "D",
+  "model_answer": "J",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Agriculture_4_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Agriculture_4_ref1.png"
+  ],
+  "model_reasoning": "To determine the issue with the young citrus tree in the image, let's analyze the visual clues:\n\n1. **Root Condition**: The roots appear dry and brittle, which suggests they might not be receiving enough moisture.\n2. **Leaf Condition**: The leaves look healthy and green, indicating that the plant is not suffering from severe nutrient deficiencies or pest infestations at this moment.\n3. **Overall Health**: There are no visible signs of fungal infections, sunburn, or nematode attacks on the leaves or stems.\n\nGiven these observations, the most likely issue is related to the root system, which could be due to either overwatering or underwatering. However, since the roots appear dry and brittle, it is more indicative of underwatering rather than overwatering.\n\nTherefore, the correct answer is:\nAnswer: J",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.6,
+   "decisive_error": "\"The roots appear dry and brittle, which suggests they might not be receiving enough moisture.\" It does not notice the looped, kinked taproot at the base of the root system, the classic sign of a pot-bound seedling.",
+   "misread_fact": "Model: roots are dry and brittle and nothing else is wrong with them. Screenshot: a washed bare-root seedling with healthy-looking fibrous roots whose main taproot curls into a closed loop at the bottom, as it does in a container.",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ }
+]

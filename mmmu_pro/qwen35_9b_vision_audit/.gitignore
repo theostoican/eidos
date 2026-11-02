@@ -1,0 +1,3 @@
+audit/images/
+outputs/smoke_*
+__pycache__/

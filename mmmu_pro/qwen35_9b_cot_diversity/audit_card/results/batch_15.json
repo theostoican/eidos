@@ -1,0 +1,162 @@
+[
+  {
+    "id": "validation_Sociology_28",
+    "root_cause": "reasoning",
+    "confidence": 0.7,
+    "decisive_error": "The model misreads the task: \"Let's assume the question asks: 'What controversial group is depicted in the image?'\" and then hunts for the option naming the pictured group (\"The image is definitely the Nuwaubian Nation\"), instead of treating the image as standing for the concept 'cult' and asking which groups are merely mislabelled as cults.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise that the photo of white-robed followers around a leader illustrates the generic concept of a cult (the image fills the blank 'mislabelled as ___').",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Basic_Medical_Science_313",
+    "root_cause": "perception",
+    "confidence": 0.5,
+    "decisive_error": "The model localises the arrowed nucleus wrongly: \"The arrow points to a nucleus located somewhat anteriorly and medially, often associated with the anterior nucleus of the thalamus\", then applies the (correct) anterior nucleus -> cingulate gyrus projection.",
+    "misread_fact": "Model: arrow is on an anterior/medial nucleus (anterior thalamic nucleus) with corpus callosum/temporal lobes around it. Image: a myelin-stained section in which the arrow sits in the lateral/ventral part of the thalamus, well away from the midline (ventral posterior nucleus, which projects to the postcentral gyrus).",
+    "visual_info_required": "Identify from its position in the section that the arrowed nucleus is the ventral posterior (VPL/VPM) nucleus of the thalamus.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Geography_30",
+    "root_cause": "ambiguous",
+    "confidence": 0.75,
+    "decisive_error": "The figure only labels t1, t2, t3 with no numeric values or axis scale, so L = v(t3 - t1)/2 cannot be evaluated; the model sets up the right formula with t3 as the pile-tip reflection but has to guess the interval (\"If the reflection at t3 (tip) occurs at dt = 12 ms\") from the 10.7/21.3 option pair.",
+    "misread_fact": "",
+    "visual_info_required": "The numeric times of t1 and t3 (needed 13.5 ms apart for 24.0 m), which are not present in the image.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Clinical_Medicine_108",
+    "root_cause": "perception",
+    "confidence": 0.65,
+    "decisive_error": "The model decides the arrowed artifacts are light: \"Both arrows point to pale, irregular shapes\" and therefore rejects developer splatter (\"Developer makes things black. So dark spots. The spots are light. So not G.\").",
+    "misread_fact": "Model: arrows point to pale/whitish smudges. Image: the arrows point at dark (higher-density) rounded blotches/spots on the film, the same kind as the dark round spots at the upper left, i.e. dark spots consistent with developer splatter.",
+    "visual_info_required": "See that the arrowed artifacts are dark rounded spots on the radiograph (dark = developer contact before processing).",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Marketing_98",
+    "root_cause": "perception",
+    "confidence": 0.9,
+    "decisive_error": "The model reads the shortest bar too low: \"Service bar overhangs 79 by about 0.4X pixels. So 79.4\", giving 83.7 - 79.4 = 4.3 instead of 83.7 - 79.6 = 4.1.",
+    "misread_fact": "Model: Service bar ends at about 79.4 (\"closer to 79 than 80\"). Image: the Service bar ends clearly past the midpoint between 79 and 80, at about 79.6.",
+    "visual_info_required": "Read the end points of the shortest (Service, ~79.6) and longest (Physician, ~83.7) bars on the x-axis.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Public_Health_212",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "The table is read correctly (8/199 vs 35/178) and both quantities are computed, but the model equates 'index of effectiveness' with the protective rate: \"'Index of effectiveness' or 'Efficacy' typically refers to the percentage of disease prevented (VE), which is ~80% or 0.8\", whereas the index of effectiveness is control incidence / vaccinated incidence = 4.9 ~ 5.0.",
+    "misread_fact": "",
+    "visual_info_required": "Read group sizes (199, 178) and influenza A cases (8, 35) from the table.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Psychology_69",
+    "root_cause": "ambiguous",
+    "confidence": 0.55,
+    "decisive_error": "The model reads Figure 2 correctly (5 day DR has the highest NF-L, ~90) and notes that highest NF-L means lowest plasticity, but then prefers the passage statement \"Plasticity in kittens is reduced to almost zero at postnatal day 90\" and answers P90; the passage itself makes P90 a defensible answer, so the keyed answer (5 day DR) is contestable.",
+    "misread_fact": "",
+    "visual_info_required": "Read from the Figure 2 bar chart that the 5 day DR group has the highest NF-L density (higher than P40 normal, 10 day and 15 day DR).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Agriculture_46",
+    "root_cause": "knowledge",
+    "confidence": 0.6,
+    "decisive_error": "The image is described correctly (man with one backpack sprayer, shorts, no PPE); the model then applies the rule \"Dedicated sprayers for Herbicides, Fungicides, and Insecticides. So, 3 sprayers\", whereas the keyed convention is that a single sprayer is required.",
+    "misread_fact": "",
+    "visual_info_required": "Essentially none beyond seeing a farmer using a single knapsack sprayer without protective clothing; the answer rests on the source's rule.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Biology_321",
+    "root_cause": "perception",
+    "confidence": 0.9,
+    "decisive_error": "The model mis-traces the trees: it states the common topology has \"Species G and F are sisters. H is sister to (G, F)\" for all of A-D (including image 5) and says of image 1 \"The line from A and the line from the (D, E) pair meet at a node, suggesting that (A, (D, E)) is a clade\".",
+    "misread_fact": "Model: image 5 shows ((G,F),H) like the others, and image 1 groups A with (D,E). Image: image 5 shows H and F as sisters with G outside ((H,F),G), unlike the other four; in image 1, A branches off alone at the root and (B,C)+(D,E) form a clade as in the others.",
+    "visual_info_required": "Trace the branching within the F/G/H group in each of the five trees to see that image 5 pairs H with F rather than G with F.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Pharmacy_24",
+    "root_cause": "reasoning",
+    "confidence": 0.6,
+    "decisive_error": "Structure correctly identified as ciprofloxacin and the mechanism correctly described as stabilising the cleavage complex, but in option-matching the model discards the keyed term: \"the terminology 'inhibitor' is standard for quinolones. Therefore, F is the correct choice\" instead of 'Topoisomerase poison'.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the fluoroquinolone (ciprofloxacin) skeleton: 4-quinolone-3-carboxylic acid with 6-F, 7-piperazinyl and N1-cyclopropyl.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Diagnostics_and_Laboratory_Medicine_104",
+    "root_cause": "ambiguous",
+    "confidence": 0.5,
+    "decisive_error": "The model never settles on what the cells are (oncocytes, pinealocytes, chromaffin cells) and ends by assuming \"the cells are likely part of a Pineal Teratoma\", under which it declares 'are normal pineal cells' true; with the expanded option list several statements (thyroid origin, adrenal cells, benign tumor) are also untrue of the large glycogen-rich germ cell tumour cells shown, so the item has more than one defensible 'not true' choice.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise large tumour cells with clear/pale cytoplasm and prominent nucleoli admixed with small lymphocytes (germinoma-type cells), i.e. neoplastic rather than normal pineal cells.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Agriculture_8",
+    "root_cause": "knowledge",
+    "confidence": 0.7,
+    "decisive_error": "The lesion is described accurately (marginal brown necrotic patch within a broad yellow chlorotic zone) but mapped to the wrong cause: \"a necrotic spot with a chlorotic halo is a classic symptom of a fungal infection\", dismissing bacterial infection because \"This looks dry\".",
+    "misread_fact": "",
+    "visual_info_required": "See the leaf-margin brown necrotic patch surrounded by a wide, diffuse yellow halo spreading between veins, the pattern attributed to bacterial infection.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_7",
+    "root_cause": "knowledge",
+    "confidence": 0.65,
+    "decisive_error": "The model applies a wrong rule about lesion ageing: \"Remote ... The macrophages are gone or very sparse\" and so calls statement C false, when macrophages persist in remote lesions (making C true); it also accepts infarct vs contusion as a valid differential although the cavitated lesion lies deep in the tissue rather than at the cortical surface.",
+    "misread_fact": "",
+    "visual_info_required": "See that the cavitated, pale lesion sits deep within the brain section (not at the pial surface/gyral crest), with its surrounding wall, so a contusion is not in the differential.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Geography_9",
+    "root_cause": "reasoning",
+    "confidence": 0.8,
+    "decisive_error": "The model reads the axis label correctly as 'Population (thousand)' and even notes a tiny nation like Kiribati would fit, but then treats bar width as total population per sex and rejects the unit: \"the label is likely a typo and should read 'Population (million)'\", concluding ~4 million = Kuwait. Summing ~1-1.7 thousand per single-year age bar over all ages gives ~120 thousand, i.e. Kiribati.",
+    "misread_fact": "",
+    "visual_info_required": "Read that each single-year age bar is only ~1-1.7 thousand people per sex (axis in thousands), implying a total population near 0.1 million.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Music_9",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "The model misreads the notation from the start: \"Clef: Bass Clef\" and then reads the chords inconsistently (e.g. chord A as \"C, E, G\" three-note triad, chord B as \"C, E, G, Bb\", chord D as \"D, F, Gb, Bb\"), so its chord-quality judgements (C and D instead of B and C) rest on wrong pitches.",
+    "misread_fact": "Model: bass clef; chord A is a three-note C-E-G triad; B is C-E-G-Bb in close stack. Image: the clef is a C clef, every chord has four notes, chord A spans bottom line to top line, and chord B is an open voicing with a low note, a flatted second-apart pair and a note above the staff.",
+    "visual_info_required": "Read the C clef and the exact pitches and accidentals of each of the four four-note chords to determine quality and bass note.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Clinical_Medicine_13",
+    "root_cause": "knowledge",
+    "confidence": 0.55,
+    "decisive_error": "The model interprets the black round focus on the fat-suppressed T2 image as metal/silicone susceptibility: \"there is a distinct, jet-black, round spot. This is a 'blooming artifact'\", rather than fat signal being suppressed; a lesion that is fat-bright on T1 and drops out with fat suppression, without enhancement, is an oil cyst/fat necrosis.",
+    "misread_fact": "",
+    "visual_info_required": "See that the round left-breast lesion is isointense to fat (bright with thin dark rim) on T1, signal-void on the fat-suppressed T2, and shows no real enhancement on subtraction.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  }
+]

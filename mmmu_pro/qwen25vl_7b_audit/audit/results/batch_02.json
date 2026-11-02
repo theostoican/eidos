@@ -1,0 +1,178 @@
+[
+ {
+  "id": "validation_Electronics_8",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.9,
+  "decisive_error": "The model correctly derives v(t) = (4/pi) sum over odd n of (1/n) sin(n pi t) with omega0 = pi, and transcribes options A and C correctly, but then says 'the correct option that matches the Fourier series for the square wave with a period of 2 seconds is: Answer: A' (coefficients 1/2, 1/4) instead of C (1/3, 1/5).",
+  "misread_fact": "",
+  "visual_info_required": "Waveform (a) is a +/-1 odd square wave with period 2 s (high from 0 to 1, low from 1 to 2), giving only odd sine harmonics with 1/n coefficients and omega0 = pi.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Public_Health_295",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "decisive_error": "It reads the 'No' row of the not-overweight stratum as 'Cases (alcohol no): 48' and 'Controls (alcohol no): 354', which are the Total row values. With the correct cells (23, 224) its own formula (25/130)/(23/224) gives 1.873. It also picks 1.842 as 'closest' to its 1.419.",
+  "misread_fact": "Model: no-alcohol cases = 48, no-alcohol controls = 354. Screenshot: the No row shows 23(47.9) cases and 224(63.3) controls; 48 and 354 are the Total row.",
+  "visual_info_required": "The not-overweight 2x2 cells: Yes 25 cases / 130 controls, No 23 cases / 224 controls, so OR = 25*224/(130*23) = 1.873.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_214",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "The model asserts 'The laws of dialectic typically include: ... Opposition of opposites' and 'Option C: Opposition of opposites - This is another law of dialectic', which wrongly rules out the correct answer. It then misreads option D as 'Megation of Negation' and picks it because 'This term does not appear in standard discussions'.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise that the portrait is Hegel and read the four options (the three laws of dialectic are unity/interpenetration of opposites, quantity into quality, and negation of the negation).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Marketing_112",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "It treats the bet as choosing one of many sequences on the wheel: 'there are 37 possible sequences of six consecutive numbers and only one of these sequences will win... the probability of winning is 1/37', instead of seeing that the bet covers 6 of the 38 numbers.",
+  "misread_fact": "",
+  "visual_info_required": "On the table, 1-2-3 and 4-5-6 are two adjacent rows of three, so the six-line bet covers 6 numbers out of 38 (0 and 00 included).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_126",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "The model correctly notes 'The image primarily showcases different types of shapes' and that Shape 'directly relates to the individual forms present', but then picks Composition because of the 'grid-like arrangement', which is a secondary feature.",
+  "misread_fact": "",
+  "visual_info_required": "The image is a set of flat, coloured, labelled geometric shapes (triangle, square, rhombus, hexagon, etc.), so it illustrates the element Shape.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Literature_86",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "It rejects D, saying 'The poem is not about a mother telling her son to stop whining', although the visible text has the mother telling her son not to turn back or sit down on the steps. It then picks A even though it had just said A 'does not align with the theme of the poem'.",
+  "misread_fact": "",
+  "visual_info_required": "The poem text visible in the frame ('So boy, don't you turn back. / Don't you set down on the steps / 'Cause you finds it's kinder hard'), a mother telling her son to stop complaining and keep climbing.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Public_Health_30",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "It ignores the parallel-test definition and calls only the (+,+) row 'True Positives (TP) for electronic colposcopy: 70' and the (-,-) row the false negatives, dropping the discordant rows. It then computes LR+ = 0.875/(1-0.9074) = 9.45.",
+  "misread_fact": "",
+  "visual_info_required": "The four test-combination rows by lesion status: a parallel test is positive if either test is positive, so Se = (15+5+70)/100 = 0.90 and Sp = 245/500 = 0.49, giving +LR = 0.90/0.51 = 1.76.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_28",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.9,
+  "decisive_error": "The model says 'The image shows a symbol that resembles a structure with a flat roof and a cross on top, which is characteristic of a church', but the symbol has three domes on top and no cross.",
+  "misread_fact": "Model: flat roof with a cross on top. Screenshot: a building topped by one large central dome flanked by two smaller domes, with no cross (the drafting symbol for a mosque).",
+  "visual_info_required": "The dome-shaped roof elements (a central dome with two side domes) on a rectangular building on a plinth.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Manage_24",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "decisive_error": "Having correctly identified the dashed y = x line, it claims 'there are 6 points that lie exactly on the line y = x', but only one plotted point lies on that line.",
+  "misread_fact": "Model: 6 points on y = x. Screenshot: only the point at about (11, 11) lies on the dashed y = x line; the other 14 points are off it.",
+  "visual_info_required": "Count the scatter points lying on the dashed y = x line (exactly one, at about 11%, 11%).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_442",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "It applies a cantilever tip-deflection formula, 'We can use the formula for the deflection of a beam under a point load at the end: delta = PL^3/3EI', to a pin-roller frame, gets a meaningless 1.35e-18 m, then simply asserts 'approximately 42.1 mm'. Earlier it also took 'Length AB: 3 m', but AB is the diagonal with 3 m horizontal and 4 m vertical projections (5 m). Separately, my own virtual-work check with the stated I = 200e6 mm^4 gives about 17-18 mm, not 44.1 mm (44.1 mm matches I = 80e6 mm^4), so the given data may be inconsistent with the label.",
+  "misread_fact": "",
+  "visual_info_required": "Frame geometry: pin at A, B is 3 m right and 4 m up from A, BC is horizontal 4 m to a roller at C, and the 60 kN load acts downward at B. Horizontal displacement of C then follows from virtual work.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Sociology_22",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "The model holds that 'Prohibition against incest ... is not a universal cultural aspect', when the incest taboo is a textbook cultural universal. It also treats Media as universal, claiming it is 'typically represented at the top of the pyramid'; the top tier is actually Art.",
+  "misread_fact": "",
+  "visual_info_required": "The image title 'Cultural Universal Pyramid' identifies the concept (cultural universals). The answer then rests on knowing that media is not a cultural universal.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Energy_and_Power_312",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "It sets the pump head to the friction loss alone ('H is the total head loss', 'Friction head loss H = 17 ft'), ignoring the 125 ft elevation lift (Z1 = 150 ft, Z2 = 25 ft) the pump must overcome. It then multiplies 62.4 lb/ft^3, already a weight density, by g = 32.2, and finally picks 410 hp with no justification after getting 2070 hp.",
+  "misread_fact": "",
+  "visual_info_required": "Reservoir surface elevations Z1 = 150 ft and Z2 = 25 ft, so pump head = 125 + 17 = 142 ft and P = 62.4 x 33.42 x 142 / 550 = about 540 hp.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_278",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "There is no model error. It correctly identifies granulomatous inflammation (epithelioid histiocytes with Langhans-type giant cells), which together with chronic fever, night sweats, weight loss, hemoptysis and upper-lobe infiltrates points to Mycobacterium tuberculosis (E). The dataset label, Streptococcus pneumoniae (F), contradicts both the clinical picture and the histology.",
+  "misread_fact": "",
+  "visual_info_required": "The lung section shows a granuloma with epithelioid macrophages and multinucleated Langhans giant cells.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Sociology_1",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "The model mis-defines the key term: '(D) A conflict crime: This refers to crimes that arise from conflicts between individuals or groups'. In sociology, a conflict crime is an act that is illegal but whose criminalisation is contested (e.g. Viola Desmond's), so it chose 'social deviation' instead.",
+  "misread_fact": "",
+  "visual_info_required": "Little visual information is needed (the photo is Viola Desmond). The question text describes an arrest under a contested segregation rule.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_155",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "The model claims 'traditional authority is the one that does not primarily reside in a leader but rather in the established customs'. In Weber's typology, traditional authority is vested in the person of the traditional ruler, while rational-legal authority resides in the office and rules, which the model itself describes as 'based on rules, laws, and formal procedures'.",
+  "misread_fact": "",
+  "visual_info_required": "The image word 'AUTHORITY' tells the solver the question is about Weber's types of authority.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Economics_190",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "It does not use the plotted points and says 'the specific elasticity value is not directly given'. It then chooses 'e = -1 (constant turnover of -9)' over the equivalent unit-elastic option H, even though turnover (P x Q) cannot be negative.",
+  "misread_fact": "",
+  "visual_info_required": "The curve passes through (1.5, 6), (3, 3) and (6, 1.5), so P x Q = 9 everywhere: a rectangular hyperbola with unit elasticity and constant turnover 9.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ }
+]

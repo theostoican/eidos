@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_Mechanical_Engineering_257",
+    "root_cause": "perception",
+    "confidence": 0.5,
+    "decisive_error": "The model never registers the two vertical dashed lines in the main view (it first says \"The lines are solid\") and finally claims \"the dashed 'X' in the Main View matches the dashed 'X' in Option (b)\", picking (b) by that supposed visual match instead of deriving the hole-intersection curves.",
+    "misread_fact": "Model: the main view contains dashed lines that \"radiate from the center\" forming an X. Image: the main view has a solid circle plus two VERTICAL dashed lines (a vertical hole narrower than the horizontal circular hole) and centre lines; there is no dashed X.",
+    "visual_info_required": "That the front view shows a horizontal through-hole (solid circle) and a narrower vertical hole (two vertical dashed lines, inner circle in top view) in a vertical cylinder, so the left view shows hidden intersection curves bulging toward the centre as in (c).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Materials_423",
+    "root_cause": "ambiguous",
+    "confidence": 0.5,
+    "decisive_error": "After correctly placing spheroidite (C) first, the model decides \"(B) ... thick bands of Fe3C ... Hyper-eutectoid ... least ductile\" and invents \"(A) is likely Bainite\", giving C, D, A, B; the gold order C, A, B, D puts the fine-pearlite alloy D last and ranks A (blue Fe3C network + coarse pearlite) above B, which cannot be cleanly justified from the labels shown.",
+    "misread_fact": "",
+    "visual_info_required": "Which phase the thick boundary band is in each of A, B, D (Fe3C in A and B, alpha in D per the labels) and the relative lamellar spacing (coarse in A/B, fine in D), with C being spheroidite.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Physics_166",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "The model derives the correct components (a_x = 3g sinθ cosθ > 0, a_y = g(2sin^2θ - cos^2θ)) and then picks by the drawn angle: \"visually, θ appears to be greater than 45° ... diagonally upwards to the right\". The physics is right; with the added options, up-right, down-right and straight right are all possible ('may be directed'), so the keyed 'straight to the right' is not uniquely correct.",
+    "misread_fact": "",
+    "visual_info_required": "The geometry: pivot P at right, bob released from the horizontal on the left and now at angle θ below the horizontal, so centripetal acceleration points up-right and tangential down-right.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Computer_Science_11",
+    "root_cause": "reasoning",
+    "confidence": 0.6,
+    "decisive_error": "The model correctly recalls that a binary-search decision tree comes from repeatedly taking the middle element, but then chooses by overall look: \"Image C: Balanced/Symmetric. Looks like a Complete Binary Tree\" instead of checking that every node's lone child / heavier subtree is on a consistent side (the consistent-rounding property), which only image 1 satisfies.",
+    "misread_fact": "",
+    "visual_info_required": "For each tree, which side (left or right) each single child hangs on and the left/right subtree sizes at every node, to test that all imbalances lean the same way.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_3",
+    "root_cause": "knowledge",
+    "confidence": 0.65,
+    "decisive_error": "The model describes the slide adequately (multiple hemorrhagic/necrotic foci) but maps it to the wrong disease: \"multiple petechial hemorrhages. This is characteristic of Herpes Simplex Encephalitis\", and dismisses the amebic option because \"Naegleria is a freshwater organism\", ignoring that hemorrhagic necrotizing perivascular lesions plus the water-exposure clue indicate amebic encephalitis.",
+    "misread_fact": "",
+    "visual_info_required": "Low-power H&E brain section showing multifocal hemorrhagic, necrotizing (angiocentric) lesions consistent with hemorrhagic necrotizing meningoencephalitis.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Biology_29",
+    "root_cause": "perception",
+    "confidence": 0.75,
+    "decisive_error": "The model knows the answer is maltose (α-1,4 Glc-Glc) but misreads the stereochemistry of the drawings: it says of image 3 \"a galactose ring ... with a β(1→4) linkage (bond at C1 is 'up'). This is lactose\" and of image 2 that \"the bond at C1 appears to point 'down' ... α-linkage. This corresponds to maltose\".",
+    "misread_fact": "Model: image 3 has an 'up' (β) glycosidic bond and a galactose ring; image 2 has a 'down' (α) bond. Image: image 3 shows two glucose chairs with the glycosidic O hanging axially DOWN from the left anomeric carbon (α-1,4, maltose); image 2 has an equatorial (β) linkage and an axial C4-OH on the left ring (lactose, cropped). It also called image 4 (sucrose: one pyranose + one furanose) 'two five-membered rings'.",
+    "visual_info_required": "The axial vs equatorial orientation of the glycosidic bond at the anomeric carbon and the ring substituent orientations, to pick the α(1→4) glucose-glucose structure (image 3).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Clinical_Medicine_147",
+    "root_cause": "knowledge",
+    "confidence": 0.55,
+    "decisive_error": "The model sees the artifact roughly correctly (\"several ... lines running somewhat horizontally\", \"distinct horizontal bands\", \"parallel lines\") but applies the wrong rule: \"Dirty rollers usually appears as smudges\" and \"dark lines = Scratches\", whereas evenly spaced parallel bands across the whole film are the classic dirty-roller (processor) artifact.",
+    "misread_fact": "",
+    "visual_info_required": "The multiple faint, regularly spaced, parallel horizontal bands running across the entire width of the washed-out dental film.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Music_25",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "\"The first note is on the third space from the bottom ... C-flat\" and \"The second note is on the fourth line ... natural sign ... D-natural\" - the model places both notes inside the staff and invents a natural sign, yielding Cb-D = augmented 2nd.",
+    "misread_fact": "Model: notes are Cb (third space) and D-natural (fourth line, with a natural sign). Image: both notes are ABOVE the staff on ledger lines - a flatted note sitting on the first ledger line (Bb5) and a note on the second ledger line (C6) with no accidental; Bb-C is a major second.",
+    "visual_info_required": "The ledger-line positions of the two notes above the treble staff and the single flat accidental on the first note.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Clinical_Medicine_114",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "The model correctly sees a massive hemopericardium but then asserts a false rule: \"The 'black/dark coagulated' appearance is a specific hallmark of lightning strike in forensic pathology\", rejecting trauma because it \"would likely show external injuries and fresh blood\". Massive hemopericardium in a young man is classically from blunt chest trauma (vehicular collision).",
+    "misread_fact": "",
+    "visual_info_required": "The opened pericardial sac filled with a large volume of dark blood (hemopericardium/tamponade).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Geography_191",
+    "root_cause": "ambiguous",
+    "confidence": 0.75,
+    "decisive_error": "No error can be located: the model reads 1.5 kN/m over the 8 m span A-B and P on the 4 m overhang and solves ΣM_B: 12 kN x 4 m = P x 4 m, \"P = 12 kN\". That is correct for the figure as drawn; the keyed 8 kN would need a 1 kN/m load, so the gold appears inconsistent with the image.",
+    "misread_fact": "",
+    "visual_info_required": "Load intensity (1.5 kN/m over AB), spans (8 m between supports, 4 m overhang) and position of P at the free end.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Literature_30",
+    "root_cause": "knowledge",
+    "confidence": 0.75,
+    "decisive_error": "The model does not know the genre term and dismisses the right one: \"F. Castle Tales: Sounds made up\", choosing \"Royal Chronicles\" by plausibility even though the castle picture hints at the term.",
+    "misread_fact": "",
+    "visual_info_required": "Only that the figure is a castle, cueing the term 'castle tales'.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Sociology_29",
+    "root_cause": "ambiguous",
+    "confidence": 0.65,
+    "decisive_error": "The model reads the diagram correctly (symbolic interactionism) and narrows to C vs I, choosing C because it \"fits the 'Communicate' part of the diagram better than I\". Options C and I express the same interactionist idea (feeling out of place across class settings); the key I is the textbook wording and C is an essentially equivalent distractor.",
+    "misread_fact": "",
+    "visual_info_required": "The title 'Symbolic Interactionism' identifying the perspective.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Music_127",
+    "root_cause": "perception",
+    "confidence": 0.7,
+    "decisive_error": "The model mislocates the notes from the start: \"Note 1: Space above the top line ... Note 2: On the top line ... Note 8: On the bottom line... there's a sharp. Note 9: Below the bottom line\", so no clef yields a coherent scale and it gives up: \"'Third Clef' is a very common answer\".",
+    "misread_fact": "Model: 9-10 notes starting in the space above the staff, sharp on the bottom line. Image: 8 descending notes starting ON the top line and ending in the bottom space, with the sharp on the 7th note (second line); read in tenor clef (4th clef shown) they give E D C B A G F# E, an E minor scale.",
+    "visual_info_required": "Exact staff positions of the eight descending notes, which note carries the sharp, and which C-clef position each of the four offered clefs has.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Design_82",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "The model identifies Rodin's Burghers of Calais and the correct contrast (patrons wanted heroic, idealised figures) and then picks D 'heroic stance' while noting \"J. Glorified manner: Similar to D\". D and J are near-synonymous; the choice between them is not determinable from the image or the art history.",
+    "misread_fact": "",
+    "visual_info_required": "Recognising the sculpture (inscription 'The Burghers of Calais / Auguste Rodin') and the unheroic, anguished poses of the figures at near ground level.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Biology_153",
+    "root_cause": "perception",
+    "confidence": 0.6,
+    "decisive_error": "The model misreads the view and the label position: \"The image is a lateral view of the left side of the base of the skull\", \"208 is definitely the external acoustic meatus\", and \"205 is located between the body of the sphenoid bone (medially) and the petrous part of the temporal bone\", leading to foramen lacerum.",
+    "misread_fact": "Model: lateral view, 205 lies medially between sphenoid body and petrous temporal next to the carotid canal. Image: inferior view of half the skull base (teeth/palate at top, foramen magnum notch on the left); the 205 leader ends on the lateral side just behind the root of the zygomatic arch, lateral to the foramina (209, 210) - the mandibular/articular fossa; 208 is the occipital condyle.",
+    "visual_info_required": "The orientation of the drawing (inferior view) and where the 205 leader line terminates: the lateral depression behind the zygomatic arch root.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Energy_and_Power_8",
+    "root_cause": "perception",
+    "confidence": 0.7,
+    "decisive_error": "The model misreads the column geometry: it takes the water-oil interface to be 0.18 m ABOVE the mercury-oil interface (\"From A to Water-Oil Interface: Moving up a distance of ... H + 0.18\"; mercury column \"H + 0.35\"), giving H = 41.4 cm and then picking the nearest option 39.2 cm.",
+    "misread_fact": "Model: water rises H+18 cm above A, oil spans 18 cm down to a lower mercury surface, mercury column is H+35 cm. Image: the shaded mercury in the right leg extends up to the TOP 18-cm mark, the water in the left leg rises only H above A to the lower 18-cm mark, and the oil occupies the 18 cm above the water; so water column = H, oil = 18 cm, mercury = 18 + H + 35 cm, giving H = 22.6 cm.",
+    "visual_info_required": "Which fluid fills each leg between the dimension lines: levels of the water-oil and oil-mercury interfaces relative to the 18 cm, H and 35 cm marks.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  }
+]

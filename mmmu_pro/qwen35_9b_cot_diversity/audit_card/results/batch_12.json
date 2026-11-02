@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Agriculture_192",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "Model describes the dark, wet, mushy crown rot with brown streaks up the petioles correctly, then maps it to fungal crown rot: 'The dark, crusty look of the base and the specific browning up the petioles strongly suggests a fungal pathogen like Phoma or Pythium' instead of bacterial soft rot.",
+  "misread_fact": "",
+  "visual_info_required": "Dark, slimy/water-soaked rot at the lettuce butt with brown streaking up the midribs (bacterial soft rot appearance).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Sociology_10",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Model treats the caption as a trick whose 'surprising' option must be right: 'the more complex/specific option (Y) is the intended learning point', instead of concluding that the photo cannot settle the question (Not sure). It then rationalises with a claimed notepad and pen.",
+  "misread_fact": "",
+  "visual_info_required": "That the woman standing among cafe tables shows nothing that distinguishes a waitress from a participant-observer; the caption is a rhetorical question.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_30",
+  "root_cause": "perception",
+  "confidence": 0.45,
+  "decisive_error": "Model asserts 'I don't see clusters of atypical cells, nests, or sheets' and describes the section as one 'large, relatively homogeneous pale area', so it rules out metastasis and picks chronic infarct with gliosis.",
+  "misread_fact": "Model: one homogeneous pale structureless area with no tumor nodules. Image: multiple discrete pale/rarefied foci plus several small granular, more cellular nodular foci (e.g. lower edge and lower left) scattered in otherwise preserved brain.",
+  "visual_info_required": "Low-power recognition of scattered small cellular tumor deposits alongside multiple separate pale infarcted zones in the brain section.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Chemistry_11",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "Model reads the curve correctly (pH 1 at 0 mL rising to ~12, equivalence at pH 7, 50 mL) and concludes strong base added to strong acid (A); the gold key G (strong acid titrated into strong base) contradicts the rising curve under the plain reading of 'titrated into'.",
+  "misread_fact": "",
+  "visual_info_required": "Starting pH (~1), direction of pH change (rising), and equivalence point at pH 7.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Manage_15",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "Model transcribes all 15 boxes correctly and notes neither 'Information collection and integration' (A) nor 'Data Security' (J) appears; it picks J, arguing A 'conceptually summarizes parts of the model'. Both options are absent from the diagram and the question is garbled.",
+  "misread_fact": "",
+  "visual_info_required": "The three capability headers and the 15 leaf capabilities listed in the diagram.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Psychology_88",
+  "root_cause": "reasoning",
+  "confidence": 0.7,
+  "decisive_error": "Model reads respondent 6 at ~5% correctly but infers 'the outlier represents the pathological condition described', ignoring that unfamiliar faces are excluded and that a near-zero score is implausibly low even for prosopagnosia (pointing to deliberate wrong answers), and dismisses C as 'less likely than a medical explanation'.",
+  "misread_fact": "",
+  "visual_info_required": "Respondent 6's bar at about 5% versus all others at 55-100% in the bar chart.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_218",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "Model states 'The cells here don't look like umbrella cells. They look more uniform and tall' and 'The cells at the very top have elongated, hair-like projections', leading it to pseudostratified columnar.",
+  "misread_fact": "Model: tall columnar surface cells with hair-like projections, no dome-shaped umbrella cells. Image: several layers of rounded/polygonal cells with large, pale, dome-shaped surface cells bulging into the lumen giving a scalloped surface and no cilia - i.e. urothelium.",
+  "visual_info_required": "Multilayered epithelium with rounded cells and large dome-shaped superficial (umbrella) cells bulging at the surface.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_163",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "Model reads the graph correctly (Black lowest in all three categories) and argues structural treatment disparities reproduce disadvantage, choosing 'theory of social reproduction'; the keyed 'social reinforcement theory' is not clearly better supported and the item appears poorly keyed.",
+  "misread_fact": "",
+  "visual_info_required": "That Black respondents have the lowest rates of diagnosis, treatment and minimally adequate treatment in the bar chart.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Computer_Science_226",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "Model reads the (min,max) labels correctly but calls them 'classic representations of cardinality ratios' and dismisses 'Structural constraints' as 'a broad term'; in ER terminology (min,max) pairs are structural constraints (cardinality ratio plus participation), not cardinality ratios alone.",
+  "misread_fact": "",
+  "visual_info_required": "The (min,max) pairs such as (1,1), (0,N), (5,N) written on the edges between entities and relationship diamonds.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_233",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Model identifies ethylene glycol ingestion and oxalate crystals correctly but decides 'the parent compound (the poison found in the bottle) is usually the intended answer', ignoring that the question targets the agent in blood once crystals appear 24 h later (the metabolite oxalate, an offered option).",
+  "misread_fact": "",
+  "visual_info_required": "Lab table: pH 7.20, bicarbonate 20 mEq/L, creatinine 1.80 mg/dL (metabolic acidosis with renal injury).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Materials_3",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "Model takes the bearing annulus inner diameter as the 60 mm shaft: 'Assuming the shaft diameter remains constant under the collar (standard practice unless a step is shown)', treating the 2.5 mm dimensions as 'thickness of a shoulder or a step' and never using them.",
+  "misread_fact": "Model: no step/clearance shown, inner diameter 60 mm. Image: 2.5 mm radial gaps are dimensioned above and below the shaft inside the support, so the support hole is 65 mm and the contact annulus is 100 mm OD / 65 mm ID (giving 1.10 MPa).",
+  "visual_info_required": "Collar outer diameter 100 mm, shaft 60 mm, and the two 2.5 mm radial clearances that make the bearing-hole diameter 65 mm.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_317",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "Model weighs tenuto against fermata and decides ''played slightly longer and with rubato' is the classic definition/description of a Fermata's function'; that description is the tenuto articulation (a fermata is a hold, not an articulation). It also failed to notice the tenuto dash at label c).",
+  "misread_fact": "",
+  "visual_info_required": "The labelled markings: a) accent, b) staccato dot, c) tenuto line under a note, d) fermata.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_4",
+  "root_cause": "knowledge",
+  "confidence": 0.45,
+  "decisive_error": "Model reads 'Functionalist Theory Education' correctly and applies 'the defining beneficiary in functionalist theory' is society, rejecting 'All of the above' as a trap; the key holds that functionalism sees education serving society, families and individuals.",
+  "misread_fact": "",
+  "visual_info_required": "The slide title 'Functionalist Theory Education' identifying the perspective.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Geography_329",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "Model decides 'the placement of the circle *on* the beam-line at the joint strongly suggests an internal hinge in the beam, splitting the node into multiple rotational DOFs', counting 3 rotations at the middle joint (total 5).",
+  "misread_fact": "Model: hinge circle sits on the beam line and splits the beam. Image: the beam is drawn continuous across the top and the small circle hangs just below it at the top of the middle column, i.e. only the column is pinned to a continuous beam; rotations are the two rigid corners plus the beam at the middle joint = 3.",
+  "visual_info_required": "Where the hinge circle sits (top of the middle column beneath a continuous beam), the rigid corners, and the three fixed bases.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_382",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Model sets the driving head to the difference between reservoir surfaces: 'the total elevation difference driving the flow is ... 4 m + 2 m = 6 m' with entrance+exit K=1.5; the pipe discharges as a free jet at pipe level, so the energy balance is 4 m = (1 + fL/d)V^2/2g, giving f~0.019 and eps~0.0135 mm.",
+  "misread_fact": "",
+  "visual_info_required": "4 m head above the pipe, L = 5 m, d = 3 cm, and that the horizontal pipe ends in a free jet that falls 2 m to the lower reservoir.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_57",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "Model states of the right-hand photo 'A bush/tree is bending violently to the *right*. So wind is blowing from Left to Right', concludes the two photos disagree, and so reinterprets the question as asking for the wind source (NE).",
+  "misread_fact": "Model: middle tree leans left, right tree leans right. Image: in both photos the trunk is on the right and the crown is swept to the left, so with NE/E trades blowing toward SW/W the camera faces roughly northwest in both.",
+  "visual_info_required": "The direction each tree's crown is swept (left in both photos) combined with the trade-wind direction from the map.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ }
+]

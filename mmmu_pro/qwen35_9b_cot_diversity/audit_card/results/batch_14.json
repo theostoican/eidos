@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_History_1",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "After (eventually) reading the graph correctly as declining Roman and Han populations, the model chose 'Political instability leading to population decline' and dismissed B because 'pathogen spread is usually a spike, whereas this is a longer term decline'; it did not apply the standard world-history point that epidemic disease carried along the Silk Road drove the simultaneous decline of both empires.",
+  "misread_fact": "",
+  "visual_info_required": "Both the Roman (solid) and Han (dashed) population lines fall between 0 and 600 C.E., i.e. a shared decline in two Silk-Road-linked empires.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_245",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "The model answered from correct neuroscience ('EEG ... primarily reflects the synchronous neuronal activity of the cerebral cortex') and explicitly rejected the passage-only inference sleep -> hindbrain that the key expects; the keyed answer (Hindbrain) is scientifically doubtful.",
+  "misread_fact": "",
+  "visual_info_required": "Nothing decisive; the vesicle diagram only maps forebrain/midbrain/hindbrain to their subdivisions, the answer hinges on the passage text.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Materials_11",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "The model never resolved the mechanism from the drawing ('This interpretation is confusing') and ended up guessing geometry, e.g. 'Hand at 450 ... A is at (50, -100)' and an 'effort arm ... (300 mm + 100 mm + 50 mm segments)', then picked D from a rough lever ratio.",
+  "misread_fact": "Model: hand 450 mm from pivot, A offset (50,-100) from B, effort arm = 300+100+50. Image: B-A is 50 mm along the handle axis inclined 30deg, link BC is a two-force member at 60deg, and the handle lengths along its axis are 100, 200 and 300 mm with 50 mm/100 mm perpendicular offsets (the 200 mm segment was dropped and the offsets were treated as lengths).",
+  "visual_info_required": "Which members are pinned at A, B, C (handle ABD.. and two-force link BC), the 30deg/60deg angles, and the dimension chain 50/100/200/300 mm with 50/100 mm perpendicular offsets and the direction of the 120 N force.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Clinical_Medicine_14",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "The model inferred an erect film from 'distinct vertical columns of contrast separating gas pockets ... gravity is pulling straight down (relative to the image)' and rejected decubitus because 'fluid levels are vertical, not horizontal along the side'; in the image the contrast/air interfaces run vertically (sharp vertical level in the pelvis and layering to one side of the colon), which is exactly the decubitus sign.",
+  "misread_fact": "Model: fluid settles at the bottom of loops with gas on top, so patient upright. Image: barium layers toward one side with straight vertical air-contrast levels (notably the vertical edge in the rectosigmoid), i.e. gravity acts sideways -> lateral decubitus.",
+  "visual_info_required": "The orientation of the air-contrast (fluid) levels relative to the patient's long axis: they are parallel to the spine, indicating a horizontal-beam lateral decubitus film.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_History_10",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model chose the literal description of the action over the cartoonist's meaning: 'D describes the *process* shown ... A ... is a judgment', treating 'the nations are blaming one another' as the message rather than inferring that all the finger-pointing nations share the guilt.",
+  "misread_fact": "",
+  "visual_info_required": "Each labelled nation (England, Russia, Germany, Austria, Serbia, Belgium, France, Italy) points at another beside the tomb 'The Peace of Europe', with a large hand pointing at the whole group under the caption 'The Crime of the Ages - Who Did It?'.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Economics_26",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "The question gives no income for the 'typical person', so the federal average rate is undetermined; the model read the table correctly, even derived that 34.3% needs a 15% federal average rate, but then guessed a $50,000 income and picked 35.3% ('$50,000 is a plausible typical ... income').",
+  "misread_fact": "",
+  "visual_info_required": "The federal bracket table (10%/15%/25%/... with thresholds $8,375, $34,000, $82,400 ...), which the model read correctly; the needed income level is not in the image or question.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Literature_11",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "The model did not know the literature-circle activity name 'Story Rays' and invented support for the other option: 'Found a reference: \"The Chapter Ray\" is a strategy where students summarize a chapter on a strip of paper', choosing A because the prompt mentions 'chapter'.",
+  "misread_fact": "",
+  "visual_info_required": "Nothing essential; the image is just a cartoon sun with rays illustrating the 'sun rays' shape.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Energy_and_Power_12",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "The model's set-up (T2 = kTi = 770 R, m = 21.04 lbm, closed-system exergy with P0 = 14.7 psia) is standard and gives about 997 Btu, which it rounded to the nearest option 1017; I get about 999 Btu the same way, so the keyed 917 Btu is not reproduced by the standard method and the miss cannot be pinned on a specific model error (the omitted middle may hide alternatives).",
+  "misread_fact": "",
+  "visual_info_required": "Nothing numeric; the figure only shows a vessel connected through a valve to a supply line (all data are in the text).",
+  "secondary_cause": "calculation",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_History_2",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model took the caption as the cartoon's own sentiment rather than Nast's satire: 'But here, the stance is pro-white supremacy', so it sought what white-supremacist sentiment led to (Compromise of 1877) instead of what Nast's pro-Black-suffrage outrage led to (Fifteenth Amendment).",
+  "misread_fact": "",
+  "visual_info_required": "Three white men (Irish thug with a club, a 'C.S.A.' Confederate, a wealthy financier) clasp hands while standing on a prostrate Black Union veteran with a flag, under the ironic caption 'This Is a White Man's Government', 1868 - a condemnation of opposition to Black rights.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_76",
+  "root_cause": "knowledge",
+  "confidence": 0.45,
+  "decisive_error": "The model read the field as generic ischaemic 'red neurons' and mapped it to the textbook most-vulnerable site: 'Red neurons are typical of the CA1 region of the hippocampus in hypoxic-ischemic injury', not considering the entity whose typical sites are pons and subiculum (pontosubicular neuronal necrosis with karyorrhexis).",
+  "misread_fact": "",
+  "visual_info_required": "Neurons with fragmented/condensed (karyorrhectic) nuclei and perineuronal clearing in a pale immature-looking neuropil, the pattern of pontosubicular necrosis rather than classic eosinophilic red neurons.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Public_Health_186",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "No identifiable model error: it read the table correctly (17/22 exposed, 9/16 unexposed) and computed the attributable fraction among the exposed (Ie-Iu)/Ie = 37/136 = 0.27; the keyed 0.30 does not follow from the table by the standard formula.",
+  "misread_fact": "",
+  "visual_info_required": "The 2x2 counts: Disease 9 unexposed / 17 exposed; No disease 7 unexposed / 5 exposed.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Agriculture_19",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "The question text asserts the premise 'certain large insects act as predators of pests' while the key says 'Foe; this is a pest'; the model actually recognised the insect ('looks like a ... Squash Bug (family Coreidae) ... typically plant feeders ... NOT typically predators') but chose to 'accept the premise of the question' and answered Beneficial.",
+  "misread_fact": "",
+  "visual_info_required": "That the insect is a large dark leaf-footed/coreid bug (flattened hind tibiae) sitting on a crop stem, i.e. a sap-sucking pest rather than a predator.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_50",
+  "root_cause": "perception",
+  "confidence": 0.4,
+  "decisive_error": "After first noting 'The staining appears to be immunohistochemistry (IHC). The brown pigment indicates a positive stain', the model switched to treating the brown as melanin in keratinocytes ('the linear, granular nature strongly suggests melanin in keratinocytes') and concluded basal hyperpigmentation of Addison's disease.",
+  "misread_fact": "Model: melanin granules in keratinocytes of a stratified squamous epithelium (simple hyperpigmentation). Image: brown chromogen-type staining of elongated/spindle cells at the junction and extending down into the underlying stroma beneath a pale surface layer, with blue counterstain - not just increased basal-layer melanin.",
+  "visual_info_required": "Whether the brown signal is confined to basal keratinocytes (melanin hyperpigmentation) or marks a population of spindle/dendritic cells extending into the stroma, i.e. a lesion other than Addisonian pigmentation.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Biology_28",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "The model correctly saw 164 as a collateral-ligament band at the side of the joint but assigned the wrong side: 'On the right side (medial?), there is a thickened meniscus. On the left side (lateral?), there is a thinner meniscus', concluding 164 is 'located on the lateral aspect' -> fibular collateral ligament.",
+  "misread_fact": "Model: left side of the drawing is lateral, with the thinner meniscus there. Image: the left meniscus is the larger, wider, open C-shaped (medial) one and the right is the smaller, nearly circular (lateral) one, and 164 is a broad flat band applied to the capsule on that left (medial) side = tibial collateral ligament.",
+  "visual_info_required": "Which side of the transverse section is medial (larger open-C meniscus, broad band fused to the capsule) and that 164 points to the flat band at the margin on that side.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Psychology_4",
+  "root_cause": "knowledge",
+  "confidence": 0.7,
+  "decisive_error": "The model read the flowchart correctly (stimulus -> physiological response and conscious cognitive interpretation in parallel -> behaviour -> labelling) but dismissed Cannon-Bard ('Simultaneous but independent ... converging ... suggesting interaction') and mapped simultaneous physiology + cognition to Schachter-Singer, which requires arousal first and then cognitive labelling.",
+  "misread_fact": "",
+  "visual_info_required": "That the stimulus branches simultaneously to 'Physiological Response' and 'Conscious Cognitive Interpretation' (not sequentially), which then lead to behaviour and labelling of emotion.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Basic_Medical_Science_11",
+  "root_cause": "perception",
+  "confidence": 0.75,
+  "decisive_error": "The model stated 'There are no striations visible, which rules out skeletal and cardiac muscle' and 'I don't see branching or intercalated discs', then concluded smooth muscle from spindle cells with central nuclei.",
+  "misread_fact": "Model: no striations, no intercalated discs, spindle-shaped unbranched cells. Image: broad fibres with faint cross-striations, dark transverse lines crossing the fibres (intercalated discs), central oval nuclei with perinuclear clearing and joined/branching fibres = cardiac muscle.",
+  "visual_info_required": "Cross-striations, intercalated discs (dark transverse bars) and centrally placed nuclei in broad branching fibres.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ }
+]

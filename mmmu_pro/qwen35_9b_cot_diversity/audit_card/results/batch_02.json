@@ -1,0 +1,162 @@
+[
+  {
+    "id": "validation_Economics_1",
+    "root_cause": "reasoning",
+    "confidence": 0.75,
+    "decisive_error": "The model itself notes the cash-for-deposit swap gives 'Net initial change in M1 = -700 + 700 = 0', but then ignores the word 'minimum' and assumes the full multiplier process ('Increase in MS = 581 x 5.882 = 3417.6'), i.e. it answers the maximum instead of the minimum (0 if the bank lends nothing).",
+    "misread_fact": "",
+    "visual_info_required": "Reserves 493, loans 2407, deposits 2900 from the balance sheet (all read correctly; they are not even needed for the minimum).",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Mechanical_Engineering_230",
+    "root_cause": "perception",
+    "confidence": 0.65,
+    "decisive_error": "The model misreads the mechanism: it treats D as a pin 'constrained to move vertically', 'Assume D is vertically above O', and B as 'a triple joint' of separate links OB, BA, DB with theta = angle OBD, giving v_A = 0.141. In the figure D-B-A is one straight rigid bar whose roller D bears under the flat plate E (free to slide horizontally), and theta is between OB and BA; that gives omega = 0.2/0.144 and v_A = 0.278 m/s.",
+    "misread_fact": "Model: D is a pin moving only vertically, directly above O, with BD and BA separate links and theta = angle OBD. Image: DBA is a single straight 180 mm bar, D is a roller under the horizontal plate of plunger E (only its vertical velocity equals v), D is not above O, and theta is marked between OB and BA.",
+    "visual_info_required": "That D-B-A is one straight rigid bar (60 + 120 mm), D is a roller contacting the plunger plate, A slides horizontally on the line through O, and theta is the angle OBA.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Marketing_12",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "The model reads the table correctly and computes a correct paired t (d-bar = 2.1, s_d = 1.2867, t = 5.16) and then picks the nearest option 5.0963; the gold 4.8963 is not reproducible from the table by either the paired (5.16) or the independent-samples test (3.54). (The model's independent-test aside mis-sums column 1 as 88 instead of 78, but that is not what its answer rests on.)",
+    "misread_fact": "",
+    "visual_info_required": "The ten paired values in each column of Table 10.18.",
+    "secondary_cause": "calculation",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Clinical_Medicine_95",
+    "root_cause": "knowledge",
+    "confidence": 0.8,
+    "decisive_error": "It correctly sees a pulmonary thromboembolus but applies the wrong certification rule: 'the death 7 days later from a clot is classified as natural in standard mortality reporting'. Manner of death follows the underlying cause; the chain began with an accidental fall (fracture -> surgery/immobility -> DVT -> PE), so the manner is accident.",
+    "misread_fact": "",
+    "visual_info_required": "That the autopsy photo shows a large thromboembolus in the pulmonary artery (pulmonary embolism).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Agriculture_195",
+    "root_cause": "knowledge",
+    "confidence": 0.65,
+    "decisive_error": "The model notes the 'distinct purpling or reddish discoloration on the stems and petioles' and stunting, and even concedes 'phosphorus deficiency also causes purpling and stunting', but maps this to molybdenum ('stem purpling combined with chlorosis is a strong Mo signature'), which is not the textbook association; purpling = phosphate deficiency.",
+    "misread_fact": "",
+    "visual_info_required": "Purple/anthocyanin colouring of stem, petioles, veins and older leaves on a stunted seedling with dull dark-green leaves.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Sociology_15",
+    "root_cause": "ambiguous",
+    "confidence": 0.55,
+    "decisive_error": "The model matches the infographic's own definition literally: 'Text: \"lack the collective numbers\" -> Option H: Numerical minority', discarding the sociological convention (lack of power) that it had itself mentioned. The image text genuinely supports H, while the gold relies on textbook knowledge that contradicts the picture.",
+    "misread_fact": "",
+    "visual_info_required": "Only the title 'Minority Groups' is needed to identify the concept; the printed definition in the image actually points to numbers rather than power.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Clinical_Medicine_298",
+    "root_cause": "reasoning",
+    "confidence": 0.55,
+    "decisive_error": "It correctly identifies a benign hemangioma but answers with the generic natural history of infantile hemangioma ('the defining characteristic often tested ... is the potential for spontaneous disappearance') and rejects C with 'They grow during infancy', despite itself noting that a lesion unchanged for a 12-year-old's whole remembered life has not involuted; for this stable lesion the fitting statement is that it will not increase in size.",
+    "misread_fact": "",
+    "visual_info_required": "Dermal lesion composed of many thin-walled, blood-filled vascular channels under intact epidermis (hemangioma).",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Chemistry_240",
+    "root_cause": "perception",
+    "confidence": 0.9,
+    "decisive_error": "The model miscounts the particles: 'Vessel 1 has: 5 black dots (K+), 3 white circles' and then states 'The ratio of black dots to white circles in Vessel 2 appears to be roughly 1:1', concluding a 1:1 electrolyte at twice the molarity (NaCl).",
+    "misread_fact": "Model: vessel 1 has 5 positive/3 negative and vessel 2 has about 16 particles in a 1:1 ratio. Image: vessel 1 has 4 black and 4 white; vessel 2 has 8 black and 16 white (1:2 ratio, 24 particles), i.e. CaCl2 at twice the molarity.",
+    "visual_info_required": "Counts of filled (positive) and open (negative) circles in each vessel: 4/4 versus 8/16.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Music_5",
+    "root_cause": "perception",
+    "confidence": 0.75,
+    "decisive_error": "The model mislocates the accidentals in the left hand: 'The LH contains a C# ... in Bar 4' and 'Bar 5: The LH begins with a C natural', so it reports the C#->C fall as bars 4 and 5. It also misreads much else (time signature as cut time, bar 1 as 'B3, D4, E4').",
+    "misread_fact": "Model: C# in LH bar 4 and C natural at the start of bar 5. Image: the bass has C# on the downbeat of bar 3 and C natural (natural sign) on the downbeat of bar 4; bar 5 LH has no accidental.",
+    "visual_info_required": "The bass-staff notes and accidentals bar by bar in the first system: C# in bar 3 falling to C natural in bar 4.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_22",
+    "root_cause": "ambiguous",
+    "confidence": 0.55,
+    "decisive_error": "The model correctly reads the concentric whorls as meningioma and picks 'typically benign and slow-growing', which is a true statement about meningioma; the gold ('may be intraventricular in children') is also true, so the 10-option item has more than one defensible answer and the model's choice is not a clear error.",
+    "misread_fact": "",
+    "visual_info_required": "Tight concentric (onion-skin) meningothelial whorls identifying a meningioma.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Music_3",
+    "root_cause": "perception",
+    "confidence": 0.65,
+    "decisive_error": "The model misplaces both notes: 'Upper Note: The note is located well above the staff, with ledger lines', and the lower note guessed as 'E2 or C2'/'D2', so it cannot determine the quality ('the quality is ambiguous') and falls back on 'compound'.",
+    "misread_fact": "Model: upper note is on ledger lines above the staff (around C#4/D#4), lower note uncertain. Image: the upper whole note with a sharp sits on the fourth line inside the staff (F#3) and the lower note is on the first ledger line below the staff (E2), giving E-F#, a major ninth.",
+    "visual_info_required": "Exact staff positions of the two whole notes in bass clef (E2 on the ledger line below, F#3 on the fourth line) and the sharp.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Basic_Medical_Science_23",
+    "root_cause": "perception",
+    "confidence": 0.7,
+    "decisive_error": "The model describes the nucleus as 'not clearly multi-lobed like a neutrophil ... a single, large, somewhat oval or irregular nucleus' with 'abundant' blue-gray cytoplasm and so calls it a monocyte.",
+    "misread_fact": "Model: single oval/kidney-shaped nucleus, not segmented. Image: the nucleus consists of several separate dark-purple lobes (about 3-4 segments) within pale cytoplasm in a cell only moderately larger than the red cells, i.e. a segmented neutrophil.",
+    "visual_info_required": "The segmented, multi-lobed nucleus of the central leukocyte.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Agriculture_183",
+    "root_cause": "perception",
+    "confidence": 0.55,
+    "decisive_error": "The model describes 'a distinct white, powdery coating ... like dust or flour', 'a continuous patchy layer', and dismisses spray residue because 'the pattern is irregular and patchy, characteristic of an infection'. The deposit is actually discrete, dried droplet-shaped spots spread evenly over every leaf, the signature of dried spray rather than mildew colonies.",
+    "misread_fact": "Model: powdery, flour-like continuous/patchy fungal film. Image: evenly scattered, sharply bounded dried-droplet spots and rings on healthy flat leaves throughout the bush, with no felt-like colonies or leaf distortion.",
+    "visual_info_required": "The droplet-shaped, uniformly distributed pattern of the white deposit on otherwise healthy leaves.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Literature_86",
+    "root_cause": "reasoning",
+    "confidence": 0.5,
+    "decisive_error": "It rejects the literal description D ('She is sharing her struggle to encourage him, not scolding him') and stretches the poem to fit A: 'the Crystal Stair represents the dream ... Letting go of the dream', without recognising that A, B and C describe other works (e.g. Hughes's 'Dreams', 'Thank You, Ma'am') and that D is the only option about a mother addressing her son not to give up. It also quotes lines not in the poem ('rocking chair', 'daddy went out a working').",
+    "misread_fact": "",
+    "visual_info_required": "The poem text: a mother telling her son life has been no crystal stair and he must not turn back or sit down.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Literature_2",
+    "root_cause": "knowledge",
+    "confidence": 0.75,
+    "decisive_error": "The model asserts a non-existent source definition: 'Definition: \"Subsidiary themes are themes of lesser importance to the book but of significance to the lives of specific readers.\" -> This matches the prompt word-for-word', whereas the term so defined is 'secondary themes'. The image is a generic illustration and plays no role.",
+    "misread_fact": "",
+    "visual_info_required": "Nothing substantive; the picture of a reader with a magnifying glass carries no answer-relevant information.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Manage_2",
+    "root_cause": "ambiguous",
+    "confidence": 0.5,
+    "decisive_error": "The model reads the four BSC perspectives correctly and then maps options conceptually, placing 'technology' under Learning & Growth and leaving 'project management' as the outlier. Which functional KPI area is 'not included' cannot be determined from the diagram and the gold (technology) depends on an unstated source list, while technology is conventionally part of Learning & Growth.",
+    "misread_fact": "",
+    "visual_info_required": "The four perspective labels (Financial, Customer, Internal Business Processes, Learning & Growth), which the model read correctly; the answer itself is not in the image.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  }
+]

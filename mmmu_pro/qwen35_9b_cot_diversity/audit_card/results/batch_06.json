@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_History_209",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "The model mis-assigns who is who in the cartoon: 'In the foreground, there are Native American figures with bows and arrows looking threateningly' and on the right immigrants 'holding signs or banners that say \"Anarchist\", \"Socialist\"', so it concludes the immigrants are the danger (H) rather than the endangered party (D).",
+    "misread_fact": "Model: left foreground figures are Native Americans and the right-hand crowd are immigrants carrying 'Anarchist'/'Socialist' signs. Image: the left foreground figures are the Pilgrims (hats, armour, muskets) being menaced by Indians on the bluff at upper left with a 'Keep off' sign; on the right the newly landed immigrants ('Pilgrim Fathers of To-day') in the foreground are being mobbed by a crowd of runners/touts waving cards and papers - no anarchist signs are legible.",
+    "visual_info_required": "That in both panels the newcomers (Pilgrims then, immigrants now) are the ones being threatened by a hostile crowd waiting on shore.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Finance_5",
+    "root_cause": "reasoning",
+    "confidence": 0.75,
+    "decisive_error": "It ignores the exchange ratio stated in the question ('The problem doesn't explicitly state the exchange ratio') and equates cost with Denham's market cap; when 600,000 x $20 = $12M matched no option it invented a 'typo' ('Shares **200,000** (NOT 600,000!)') to get $4M instead of computing 200,000 new Corton shares x post-merger price $85 - $12M = $5M.",
+    "misread_fact": "",
+    "visual_info_required": "The table values: share counts (1,000,000 and 600,000) and prices ($90 and $20) for Corton and Denham.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Psychology_21",
+    "root_cause": "ambiguous",
+    "confidence": 0.8,
+    "decisive_error": "The model correctly notes that 'B, D, F, H, I, and J are all factually incorrect statements about schizophrenia' and then picks B as the supposed test-bank original; the augmented option list contains several NOT-true statements, so the keyed D is not uniquely determined.",
+    "misread_fact": "",
+    "visual_info_required": "Nothing essential; the bar charts (diagnosis rates by ethnicity) are context only and the question is answered from domain knowledge.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Diagnostics_and_Laboratory_Medicine_18",
+    "root_cause": "perception",
+    "confidence": 0.6,
+    "decisive_error": "It describes the right hemisphere as showing diffuse cortical wasting: 'The cortical ribbon looks significantly thinner. The gyri are much narrower, and the sulci are much deeper and wider', and dismisses the ventricle/caudate change ('I don't see the classic box-shaped frontal horns here'), leading to Alzheimer's.",
+    "misread_fact": "Model: cortex on the right is markedly thinned with shriveled gyri and no boxcar ventricle. Image: the cortical ribbon and gyri on the right are comparable to the normal side; the conspicuous difference is the greatly enlarged lateral ventricle with a flattened/shrunken caudate head on its lateral wall.",
+    "visual_info_required": "That the right slice has a dilated lateral ventricle with loss of the caudate bulge while the cortex is relatively preserved.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Music_22",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "First statement is already wrong: 'The key signature has three sharps: F#, C#, and G#', followed by unstable note reading ending in 'G# - B - D - E', which gives a dominant seventh in first inversion.",
+    "misread_fact": "Model: three sharps (A major) and chord tones G#-B-D-E with G# in the bass. Image: only two sharps (F#, C#) and a close-position chord whose two lowest noteheads form a second (F#-G) under B and D, i.e. G major seventh with the seventh in the bass.",
+    "visual_info_required": "The key signature (two sharps) and the exact staff positions of the four noteheads, including the adjacent second at the bottom.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Basic_Medical_Science_283",
+    "root_cause": "knowledge",
+    "confidence": 0.75,
+    "decisive_error": "It correctly locates the arrows at 'the plane of separation between the neural retina and the retinal pigment epithelium (RPE)' but then dismisses the right explanation: 'G: Embryological fusion. Not relevant to adult pathology mechanics directly', choosing the incorrect statement that the pigment epithelium is part of the choroid.",
+    "misread_fact": "",
+    "visual_info_required": "That the arrows mark the interface between the photoreceptor layer and the pigment epithelium (the former intraretinal space).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Pharmacy_410",
+    "root_cause": "knowledge",
+    "confidence": 0.7,
+    "decisive_error": "It applies an over-restrictive rule: 'feedback inhibitors are typically noncompetitive inhibitors (specifically, allosteric inhibitors)' and so 'Both is incorrect', whereas an end product could act as either kind of inhibitor.",
+    "misread_fact": "",
+    "visual_info_required": "Only the labels of the four elements (enzyme, substrate, competitive inhibitor, noncompetitive inhibitor).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Psychology_26",
+    "root_cause": "reasoning",
+    "confidence": 0.55,
+    "decisive_error": "It anchors on the passage instead of the plot: 'The average night of sleep includes five of these cycles. This is a strong hint that the answer might be 5', never maps stage A to REM and counts REM episodes (four), and instead forces the graph into five 'blocks'.",
+    "misread_fact": "",
+    "visual_info_required": "The number of times the trace reaches stage A (REM, the level just below Awake) - four episodes at about 1.5, 3.2, 5 and 6.7 h - each ending a complete cycle.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Music_13",
+    "root_cause": "reasoning",
+    "confidence": 0.5,
+    "decisive_error": "It treats the task as judging whether the meter itself is common ('12/16 ... is a very rare time signature ... considered non-standard') rather than whether the rhythms are notated/beamed correctly for the meter; it also assigns one signature per letter ('Image B: 12/8', 'Image C: 6/8') although each letter has two measures (B is 7/8 and 3/4).",
+    "misread_fact": "",
+    "visual_info_required": "For each lettered example, both time signatures and whether the beaming/grouping of notes and rests conforms to that meter.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Design_7",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "The model narrows correctly to the two location-based relationships ('So it must be C or G') and picks complementary; the question as worded does not distinguish adjacent (analogous) from opposite (complementary), and the RGB additive diagram does not favour analogous.",
+    "misread_fact": "",
+    "visual_info_required": "Essentially nothing decisive; the image is an RGB additive-mixing diagram that does not single out adjacent colours.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Materials_319",
+    "root_cause": "ambiguous",
+    "confidence": 0.8,
+    "decisive_error": "The model reads the section correctly (three 0.5 in steel straps, two 2 in wood blocks, 6 in deep) and its transformed-section set-up gives hundreds of ksi for the stated 750 kip-ft ('1500 / 1.7 = 882 ksi'); the keyed 8.51 ksi only results for M = 7.5 kip-ft, so the question text is defective and the model ended by guessing A.",
+    "misread_fact": "",
+    "visual_info_required": "The cross-section dimensions: 6 in depth, three 0.5 in steel straps and two 2 in wide wood sections.",
+    "secondary_cause": "calculation",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Manage_7",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "The model reads the sustaining/disruptive chart acceptably and picks 'Lowered product value' as the non-result; the keyed option E ('ongoing sales value') is no more clearly a non-result than F, I or J, which the model itself flags ('Options F, I, and J are potential \"Not results\"').",
+    "misread_fact": "",
+    "visual_info_required": "That sustaining-technology progress lines rise above the dashed performance-demanded lines (performance overshoots market needs).",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Energy_and_Power_384",
+    "root_cause": "ambiguous",
+    "confidence": 0.7,
+    "decisive_error": "The model's analysis is correct ('2h_2 = 10 - 9.4 = 0.6 => h_2 = 0.3 cm') but 0.3 cm is not offered; the keyed '3 cm' is off by a factor of ten (3 mm), and the model then picked 9.4 cm (= h1 cos 20) as 'the only derived value present in the options'.",
+    "misread_fact": "",
+    "visual_info_required": "That the jet splits along the plate into an upstream branch 2 and a downstream branch 3, with the plate at 20 degrees to the jet.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Marketing_166",
+    "root_cause": "ambiguous",
+    "confidence": 0.55,
+    "decisive_error": "The table is read correctly (sums 98.0 and 178.1), but the data do not define a proper goodness-of-fit test (no class sizes; expected column does not sum to 100), so the model searched for a normalisation matching an option ('we normalize Col 3 to sum to 98. Result: 6.85'); the keyed 9.85 is not reproducible from the given numbers by any standard set-up I could find.",
+    "misread_fact": "",
+    "visual_info_required": "The five observed and five expected percentages in the table.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Computer_Science_334",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "It misreads the adjacency rows: 'Vertex V2 ... Edges: V2 -> V1, V2 -> V0' and 'It seems V3 connects to V4' (only), losing the edge 3->0, so 3 is split off from the cycle and it gets 4 SCCs.",
+    "misread_fact": "Model: V2 -> {V1, V0}; V3 -> {V4}. Image: V2 -> V1 -> V4 and V3 -> V0 -> V4, i.e. edges 2->1, 2->4, 3->0, 3->4 (with 1->0, 1->3, 0->5, 5->1), which puts 3 in the cycle {0,1,3,5}.",
+    "visual_info_required": "Each row's chain of adjacency nodes, in particular that V3's list is V0 then V4 and V2's list is V1 then V4.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_History_5",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "The model reads the table correctly (Eastern European states joining 2004-2013) and gives the standard explanation, Soviet control until the end of the Cold War (F); the keyed answer B (agrarian support for protectionism) is not a defensible best explanation, so the label appears wrong.",
+    "misread_fact": "",
+    "visual_info_required": "That the Eastern European countries have joining dates of 2004 or later while Western members joined 1957-1995.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  }
+]

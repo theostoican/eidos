@@ -1,0 +1,134 @@
+[
+ {
+  "id": "test_Art_176",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "what_the_image_shows": "Manet's 'La Peche' (Fishing): river landscape with a rainbow, fishermen in a boat, and a couple in 17th-century costume with a dog at right; the signature is illegible at screenshot scale.",
+  "reason": "The model's visual description (landscape, boat figures, period clothing) is accurate and there is no misread fact; it simply fails to recognise the painting and guesses Sisley from 'pastoral' style, a knowledge error.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Pharmacy_24",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "what_the_image_shows": "Ciprofloxacin (6-fluoro-7-piperazinyl-1-cyclopropyl-4-quinolone-3-carboxylic acid), correctly read by the model as a fluoroquinolone.",
+  "reason": "Fluoroquinolones are topoisomerase poisons precisely because they trap DNA gyrase (topo II)/topo IV cleavage complexes, so F 'DNA gyrase inhibitor' is a standard textbook description, as correct as gold C; the option list (likely augmented) contains two correct answers and C cannot be defended as uniquely right.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_218",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.7,
+  "what_the_image_shows": "Multilayered epithelium whose surface cells are large, rounded, dome-shaped (umbrella) cells bulging into the lumen, over a pink connective tissue layer: classic transitional epithelium.",
+  "reason": "The model does say 'the cells at the surface are flat', which the image contradicts; surface-cell shape is the single feature it uses to choose squamous, and dome-shaped surface cells are the textbook marker that would lead to F.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Pharmacy_210",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "what_the_image_shows": "BINAL-H: two fused-aromatic naphthalene units joined by a biaryl bond, each bearing an O to Al(OR)H; labels a), b), c) all sit on sp2 aromatic ring carbons and no carbon is bonded to Al.",
+  "reason": "The reasoning does assert that position a is a 'central carbon atom bonded to... two benzene rings, one oxygen atom, and one aluminum hydride group', which the drawing contradicts (a is a three-connected aromatic carbon) and which alone drives answer A; read correctly, the model's own 4-different-groups criterion gives no stereocentre (G). Missing knowledge of axial chirality is a secondary factor, and the error could partly be prior-driven confabulation, so confidence is moderate.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Agriculture_20",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "what_the_image_shows": "An old ivy-covered ash beside an A508 road sign and a field edge, with bare dead twigs in the upper crown, clumped (epicormic-looking) foliage and a fresh broken-limb wound; nothing visible isolates an abiotic cause.",
+  "reason": "The crown dieback pattern fits ash dieback (J), and the abiotic component of gold D (road/field root damage) is only hinted at by the question's 'next to the main road' and cannot be confirmed from the photo. D is a plausible expert judgement, but J is not wrong, so the label is not uniquely determinable.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Materials_253",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "A 12 ft span (3+3+6 ft) carrying two linearly varying loads, 6 kip/ft at A and at B and zero at D; R_A = R_B = 18 kip, so V_C = 4.5 kip and M_C = 31.5 kip.ft (H).",
+  "reason": "The 9 ft / single-triangle misread (27 kip, R = 13.5) is real but not decisive. Even with R = 18 the model's own method would fail: it uses w = 6x (load increasing from A), writes 'V_C x 3 ft + M_C = 0', and takes M_C = integral of 6x*x from A without the reaction moment, none of which yields 31.5. The output was also cut off before any answer, so the extracted C does not follow from any perception-driven computation.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Art_Theory_53",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.97,
+  "what_the_image_shows": "Goya's etching 'El sueno de la razon produce monstruos' (Los Caprichos 43): a sleeping man at a desk inscribed with that title, surrounded by owls, bats and a lynx.",
+  "reason": "The inscription and the iconic image identify Goya beyond doubt, so the labelled Piranesi (G) is a dataset error. The model read and answered correctly (D).",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_History_207",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "Photo captioned 'Remains of the Ziggurat of Warka, present-day Iraq, originally built circa 4500 B.C.E.': a Mesopotamian mud-brick temple mound.",
+  "reason": "No reading lets a c. 4500 BCE Mesopotamian ziggurat illustrate 'architects were influenced by Mesoamerican building styles' (anachronistic and geographically unrelated), so the gold J cannot be defended. I (monumental architecture shows state power) or G is the standard answer; the model's D is also weak, a secondary reasoning slip.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_234",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "what_the_image_shows": "Gate AB starts 1 m down a 40-degree incline from a corner 4 m deep and is 1.2 m long, so the centroid depth is about 5.03 m; 6 m is the tank's horizontal width. That gives F of about 38.75 kN and CP 0.6153 m from A (H).",
+  "reason": "The 4-6 m depth misread is real but not decisive: its average depth (5 m) is almost the true centroid depth (5.03 m), and the model's own F of 39004.8 N is closer to 38749.22 than to the 39749.22 it picked. The wrong answer comes from that faulty option matching plus a fabricated CP formula ('triangular gate, x = 2h/3 = 8/3 ~ 0.5153'), both reasoning failures that remain if the depths are read correctly.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Architecture_and_Engineering_23",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "Traverse table with WCBs 70d30', 0d, 154d12', 90d, distances 150.00/200.50/250.00/400.56 m and remarks Rising 1 in 10, Level, Level, Falling 1 in 30. Resolving gives bearing ~87d47' and net rise 1.58 m, i.e. option I.",
+  "reason": "The model transcribed every distance and remark correctly, so there is no misread. It ignored the WCB column, summed the legs as if collinear, used slope distances as horizontal, and picked E, which matches none of its own numbers: a method and option-matching failure.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Psychology_24",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "Midsagittal brain photo with a blue strip over the dorsal core of the lower brainstem (pons/medulla tegmentum) just in front of the cerebellum, the usual intro-psych depiction of the reticular formation.",
+  "reason": "The only visual claim, 'at the base of the brain, near the center', literally fits the blue region (bottom of the brain, horizontally central), so no false visual fact is stated. The error is mapping that brainstem region to the hypothalamus and rejecting reticular formation as 'a network throughout the brainstem', an anatomical/convention knowledge failure; even with sharper localisation the model would likely pick medulla or pons, not G.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Design_56",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "what_the_image_shows": "Two wine glasses on the ottoman; four plants (palm at left window, plant on mantel, bowl of greenery on the hearth just left of the firebox, orange flowers on right side table); the white pendant hangs clearly right of centre.",
+  "reason": "The model's stated counts and positions ('3 plants', light 'closer to the left', 'no plant directly to the left of the fireplace') are all in its reasoning and all contradicted by the image; reading them correctly maps directly to C.",
+  "gold_defensible": true
+ }
+]

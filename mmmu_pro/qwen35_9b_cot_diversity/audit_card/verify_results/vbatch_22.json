@@ -1,0 +1,74 @@
+[
+ {
+  "id": "validation_Clinical_Medicine_16",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "confidence": 0.75,
+  "what_the_image_shows": "A gross transverse section of brainstem (pons) with the cerebellum attached above it, its folia forming the layered pattern, and irregular dark haemorrhages in the central pons (Duret-type haemorrhages), about 5 cm across by the ruler.",
+  "reason": "The model does state the specimen is a cross-section of a blood vessel / berry aneurysm sac with a laminated wall, which the image contradicts: it is brain tissue (cerebellar folia plus pons). It never recognises the secondary brainstem haemorrhage of herniation, so it falls back on the vignette alone; a residual knowledge step (herniation from a mass lesion -> glioblastoma rather than stroke/abscess) remains, but the misidentification is the first and decisive failure.",
+  "gold_defensible": true,
+  "correct_sample_reads_fact": "no_correct_sample",
+  "correct_sample_note": ""
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_24",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "confidence": 0.5,
+  "what_the_image_shows": "A whole-slide scan-power H&E of cerebral cortex and subjacent white matter with sulci and leptomeningeal vessels; the parenchyma is solid and smooth with ill-defined patchy paler areas in the deeper tissue and no discernible vacuolated or spongy texture.",
+  "reason": "The model does assert diffuse lace-like spongiform vacuolation ('sheet of foam rubber', 'faint holes scattered throughout') and builds CJD on it; nothing of the kind is visible at this magnification, and its own text says PML would show patchy pallor, so a correct reading would plausibly lead to A. Confidence is limited because the image is weakly diagnostic and the choice also leans on prior knowledge.",
+  "gold_defensible": true,
+  "correct_sample_reads_fact": "correctly_and_differently",
+  "correct_sample_note": "The correct sample first entertains the same vacuolation idea but then states the tissue 'looks fairly smooth and uniform ... doesn't look distinctly spongy' and reads it as pale demyelinated white matter; its tie-breaker, however, is a misreading of the sulcal/subarachnoid spaces around meningeal vessels as widened perivascular spaces, so it reaches A partly by luck."
+ },
+ {
+  "id": "validation_Accounting_15",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "confidence": 0.85,
+  "what_the_image_shows": "A 12-month table of invoices processed and overtime wages; high point January 12,000 / $7,760, low point March 1,000 / $6,000, and every monthly cost is between $6,000 and $7,760.",
+  "reason": "The model read every table value correctly; high-low gives $0.16 per invoice and $5,840 fixed, so $6,880 at 6,500 invoices, and least-squares gives about $6,590. The labelled $4,840 (= $3,800 + $1,040) needs a fixed cost $2,040 lower than the data shown support and lies below every observed cost, so no standard method on this table yields it or any other option.",
+  "gold_defensible": false,
+  "correct_sample_reads_fact": "no_correct_sample",
+  "correct_sample_note": ""
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_27",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "confidence": 0.8,
+  "what_the_image_shows": "Top panel: H&E of sheets of monotonous round-nucleated cells with a few small vessels; bottom panel: reticulin stain showing only sparse fragmented fibres with loss of the normal acinar network, i.e. pituitary adenoma.",
+  "reason": "The model identifies the lesion and the stain correctly and recognises A, D, E and G as true. The keyed 'all are correct' is literally false for this ten-option set (B, C, F, H and I are plainly false statements about a pituitary adenoma), so the label can only be defended as a leftover from the original shorter option list; the model's D is a true statement and no single option is uniquely correct.",
+  "gold_defensible": false,
+  "correct_sample_reads_fact": "no_correct_sample",
+  "correct_sample_note": ""
+ },
+ {
+  "id": "validation_Music_2",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "confidence": 0.9,
+  "what_the_image_shows": "Thirteen whole notes in treble clef starting on the high Bb above the staff (ledger line) and descending stepwise by semitone with alternating flats (Bb, A, Ab, G, Gb, F, E, Eb, D, Db, C, a flatted note, Bb) to the middle-line Bb.",
+  "reason": "The model states the first note is on the middle line and reads an ascending Bb-Cb-Db-Eb-F run, then rejects the scale for an Eb-F whole step; the image shows a descending scale from the Bb above the staff with no such whole step. Direction, register and note-by-note pitches are all misread, and the False verdict follows directly from the invented whole step.",
+  "gold_defensible": true,
+  "correct_sample_reads_fact": "no_correct_sample",
+  "correct_sample_note": ""
+ },
+ {
+  "id": "validation_Accounting_19",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "confidence": 0.55,
+  "what_the_image_shows": "A table of average cost per unit: direct materials $10, direct labor 9, indirect materials 3, fixed manufacturing overhead 6, variable manufacturing overhead 2, fixed selling and administrative 8, variable sales commissions 14.",
+  "reason": "The table is read correctly and fixed overhead is correctly rescaled to $10. The gold $12 is defensible on a label-based reading (only the two lines named 'manufacturing overhead': 10 + 2), but the model's $15 follows the standard definition that indirect materials are manufacturing overhead and is also an offered option, so two options are about equally supportable rather than the gold being uniquely correct; if one insists on the textbook key, the residual cause would be reasoning about which lines to include, not perception.",
+  "gold_defensible": true,
+  "correct_sample_reads_fact": "no_correct_sample",
+  "correct_sample_note": ""
+ }
+]

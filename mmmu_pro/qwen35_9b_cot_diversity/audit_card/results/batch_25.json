@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Computer_Science_68",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model reads the schema correctly (PROJECT.Dnum -> DEPARTMENT.Dnumber, DEPARTMENT.Mgr_ssn -> EMPLOYEE.Ssn) but then assumes an unshown constraint: 'a department must have a manager. This means Mgr_ssn is likely NOT NULL', concluding no employees -> no department -> no project. The diagram shows only foreign keys, which may be NULL, so a project can be inserted.",
+  "misread_fact": "",
+  "visual_info_required": "That PROJECT has no foreign key directly to EMPLOYEE (only Dnum -> DEPARTMENT.Dnumber) and that the diagram shows no NOT NULL constraints.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Basic_Medical_Science_13",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "The model misidentifies the whole scene: 'The image shows a lateral dissection of the temporal bone ... model of the ear', 'M: Malleus', and so calls B the tensor tympani (CN V). The image is a lateral view of an orbit model with the eyeball and extraocular muscles.",
+  "misread_fact": "Model: middle-ear/temporal bone model with malleus (M), incus (J), B = tensor tympani. Image: orbit model with globe at right, optic nerve and rectus muscles (C, D, E, F), B being the uppermost thin muscle running along the orbital roof (superior oblique).",
+  "visual_info_required": "Recognise the model as an orbit with extraocular muscles and identify muscle B as the superior oblique.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_8",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "The model misreads the notes and accidentals: bass 'higher note is on the third line (D) with a sharp accidental, making it D#' and treble 'lowest note is on the second line (G) with a flat accidental, making it Gb', yielding C-Eb-Gb-A = C dim7. In the image the bass accidental is a natural (not a sharp) and the treble G carries a natural with the flat on a higher note, giving A-C-Eb-G (A half-diminished).",
+  "misread_fact": "Model: bass A + D#, treble Gb, C natural, Eb. Image: bass has a natural sign (no sharp) on the lower note with a second note near the top of the staff; treble has a natural on the lowest note (G natural) and a flat on a different, higher note, not Gb.",
+  "visual_info_required": "Exact pitches and accidentals (natural vs flat vs sharp, and which note each attaches to) of the chord on both staves, plus the key signature.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Accounting_15",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "The model reads the table correctly and its high-low computation (variable $0.16/invoice, fixed $5,840, prediction $6,880 for 6,500 invoices) is right; no option (all $4,540-$5,440, below every observed cost) matches, so it picked D by fitting an intercept. The labelled answer $4,840 is not derivable from the data shown.",
+  "misread_fact": "",
+  "visual_info_required": "The invoices-processed and overtime-wage values for each month, in particular the high (12,000; $7,760) and low (1,000; $6,000) points.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Architecture_and_Engineering_416",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "The model applies the wrong classification rule: 'The presence of a parameter X identifies it as an Indirect (Parametric) Adjustment model.' With n=4 observations, t=2 necessary observations and only u=1 chosen parameter (u<t), the correct model is condition adjustment with parameters; indirect adjustment needs u=t independent parameters.",
+  "misread_fact": "",
+  "visual_info_required": "That there are four observed angles: L1 at A, L2 at B, and L3 (interior) plus L4 (exterior, closing the horizon) at C, giving two redundancy conditions.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_26",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "The model describes organised complexes: 'QRS complexes are wide and bizarre-looking', 'repetitive, monomorphic (mostly), broad complexes', 'This has distinct, repeating waveform shapes. So, not VFib.' The strip shows chaotic undulations of varying amplitude, shape and interval with no identifiable QRS complexes.",
+  "misread_fact": "Model: distinct, repeating, mostly monomorphic wide QRS complexes at a fairly regular rhythm. Image: irregular, chaotic oscillations of continuously varying amplitude and morphology with no discrete QRS, P or T waves (ventricular fibrillation).",
+  "visual_info_required": "Whether discrete, repeating QRS complexes exist or the baseline is a chaotic irregular undulation.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_191",
+  "root_cause": "reasoning",
+  "confidence": 0.7,
+  "decisive_error": "The model correctly sees the image as divorce/separation but treats the blank as naming the household type depicted: 'the blank must be a household type ... J. Single-parent is the only one that fits the visual description', discarding High-conflict as 'a quality'. The sentence requires the image to be the thing benefited from (divorce), i.e. children in high-conflict households benefit from divorce.",
+  "misread_fact": "",
+  "visual_info_required": "That the image (broken house, parents apart each with a child) stands for divorce/separation, which fills the end of the sentence.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_9",
+  "root_cause": "knowledge",
+  "confidence": 0.85,
+  "decisive_error": "The model describes the painting accurately (barefoot peasant girl with a yoke, white blouse, dark skirt, cloudy sky) but attributes it by recall to Makovsky, inventing a matching 'The Milkmaid (1875)', and dismisses Kuindzhi with a false fact: 'ARKHIP KUINII: An islander artist, known for marine paintings. Not a match.'",
+  "misread_fact": "",
+  "visual_info_required": "The subject and loose, sketch-like handling of the painting (peasant girl with yoke under a luminous cloud sky) to recognise the specific Kuindzhi work.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Marketing_69",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "The model reads all ten pairs correctly and its paired t-test is correct (differences sum -5, mean -0.5, s_d 0.85, t = -1.86, df 9, one-tailed p about 0.048 < 0.05), which leads to rejecting H0 (option A). The labelled answer H (insufficient evidence) contradicts the correct computation at the 5% level.",
+  "misread_fact": "",
+  "visual_info_required": "The ten paired wife/husband scores from the table.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Clinical_Medicine_302",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "The model places the fracture on the wrong bone: 'There is a clear fracture at the base of the first metatarsal' and later decides it is a hand ('Hand X-ray. Fracture: Base of 1st metacarpal'). The radiograph is a foot, and the fracture line is at the base of the fifth metatarsal on the lateral side (opposite the hallux).",
+  "misread_fact": "Model: fracture at the base of the first metatarsal/metacarpal (and a hand radiograph). Image: foot radiograph with a transverse lucent fracture line across the proximal fifth metatarsal at the lower left; first ray is intact.",
+  "visual_info_required": "That it is a foot and that the fracture lies at the base of the fifth metatarsal.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Biology_9",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model notes the channel clue ('channels have specific pore regions (which might involve charged residues) ... amphipathic') but then ignores it and optimises for pure hydrophobicity, rejecting E because it 'contains charged (D) or strongly polar (Q) residues' and choosing the all-hydrophobic H. A channel-lining helix must be amphipathic with periodic polar residues, as in E.",
+  "misread_fact": "",
+  "visual_info_required": "Only the one-letter amino acid code table (read correctly); the image is a lookup aid.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_23",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "The model uses the wrong design criterion: 'tau_allow = 0.3 S_u / FS = 0.3(60)/3 = 6 ksi', and then, when the proper throat area gives 9,540 lb, treats h = 0.375 in as the throat ('A = 0.375 x 6 = 2.25') to hit option A. The intended method uses the weld shear yield strength (about 0.58 Sy) over the 0.707h throat area with SF = 3.",
+  "misread_fact": "",
+  "visual_info_required": "h = 0.375 in leg size, two 3 in. welds, Sy = 50 ksi, SF = 3, E60 rods (all read correctly).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Agriculture_13",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "The model sees the diseased clover correctly and reasons that removal should depend on whether the disease can spread to the crop (C); the key says 'Remove all weeds as they will impact on yield'. The choice between B and C is a source-specific teaching point not determinable from the image, and C is agronomically defensible.",
+  "misread_fact": "",
+  "visual_info_required": "Only that the weeds (clover) show disease lesions; the image does not discriminate between the options.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Art_Theory_168",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "The model considers the correct option but rejects it on a mistaken art-historical premise: 'option J \"move in space more dramatically\" might be considered false because the Apollo is still quite stiff/archaic', preferring the archaic smile (G) even after noting it 'is a hallmark of both Greek and Etruscan archaic sculpture'. The standard distinction is the Veii Apollo's vigorous striding movement versus the static kouros.",
+  "misread_fact": "",
+  "visual_info_required": "The striding pose, forward lean and extended arm of the draped figure, showing energetic movement.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_206",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "The model mislocalises the finding: 'a distinct, somewhat rounded calcification located in the right upper quadrant ... where the gallbladder would be' and 'This calcification is higher, around T10-T11 level ... So kidney is unlikely.' The dense calcified opacity lies beside the upper lumbar spine on the patient's right, elongated along the renal axis in the renal fossa.",
+  "misread_fact": "Model: curvilinear calcification high in the right upper quadrant at T10-T11, in the gallbladder fossa. Image: dense elongated/reniform calcified opacity immediately right-paravertebral at roughly L1-L3, in the position and shape of the right kidney.",
+  "visual_info_required": "The position (paravertebral, upper lumbar level) and reniform shape of the calcified opacity.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Design_1",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "The model describes the object adequately (hourglass-shaped carved wooden board studded with beads, a hand-like carved form in the middle) but maps it to the wrong object: 'a traditional Abacus used by traders ... Igbo Tally' / 'Igbo counting board'. It is a Luba lukasa memory board, whose beads encode historical narrative.",
+  "misread_fact": "",
+  "visual_info_required": "The hourglass wooden board covered with clustered beads and shells, characteristic of a Luba lukasa memory board.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ }
+]

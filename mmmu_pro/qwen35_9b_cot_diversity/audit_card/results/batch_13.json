@@ -1,0 +1,162 @@
+[
+ {
+  "id": "validation_Economics_24",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "Model reads the table correctly, then instead of concluding the covariance is missing (gold F) it bounds the t-stat: 'Even if SE(b3-b4) was very small (minimum possible ... 0.0126), the t-stat would be -0.0098/0.0126 = -0.77', and picks B. That bound is mathematically valid, so B (and D) are true statements; the keyed 'not enough information' is debatable.",
+  "misread_fact": "",
+  "visual_info_required": "C3 and C4 coefficients (0.0831, 0.0929) and standard errors (0.0442, 0.0568) from the Model 2 table, and the absence of any covariance entry.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_154",
+  "root_cause": "ambiguous",
+  "confidence": 0.45,
+  "decisive_error": "From a whole-slide thumbnail the model commits to 'The appearance is consistent with a Central Neurocytoma' and then picks synaptophysin positivity; the low-power image shows only uniform cellular fragments with no cytological detail, so the tumour type is not determinable from it and the wrong entity is a guess.",
+  "misread_fact": "",
+  "visual_info_required": "The tumour type (needed to choose the demographic statement) must be recognised from the H&E section, which at this magnification shows only pink cellular fragments.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Materials_51",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "Model takes the heel footprints as circles with the labelled value as diameter: 'The dimension \"1.2 in.\" points to the diameter of the semicircle/circle' and 'Stiletto ... diameter d = 0.3 in'; it then cannot reproduce any option and picks D by ratio-matching.",
+  "misread_fact": "Model: 1.2 in and 0.3 in are diameters of circular heels. Image: each heel is a semicircle plus a rectangle; 1.2 in / 0.3 in are radii (leader from centre to arc) and 0.5 in / 0.1 in are the rectangle widths, giving A=3.46 and 0.201 in^2 (50.5 and 870 psi).",
+  "visual_info_required": "The heel footprint shape (semicircle + rectangle) and that 1.2/0.3 in are radii with 0.5/0.1 in rectangle widths.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Design_2",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "Model identifies La Grande Jatte correctly and argues 'B ... describes how he did it ... The dots were a means to an end', choosing C (scientific colour/optical theory). That is the standard art-historical account of Divisionism; the keyed answer B (idiosyncratic dot style) is the debatable one.",
+  "misread_fact": "",
+  "visual_info_required": "Only recognition of Seurat's pointillist painting; the answer is art-history knowledge, not image content.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_78",
+  "root_cause": "knowledge",
+  "confidence": 0.55,
+  "decisive_error": "Model assumes 'In adults, uveal melanoma is the most common primary intraocular malignancy' and reads option F as retinoblastoma, missing that the most common intraocular neoplasm in adults is metastasis; it noted 'areas that look like glands or trabeculae ... could this be a carcinoma metastasis?' but dismissed it and called the purple H&E mass 'pigmented'.",
+  "misread_fact": "",
+  "visual_info_required": "The intraocular mass has a gland-like/papillary-trabecular architecture with central necrosis rather than a pigmented melanocytic tumour.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_177",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "Model decides 'this looks like a classic image of a cervical section' citing 'lateral white matter ... is quite thick' and wide dorsal horns, and never registers the many nerve-root bundles surrounding the cord that mark a sacral level.",
+  "misread_fact": "Model: cervical enlargement with thick lateral white matter and two dorsal columns. Image: small cord with relatively large grey matter, thin white matter, surrounded by numerous dark root bundles (cauda equina) = sacral level, where no cuneate fasciculus exists.",
+  "visual_info_required": "The cord is surrounded by many nerve rootlets with proportionally scant white matter, identifying a sacral (not cervical) level.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Clinical_Medicine_28",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Model correctly sees onion-skin hyperplastic arteriolosclerosis and malignant hypertension, but then answers the presenting condition instead of the underlying disease asked for: 'the diagnosis is Malignant Hypertension ... Matching Option: J. Hypertension', dismissing scleroderma as 'rare'.",
+  "misread_fact": "",
+  "visual_info_required": "Concentric onion-skin (hyperplastic) thickening of a renal arteriole.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_189",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "'The entire left hemithorax is opaque (white) ... The opacity is dense and homogeneous' and 'The mediastinum ... appears to be shifted towards the left ... This indicates volume loss', leading to atelectasis.",
+  "misread_fact": "Model: complete homogeneous white-out of the left hemithorax with mediastinal shift to the left and rib crowding. Image: patchy, inhomogeneous air-space opacities in the left lung with aerated lung and ribs still visible, preserved volume and no convincing mediastinal shift.",
+  "visual_info_required": "Patchy air-space consolidation in the left lung without volume loss or a meniscus.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Art_29",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "Model describes the seated pope in red with white garment correctly but names it 'the \"Pope Clement VIII\" by El Greco', a misattribution; it is Velazquez's Portrait of Innocent X, which the model even mentions ('He painted Innocent X') and discards.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the painting as the seated Portrait of Pope Innocent X.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Agriculture_23",
+  "root_cause": "knowledge",
+  "confidence": 0.7,
+  "decisive_error": "Model sees the relevant features ('The leaves on the left are ... small and clustered', yellowed, localized) but maps them to 'hormone imbalance -> Herbicide damage' and even invents a confirming source, instead of the little-leaf/witches'-broom pattern typical of phytoplasma.",
+  "misread_fact": "",
+  "visual_info_required": "Left branches bear small, chlorotic, bunched leaves (little-leaf/witches'-broom) beside normal foliage of the same tree.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Clinical_Medicine_20",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "'I see distinct P waves before each QRS complex. They have a normal morphology (upright ...). There is a consistent PR interval ... 120-160 ms', which yields normal sinus rhythm.",
+  "misread_fact": "Model: normal upright P waves with PR 3-4 small boxes. Image: no normal P wave; only a tiny deflection immediately abutting each narrow QRS (PR far below 0.12 s) at ~60/min, i.e. a junctional rhythm.",
+  "visual_info_required": "Absence of normal sinus P waves (only a tiny deflection fused to the QRS onset) with regular narrow QRS at about 60/min.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Chemistry_12",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "When eliminating the correct structure the model states 'Option A: ... Bot: HO(right), Me(left) ... R (Incorrect, need S)'; image 2 actually has HO on the left and Me on the right, which gives the required inverted centre. It also mis-assigns the bottom centre of image 5 as S (it is unchanged, R).",
+  "misread_fact": "Model: in image 2 the bottom carbon has HO right / Me left. Image: HO is on the left and Me on the right (mirror of the original Me-left / OH-right).",
+  "visual_info_required": "Left/right placement of substituents at each of the three stereocentres in the original and in each candidate Fischer projection.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_96",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "Model claims 'All A, B, C, D show the same external slopes' and that 'Options A, B, and D show the central feature with thick lines ... Option C shows the central feature with thin lines', then picks C as an unsectioned view; these line-weight differences are not in the drawing and the real discriminators were never read.",
+  "misread_fact": "Model: C differs by thin (hidden) lines and is not a section. Image: all four are half-sections with hatching; they differ in whether the left half shows the notch edge line in the base (A, B only) and in which regions on the right are hatched (rib left unhatched in A).",
+  "visual_info_required": "Top-view notches/rib/hollow cylinder, and in each candidate the presence of the notch edge line in the base and the extent of hatching in the sectioned half.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Literature_46",
+  "root_cause": "knowledge",
+  "confidence": 0.7,
+  "decisive_error": "Model reads the 6/9 cartoon correctly but does not know the named strategy and guesses from the picture: '\"Rotation\" is the mechanism that turns a six into a nine. So, the term is likely Perspective Rotation' (gold: Perspective Switch).",
+  "misread_fact": "",
+  "visual_info_required": "Only that the cartoon illustrates differing viewpoints (6 vs 9); the term itself is not in the image.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_16",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "Model judges each image by a single 'primary' rest ('The primary identifier here is likely the Eighth Rest, which is a simple rest') instead of evaluating the group of rests in each image as a combined duration; summed, images 1, 3 and 4 give double-dotted values (7/8, 7/32, 7/32) while image 2 does not. It also mis-lists the rests (e.g. a 'Dotted Half Rest' that is not present).",
+  "misread_fact": "",
+  "visual_info_required": "The type and dotting of every rest in each of the four images, so their total durations can be summed.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_209",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "Model concludes F# minor (fourth option) from A natural, D natural, G#, C# and E#. The staff reads A, G#, A, B, C#, D, C#, E#, which is F# harmonic minor; the keyed 'second option' (F# major) is incompatible with the A and D naturals. The model's note-by-note reading is itself wrong ('The first note is ... F#'), but its key matches the notes.",
+  "misread_fact": "",
+  "visual_info_required": "Bass-clef pitches and accidentals of the eight notes (A, G#, A, B, C#, D, C#, E#) and the order of the four key choices.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ }
+]

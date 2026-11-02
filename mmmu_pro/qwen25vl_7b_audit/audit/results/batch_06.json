@@ -1,0 +1,178 @@
+[
+ {
+  "id": "validation_Music_13",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "decisive_error": "The model reinterprets 'standard notation' as 'is this a common time signature' (\"Standard time signatures include 4/4, 3/4, 2/4, 6/8, etc.\") instead of judging whether each fragment's beaming/note grouping is notated correctly for its meter, and further asserts wrong facts such as \"12/8 is not a standard time signature\" and \"3/2 is not a standard time signature\". It also invents time-signature pairs for each answer letter (\"Option A: 12/8 and 5/4\") that are not in the screenshot.",
+  "misread_fact": "",
+  "visual_info_required": "The time signatures (A: 12/16, 12/8; B: 7/8, 3/4; C: 6/8, 3/2; D: 6/4, 12/8) and the beaming/rhythmic grouping in each fragment, to judge which are notated according to standard beat grouping.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Marketing_2",
+  "root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "decisive_error": "All readings and terms are right (1.75, 0.82, 6.4, about 10.30), but the model sums them as \"1.75 + 0.82 + 6.4 + 10.32 = 23.27\"; the true sum is about 19.27.",
+  "misread_fact": "",
+  "visual_info_required": "Expected frequencies 125.2, 224.4, 10, 40.4 from Table 11.56 and observed frequencies 140, 238, 2, 20 from Table 11.31.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_History_34",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "It reads the timeline correctly and even notes \"Dias rounded Africa before Magellan's voyage\", but then builds the sequence \"Portuguese exploration, Columbus, Magellan, Dias\" and matches it to G, which has Dias after Magellan and leaves out Columbus.",
+  "misread_fact": "",
+  "visual_info_required": "Timeline dates: 1419 Portuguese exploration, 1492 Columbus, 1520 Magellan, 1602 Dutch East India Co.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Agriculture_117",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "It correctly describes \"a pattern of green and yellow patches\" that are irregular across the leaf, but picks the horticultural term \"Variegated\" instead of the plant-pathology symptom term 'mosaic' (as in cassava mosaic disease).",
+  "misread_fact": "",
+  "visual_info_required": "Cassava leaves showing an irregular mix of light-yellow and green areas across the leaflets, the classic mosaic symptom.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Marketing_135",
+  "root_cause": "cut_off",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "The model reached the correct conclusion (\"we fail to reject the null hypothesis that the variances are...\", which corresponds to G) but ran out of tokens before its answer line, and the scorer took the stray letter F. Earlier arithmetic slips (Linda mean 41.22 instead of 41.68, Javier mean 43.62 instead of 44.72, critical value 4.84) do not change the conclusion.",
+  "misread_fact": "",
+  "visual_info_required": "Linda's (43.5, 39.4, 41.3, 46.0, 38.2) and Javier's (51.2, 40.9, 37.9, 45.0, 48.6) weight gains from Table 12.18.",
+  "secondary_cause": "calculation",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Psychology_24",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "decisive_error": "The model places the blue region \"at the base of the brain, near the center\" and identifies it as the hypothalamus. In the image the blue region is a strip along the dorsal brainstem (pons/medulla level), directly in front of the cerebellum, far below the hypothalamus.",
+  "misread_fact": "Model: blue region is near the center of the brain (hypothalamus location); screenshot: blue strip lies in the lower brainstem core next to the cerebellum.",
+  "visual_info_required": "Location of the blue-shaded strip within the brainstem core, behind the pons and medulla and in front of the cerebellum, on a midsagittal brain section.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_20",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.7,
+  "decisive_error": "The model claims \"Fragment A: The time signature is 3/4\" (and the same for B, C and D), but no time signatures appear in the fragments; the meter has to be inferred from note durations and groupings, such as dotted values and groups of three.",
+  "misread_fact": "Model: each fragment is marked 3/4; screenshot: no time signatures are shown, and the rhythms (dotted half + dotted quarter, triple groupings) indicate compound meters.",
+  "visual_info_required": "The note values, dotted notes, rests and beaming groups in each of fragments A-D, to infer whether beats divide into three.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Literature_4",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "The model asserts a false fact about the story: \"The main character in the story is a young girl named Emily\". The protagonists are the boy Roger and Mrs. Luella Bates Washington Jones, and the boy wants blue suede shoes. It even calls F correct but still picks D.",
+  "misread_fact": "",
+  "visual_info_required": "Little beyond recognising the illustration of a boy reaching for a woman's purse; the answer depends on knowing the story's plot.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Sociology_15",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "Reading the infographic correctly, the model infers \"the defining characteristic of a minority group is related to their numerical status\". The standard sociological definition holds that a minority's defining feature is subordinate status or lack of power, not numerical size.",
+  "misread_fact": "",
+  "visual_info_required": "The infographic title 'Minority Groups' (filling in the blank) and its definition text.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Electronics_72",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "decisive_error": "The model reads the gates as \"The first gate is an AND gate with inputs A and B\" and the last as \"a NOT gate with input D\". All three are NAND gates (each has an output bubble), and the last is a two-input NAND of Y and D.",
+  "misread_fact": "Model: AND, AND, then NOT gate; screenshot: three cascaded 2-input NAND gates (X=(AB)', Y=(XC)', F=(YD)').",
+  "visual_info_required": "The gate types (NAND, shown by the inversion bubbles) and their wiring: A,B into gate 1; X,C into gate 2; Y,D into gate 3.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Computer_Science_14",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "The model correctly sees a horizontal fit line that ignores a clear negative trend and calls it high bias, but then equates data spread with model variance (\"The data points are spread out, indicating high variance\"). The labelled answer 'low bias, low variance' is itself doubtful: a constant fit through a strongly trending dataset is the textbook high-bias, low-variance case (J).",
+  "misread_fact": "",
+  "visual_info_required": "Five mpg-vs-weight points with a clear downward trend and a flat horizontal fit line at about mpg 22.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Basic_Medical_Science_24",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.75,
+  "decisive_error": "The model says \"The arrow in the image points to a specific region on the surface of the brain, likely the parietal lobe\". The image is a posterior view, and the arrow points to the medial occipital cortex just above the cerebellum, which the posterior cerebral artery supplies.",
+  "misread_fact": "Model: arrow points to the parietal lobe; screenshot: posterior view with the cerebellum below, arrow at the occipital pole / medial occipital cortex.",
+  "visual_info_required": "That this is a posterior view of the brain and that the arrow marks occipital cortex near the midline above the cerebellum.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Finance_10",
+  "root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "With correct inputs (PMT 700, r 20%, n 9) the model computes \"(1.20)^{-9} \\approx 0.1486\"; the true value is about 0.1938, which gives an annuity factor of 4.031 and PV of about $2,822. It then also arbitrarily picks E ($374,598), which is far from its own result of about $3,000.",
+  "misread_fact": "",
+  "visual_info_required": "Case C row: amount 700, interest rate 20%, period 9 years.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Accounting_160",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "The model correctly computes 17,433 + 77,321 - 16,428 = 78,326 but mislabels it \"Total raw materials available\", then subtracts ending inventory a second time (\"78,326 - 16,428 = 61,898\"). It finally picks $81,326 as \"closest\", which is not even the closest option.",
+  "misread_fact": "",
+  "visual_info_required": "Raw materials inventory: beginning $17,433, ending $16,428.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_5",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "It correctly sees \"a distinct pinkish area within one of the fibers\" (subsarcolemmal red granular material), but does not recognise it as a ragged-red fiber. It wrongly asserts \"Mitochondrial disorders do not typically show specific pinkish areas on Gomori trichrome staining\" and attributes the finding to inclusion body myositis.",
+  "misread_fact": "",
+  "visual_info_required": "One fiber with irregular red/magenta granular subsarcolemmal accumulation among blue-green fibers (a ragged-red fiber).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_109",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.45,
+  "decisive_error": "The model describes the abnormality as \"blue-stained muscle fibers with some areas appearing lighter, possibly indicating ... abnormal material\" and never notes the small dark red-purple rod-like clusters inside the fibers (nemaline rods). It then picks inclusion body myositis without a supporting visual feature.",
+  "misread_fact": "Model: abnormal areas are lighter regions; screenshot: the abnormal material is small dark purple/red aggregates within and beneath the sarcolemma of many fibers.",
+  "visual_info_required": "Small dark red/purple rod-like aggregates within many blue fibers on Gomori trichrome (nemaline rods), without rimmed vacuoles or inflammation.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ }
+]

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_Basic_Medical_Science_24",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "The model mis-orients the specimen and mislocates the arrow: \"The image shows a dorsal (superior) view ... The arrow is pointing to the medial surface of the frontal lobe, specifically the paracentral lobule\". From there ACA territory follows automatically.",
+    "misread_fact": "Model: dorsal/top-down view, arrow on medial frontal lobe / paracentral lobule / cingulate gyrus. Image: posterior view of the brain with cerebellum and brainstem below; the arrow points to the medial occipital pole (calcarine/visual cortex) just above the cerebellum, i.e. PCA territory.",
+    "visual_info_required": "Recognise the view as posterior (occipital lobes above cerebellum) and that the arrow marks medial occipital cortex.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Design_14",
+    "root_cause": "knowledge",
+    "confidence": 0.8,
+    "decisive_error": "It describes the icon correctly (enthroned Virgin and Child, two flanking saints, angels looking up, panel painting) but dates the style wrongly: \"B. Sixth or seventh century C.E.: Too early for this level of panel construction\" and \"The style is unmistakably Byzantine, specifically Late Byzantine. Late Byzantine = 14th/15th Century.\" It even floats Mount Sinai but never recalls the 6th-7th c. encaustic Sinai Theotokos icon.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the work as the early Byzantine encaustic icon of the Virgin and Child between Saints Theodore and George (Sinai), with its late-antique naturalistic angels.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Psychology_85",
+    "root_cause": "reasoning",
+    "confidence": 0.55,
+    "decisive_error": "The model reads the passage and table correctly and concedes \"Study 1 is very symbolic interactionist (learning meaning of the drug)\", but then prefers the narrower theory: \"if 'Differential Association' is an option and the scenario involves learning deviance from peers, it is almost always the intended answer\". It weights peer-association over the learning-to-interpret-and-enjoy (meaning-making) sequence that explains *sustained* use.",
+    "misread_fact": "",
+    "visual_info_required": "Only the table values (2.8% and 4.4% increase per 10% rise in peer use); the image is not decisive for the answer.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Mechanical_Engineering_15",
+    "root_cause": "reasoning",
+    "confidence": 0.6,
+    "decisive_error": "After a very long, confused reconstruction the model concludes \"This matches Option **(d)** ... So Answer is D\" - it picks figure (d) but outputs letter D, which in the option list maps to figure C; figure (d) is option letter C (the gold). The final step is an option-letter mapping error.",
+    "misread_fact": "",
+    "visual_info_required": "Read the two given views (trapezoid with a horizontal dividing line; L-shaped outline) and compare the internal line layouts of candidate left views (a)-(d).",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Diagnostics_and_Laboratory_Medicine_18",
+    "root_cause": "knowledge",
+    "confidence": 0.5,
+    "decisive_error": "It sees the focal haemorrhagic lesion in a gyrus but maps it to trauma: \"In pathology questions, a focal hemorrhage on the surface of the brain is almost always a contusion until proven otherwise\" and rules out infarct as \"too small, wrong shape\". A small circumscribed cortical lesion deep in the section with petechial haemorrhage is the pattern of an acute embolic infarct, not a crest-of-gyrus contusion.",
+    "misread_fact": "",
+    "visual_info_required": "A small, sharply circumscribed pale/haemorrhagic zone confined to one gyrus (bottom centre) on both stains, with the rest of the cortex and the pial surface intact.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Biology_267",
+    "root_cause": "perception",
+    "confidence": 0.7,
+    "decisive_error": "\"The image is a posterior view of the thorax\" and \"103: This label points to a tubular structure running vertically down the midline ... The structure labeled 103 is a large tube\" - leading to trachea.",
+    "misread_fact": "Model: posterior view; 103 is a large midline tube above the aortic arch (trachea). Image: left lateral view of the mediastinum (heart anterior, vertebral column posterior); the 103 leader ends on a thin slender vessel running up beside the vertebral column/oesophagus region at the thoracic inlet, behind the arch vessels - the thoracic duct, not a wide airway.",
+    "visual_info_required": "Follow leader 103 to the thin duct-like structure lying against the vertebral column in the superior/posterior mediastinum in a left lateral view.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Materials_165",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "No real model error: with E_st = 200 GPa (not given in the prompt) the model correctly gets sigma_steel = 65.9 MPa. The labelled answer 8.24 MPa is the stress in the concrete (65.9/8), not the steel that the question asks for.",
+    "misread_fact": "",
+    "visual_info_required": "Column cross-section 300 mm x 300 mm, four rods, 800 kN axial load.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Sociology_20",
+    "root_cause": "ambiguous",
+    "confidence": 0.6,
+    "decisive_error": "The model dismisses the keyed option on general plausibility: \"A visitor from Canada wouldn't necessarily judge it as rude\" and picks \"overwhelmed\". The key depends on a specific textbook passage about cultural norms of personal space; from the image and question alone several options (overwhelmed, anxious, rude) are defensible.",
+    "misread_fact": "",
+    "visual_info_required": "Only that the train is extremely crowded with passengers pressed against the doors; the image does not discriminate between the options.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Architecture_and_Engineering_492",
+    "root_cause": "ambiguous",
+    "confidence": 0.75,
+    "decisive_error": "The table as shown gives staff intercept 0.206 m for B, so AB = 100*0.206*cos^2(8 deg) = 20.2 m, matching no option; the model reads the table correctly, notices this, and falls back on the B.M. row (0.960 m, -6 deg) giving 94.94 m (D). The keyed 94.14 m equals 100*0.960*cos^2(8 deg), i.e. the B.M. intercept combined with B's angle - inconsistent with the image, while the R.L. 988.81 is consistent with the 0.206 intercept.",
+    "misread_fact": "",
+    "visual_info_required": "The three stadia readings and vertical angle for each staff station and the B.M. reduced level from the table.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Agriculture_248",
+    "root_cause": "perception",
+    "confidence": 0.7,
+    "decisive_error": "\"there's a distinct yellowing (chlorosis) along the edges and margins of the leaves ... The inner parts of the leaves, near the midrib and veins, remain greener\" and later \"Symptoms: Outer leaves have yellow margins. Center leaves are green (mostly)\" - which it then reads as mobile-nutrient (K) deficiency on older leaves.",
+    "misread_fact": "Model: marginal chlorosis on the older outer leaves, veins/midrib green, centre leaves green. Image: the large outer leaves are uniformly dark green; the yellowing is concentrated in the young central leaves, at leaf bases and along veins/midribs with some crinkling - new-growth vein/basal chlorosis typical of herbicide injury.",
+    "visual_info_required": "Where the chlorosis sits: on the youngest central growth, along the veins and leaf bases, with older leaves healthy.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Manage_36",
+    "root_cause": "reasoning",
+    "confidence": 0.7,
+    "decisive_error": "After correctly noting that regression/trend projection can forecast several months ahead, it discards them by test-taking heuristics: \"But G and H are redundant. Redundancy suggests they are wrong ... So **A** must be the answer\", choosing the umbrella category instead of the specific multi-period method.",
+    "misread_fact": "",
+    "visual_info_required": "The twelve monthly sales figures (Jan-Dec); the data end in December so March is three periods ahead.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Art_Theory_152",
+    "root_cause": "ambiguous",
+    "confidence": 0.85,
+    "decisive_error": "No identifiable model error: it correctly recognises a Roman togate patrician with ancestor busts and answers veristic \"intentional realism\", the standard art-historical characterisation. The keyed answer \"broad humor\" is not a recognised trait of Roman Republican portrait sculpture and appears mislabelled.",
+    "misread_fact": "",
+    "visual_info_required": "Identify the statue as a Roman Republican togate figure holding ancestor portrait busts with aged, unidealised faces.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Art_15",
+    "root_cause": "knowledge",
+    "confidence": 0.8,
+    "decisive_error": "It describes the scene correctly (haloed old bearded man in dark robe lifted and attacked by fantastical demons above a landscape) but maps it to the wrong subject and artist: \"This looks like John the Baptist\" and \"This style of demonology is very characteristic of **Lucas Cranach the Elder**\". It does not know the work is The Torment of Saint Anthony, attributed to the young Michelangelo (after Schongauer).",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the composition as The Torment of Saint Anthony (saint carried aloft by demons over a river landscape).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Accounting_55",
+    "root_cause": "ambiguous",
+    "confidence": 0.8,
+    "decisive_error": "No model error on the information given: 10.5% + 1.67(0.5%) - 1.09(0.5%) = 10.79% is correct for the table. The keyed 13.11% requires an additional unsystematic component (+2.32%, from a market-share surprise in the original multi-part textbook problem) that is absent from the question text and image.",
+    "misread_fact": "",
+    "visual_info_required": "The betas (1.67, -1.09) and expected vs actual values (2.1%/2.6%, 4.3%/4.8%) from the table.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Math_3",
+    "root_cause": "perception",
+    "confidence": 0.6,
+    "decisive_error": "Having first read Graph 1 correctly as C8 plus chords a-e, b-f, c-g, d-h, the final argument attributes edges to it that it does not have: Graph 1 has \"a vertical edge (b, g) and (c, f) ... This forms a complete subgraph K4 on vertices {b, c, f, g}\", and it calls Graph 3 \"a bipartite cubic graph\" (cube). It therefore makes Graph 1 the outlier.",
+    "misread_fact": "Model: Graph 1 has edges b-g and c-f forming a K4 on {b,c,f,g}; Graph 3 is the bipartite cube graph. Image: Graph 1 has only the octagon plus the four antipodal chords (b-f, c-g, a-e, d-h; no b-g or c-f - those belong to Graph 2) and is triangle-free; Graph 3 (outer square a-b-c-d, a-e-g-c and b-f-h-d diagonals, e-h and f-g) contains the 5-cycle a-e-g-c-b and is not bipartite. Graph 2 is the bipartite one, hence the odd one out.",
+    "visual_info_required": "The exact edge sets of the three 8-vertex cubic graphs, so that bipartiteness/odd cycles can be compared (Graph 2 bipartite, Graphs 1 and 3 not).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Architecture_and_Engineering_266",
+    "root_cause": "perception",
+    "confidence": 0.65,
+    "decisive_error": "\"Span 2 (B to C): The label says '5 @ 3 m = 15 m'\" - it analyses an 18-15-18 m beam (M_B = -88.5 kNm) and also treats bar c as a diagonal (F = V/sin(theta)), instead of the top chord over support B where F = M_B/h = 0.1*w*L^2/4 = 97.2/4 = 24.3 kN.",
+    "misread_fact": "Model: middle span is 5 @ 3 m = 15 m, and bar c is a diagonal in the panel next to B. Image: all three spans are labelled 6 @ 3 m = 18 m, and the tick labelled c is on the top chord in the panel adjacent to support B (d is the diagonal).",
+    "visual_info_required": "Span lengths (three equal 18 m spans), 4 m truss depth, panel loads P, and that label c marks the top-chord member beside support B.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  }
+]

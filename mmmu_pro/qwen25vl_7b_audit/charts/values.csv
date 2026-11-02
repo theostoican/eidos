@@ -1,0 +1,41 @@
+chart,row,series,value
+"1 correct answer, vote losses",Perception  (n=27),pass@1,0.0972
+"1 correct answer, vote losses",Perception  (n=27),pass@8,0.4815
+"1 correct answer, vote losses",Reasoning  (n=32),pass@1,0.1094
+"1 correct answer, vote losses",Reasoning  (n=32),pass@8,0.625
+"1 correct answer, vote losses",Knowledge  (n=36),pass@1,0.0694
+"1 correct answer, vote losses",Knowledge  (n=36),pass@8,0.3889
+"1 correct answer, vote losses",Ambiguous label  (n=17),pass@1,0.0588
+"1 correct answer, vote losses",Ambiguous label  (n=17),pass@8,0.2353
+"1 correct answer, vote losses",9B perception  (n=128),pass@1,0.1426
+"1 correct answer, vote losses",9B perception  (n=128),pass@8,0.6172
+"2 leading wrong answer's votes, vote losses",Perception  (n=27),>=5/8,0.7407
+"2 leading wrong answer's votes, vote losses",Perception  (n=27),3-4/8,0.1481
+"2 leading wrong answer's votes, vote losses",Perception  (n=27),<=2/8,0.1111
+"2 leading wrong answer's votes, vote losses",Reasoning  (n=32),>=5/8,0.3125
+"2 leading wrong answer's votes, vote losses",Reasoning  (n=32),3-4/8,0.4375
+"2 leading wrong answer's votes, vote losses",Reasoning  (n=32),<=2/8,0.25
+"2 leading wrong answer's votes, vote losses",Knowledge  (n=36),>=5/8,0.5278
+"2 leading wrong answer's votes, vote losses",Knowledge  (n=36),3-4/8,0.4167
+"2 leading wrong answer's votes, vote losses",Knowledge  (n=36),<=2/8,0.0556
+"2 leading wrong answer's votes, vote losses",Ambiguous label  (n=17),>=5/8,0.7647
+"2 leading wrong answer's votes, vote losses",Ambiguous label  (n=17),3-4/8,0.2353
+"2 leading wrong answer's votes, vote losses",Ambiguous label  (n=17),<=2/8,0.0
+"2 leading wrong answer's votes, vote losses",9B perception  (n=128),>=5/8,0.4844
+"2 leading wrong answer's votes, vote losses",9B perception  (n=128),3-4/8,0.4375
+"2 leading wrong answer's votes, vote losses",9B perception  (n=128),<=2/8,0.0781
+3 accuracy ladder,All 200 questions,pass@1,0.3406
+3 accuracy ladder,All 200 questions,maj@8,0.3929
+3 accuracy ladder,All 200 questions,pass@8,0.685
+3 accuracy ladder,Perception  (n=33),pass@1,0.2159
+3 accuracy ladder,Perception  (n=33),maj@8,0.2778
+3 accuracy ladder,Perception  (n=33),pass@8,0.6364
+3 accuracy ladder,Reasoning  (n=41),pass@1,0.2409
+3 accuracy ladder,Reasoning  (n=41),maj@8,0.2886
+3 accuracy ladder,Reasoning  (n=41),pass@8,0.7073
+3 accuracy ladder,Knowledge  (n=36),pass@1,0.1146
+3 accuracy ladder,Knowledge  (n=36),maj@8,0.0833
+3 accuracy ladder,Knowledge  (n=36),pass@8,0.4167
+3 accuracy ladder,Ambiguous label  (n=19),pass@1,0.0921
+3 accuracy ladder,Ambiguous label  (n=19),maj@8,0.1053
+3 accuracy ladder,Ambiguous label  (n=19),pass@8,0.3158

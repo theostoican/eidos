@@ -1,0 +1,444 @@
+[
+ {
+  "id": "validation_Public_Health_25",
+  "subject": "Public_Health",
+  "question": "The data for evaluating the validity of a screening test can be compiled into the following table format.<image 1>The specificity is",
+  "options": {
+   "A": "A/(A+C)",
+   "B": "C/(A+C)",
+   "C": "B/(B+D)",
+   "D": "D/(A+D)",
+   "E": "C/(B+C)",
+   "F": "A/(B+C)",
+   "G": "B/(A+B)",
+   "H": "D/(B+D)",
+   "I": "B/(A+D)",
+   "J": "A/(A+B)"
+  },
+  "correct_answer": "H",
+  "model_answer": "G",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Public_Health_25_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Public_Health_25_ref1.png"
+  ],
+  "model_reasoning": "To determine the specificity of a screening test, we need to understand what specificity means in the context of a confusion matrix. Specificity is defined as the proportion of true negatives out of all actual negatives.\n\nFrom the table provided:\n- True negatives (B) are the number of people who do not have the disease and tested negative.\n- Actual negatives (B + D) are the total number of people who do not have the disease.\n\nSpecificity = (True negatives) / (Actual negatives)\n\nSubstituting the values from the table:\n- True negatives = B\n- Actual negatives = B + D\n\nTherefore, the specificity is:\n\\[ \\text{Specificity} = \\frac{B}{B + D} \\]\n\nLooking at the options provided, we can see that this matches option (G):\n\\[ (G) B/(A-B) \\]\n\nHowever, there seems to be a discrepancy because the correct form should be \\( B/(B+D) \\). Given the options, the closest match is:\n\nAnswer: G",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.75,
+   "decisive_error": "It states \"True negatives (B) are the number of people who do not have the disease and tested negative\", but in the table B is the positive-test/without-disease cell; true negatives are D, so specificity is D/(B+D) (option H). It then also matched B/(B+D) to \"(G) B/(A-B)\", although B/(B+D) is option C.",
+   "misread_fact": "Model: cell B = without disease and tested negative; table: B = Positive row x Group without disease (false positives), D = Negative row x Group without disease (true negatives).",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Math_19",
+  "subject": "Math",
+  "question": "A graph <image 1> and a spanning tree <image 2> of <image 1> are given, Give the Fundamental Cut sets of <image 1> with respect of <image 2>",
+  "options": {
+   "A": "{$e_1$, $e_8$}, {$e_2$, $e_4$, $e_8$}, {$e_3$, $e_7$}, {$e_6$, $e_8$}",
+   "B": "{$e_2$, $e_4$, $e_8$}",
+   "C": "{$e_1$, $e_8$}, {$e_2$, $e_4$, $e_8$}, {$e_3$, $e_7$}, {$e_5$, $e_7$, $e_8$}, {$e_6$, $e_8$}",
+   "D": "{$e_2$, $e_4$, $e_8$}, {$e_3$, $e_7$}, {$e_5$, $e_7$, $e_8$}, {$e_6$, $e_8$}",
+   "E": "{$e_1$, $e_8$}, {$e_2$, $e_4$, $e_8$}, {$e_3$, $e_7$}, {$e_6$, $e_8$}, {$e_2$, $e_4$}",
+   "F": "{$e_1$, $e_8$}, {$e_2$, $e_3$, $e_8$}, {$e_3$, $e_7$}, {$e_5$, $e_7$, $e_8$}, {$e_6$, $e_8$}, {$e_2$, $e_3$}",
+   "G": "{$e_1$, $e_8$}, {$e_2$, $e_4$, $e_8$}, {$e_3$, $e_7$}, {$e_5$, $e_8$}, {$e_6$, $e_8$}",
+   "H": "{$e_1$, $e_8$}, {$e_2$, $e_4$, $e_8$}, {$e_6$, $e_8$}",
+   "I": "{$e_1$, $e_8$}, {$e_2$, $e_4$, $e_8$}, {$e_3$, $e_7$}, {$e_5$, $e_7$, $e_8$}, {$e_6$, $e_8$}, {$e_2$, $e_4$}",
+   "J": "{$e_1$, $e_8$}, {$e_2$, $e_4$, $e_8$}, {$e_5$, $e_7$, $e_8$}, {$e_6$, $e_8$}"
+  },
+  "correct_answer": "C",
+  "model_answer": "H",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Math_19_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Math_19_ref1.png",
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Math_19_ref2.png"
+  ],
+  "model_reasoning": "To solve this problem, we need to identify the fundamental cut sets of the given graph with respect to the spanning tree provided.\n\n1. **Identify the Spanning Tree**: The spanning tree is the graph on the right side of the image. It consists of edges \\( e_2, e_4, e_5, \\) and \\( e_7 \\).\n\n2. **Understand Fundamental Cut Sets**: A fundamental cut set is a set of edges that, when removed from the graph, disconnects the spanning tree. Each fundamental cut set corresponds to an edge in the spanning tree.\n\n3. **Determine Fundamental Cut Sets**:\n   - Removing \\( e_2 \\) disconnects the tree into two components.\n   - Removing \\( e_4 \\) disconnects the tree into two components.\n   - Removing \\( e_5 \\) disconnects the tree into two components.\n   - Removing \\( e_7 \\) disconnects the tree into two components.\n\n4. **List the Fundamental Cut Sets**:\n   - For \\( e_2 \\): \\(\\{e_1, e_8\\}\\)\n   - For \\( e_4 \\): \\(\\{e_1, e_8\\}\\)\n   - For \\( e_5 \\): \\(\\{e_1, e_8\\}\\)\n   - For \\( e_7 \\): \\(\\{e_1, e_8\\}\\)\n\n5. **Compare with Options**:\n   - Option (A): \\(\\{e_1,e_8\\}, \\{e_2,e_4,e_8\\}, \\{e_3,e_7\\}, \\{e_6,e_8\\}\\)\n   - Option (B): \\(\\{e_2,e_4,e_8\\}\\)\n   - Option (C): \\(\\{e_1,e_8\\}, \\{e_2,e_4,e_8\\}, \\{e_3,e_7\\}, \\{e_5,e_7,e_8\\}, \\{e_6,e_8\\}\\)\n   - Option (D): \\(\\{e_2,e_4,e_8\\}, \\{e_3,e_7\\}, \\{e_5,e_7,e_8\\}, \\{e_6,e_8\\}\\)\n   - Option (E): \\(\\{e_1,e_8\\}, \\{e_2,e_4,e_8\\}, \\{e_3,e_7\\}, \\{e_5,e_7,e_8\\}, \\{e_6,e_8\\}, \\{e_2,e_4\\}\\)\n   - Option (F): \\(\\{e_1,e_8\\}, \\{e_2,e_3,e_8\\}, \\{e_3,e_7\\}, \\{e_5,e_7,e_8\\}, \\{e_6,e_8\\}, \\{e_2,e_3\\}\\)\n   - Option (G): \\(\\{e_1,e_8\\}, \\{e_2,e_4,e_8\\}, \\{e_3,e_7\\}, \\{e_5,e_7,e_8\\}, \\{e_6,e_8\\}, \\{e_2,e_4\\}\\)\n   - Option (H): \\(\\{e_1,e_8\\}, \\{e_2,e_4,e_8\\}, \\{e_6,e_8\\}\\)\n   - Option (I): \\(\\{e_1,e_8\\}, \\{e_2,e_4,e_8\\}, \\{e_3,e_7\\}, \\{e_5,e_7,e_8\\}, \\{e_6,e_8\\}, \\{e_2,e_4\\}\\)\n   - Option (J): \\(\\{e_1,e_8\\}, \\{e_2,e_4,e_8\\}, \\{e_5,e_7,e_8\\}, \\{e_6,e_8\\}\\)\n\nThe correct option is (H).\n\nAnswer: H",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.55,
+   "decisive_error": "The model says the spanning tree \"consists of edges e2, e4, e5, and e7\". The tree drawing has 5 edges, corresponding to e1, e2, e3, e5 and e6, so there should be 5 fundamental cut sets. From this wrong tree, the model's cut sets are all {e1, e8} and it picks a 3-set option.",
+   "misread_fact": "Model: the tree has 4 edges, e2, e4, e5, e7. Screenshot: the tree has 5 edges, x-top-left-top-right, x-right and x-bottom-left-bottom-right (e2, e3, e5, e1, e6).",
+   "secondary_cause": "reasoning",
+   "gold_questionable": true
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "test_Art_121",
+  "subject": "Art",
+  "question": "Based on <image 1>, originally bequeathed to Whalley Abbey, Blackburn's collection of religious icons were purchased by the museum in 1971. The icons contain an abundance of symbolic imagery - what does a cloth draped between two buildings represent?",
+  "options": {
+   "A": "Eternal life",
+   "B": "The inside of a building",
+   "C": "A symbol of peace",
+   "D": "Protection from evil forces",
+   "E": "A passage to another realm",
+   "F": "A religious celebration",
+   "G": "The division of two entities",
+   "H": "A signal for a significant event",
+   "I": "A sacred space",
+   "J": "The unification of two nations"
+  },
+  "correct_answer": "B",
+  "model_answer": "E",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Art_121_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Art_121_ref1.png"
+  ],
+  "model_reasoning": "To solve this problem, we need to analyze the icon depicted in the image and understand the symbolic meaning of the cloth draped between two buildings.\n\n1. **Identify the Icon**: The icon appears to be a religious scene, likely from the Orthodox tradition, given the style and the presence of saints and religious figures.\n2. **Analyze the Cloth**: The cloth is draped over what seems to be a doorway or an opening between two structures. In religious iconography, such elements often symbolize transitions or boundaries.\n3. **Consider Symbolic Meanings**:\n   - **Eternal Life (A)**: This is not typically represented by a cloth but rather by symbols like the cross or the resurrection.\n   - **The Inside of a Building (B)**: While the cloth might suggest an interior space, it's more about the transition than just being inside.\n   - **A Symbol of Peace (C)**: Peace is often represented by doves or olive branches, not cloths.\n   - **Protection from Evil Forces (D)**: This could be represented by a protective barrier, but the cloth here seems more about transition.\n   - **A Passage to Another Realm (E)**: This aligns well with the idea of a cloth marking a boundary or transition between different realms.\n   - **A Religious Celebration (F)**: Celebrations are often marked by specific symbols or actions, not cloths.\n   - **A Signal for a Significant Event (H)**: While possible, the cloth doesn't seem to signal an event but rather a transition.\n   - **A Sacred Space (I)**: This could be true, but the focus is on the transition rather than the space itself.\n   - **The Unification of Two Nations (J)**: This is too broad and not typically represented by a cloth in this context.\n\nGiven the analysis, the cloth draped between two buildings most likely represents a passage to another realm, which is a common theme in religious iconography.\n\nAnswer: E",
+  "first_pass": {
+   "root_cause": "knowledge",
+   "perception_kind": "",
+   "confidence": 0.75,
+   "decisive_error": "It applies the wrong iconographic convention: \"In religious iconography, such elements often symbolize transitions or boundaries\", then picks \"A passage to another realm\". In Orthodox icons a red cloth (velum) draped between two buildings conventionally means the scene takes place indoors.",
+   "misread_fact": "",
+   "secondary_cause": "perception",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Math_56",
+  "subject": "Math",
+  "question": "<image 1> shows the annual sales for Stan's Savory Snacks since 1985. Based on the data shown in the graph, which is the best prediction for sales in the year 2015?",
+  "options": {
+   "A": "$450,000",
+   "B": "$500,000",
+   "C": "$200,000",
+   "D": "$550,000",
+   "E": "$350,000",
+   "F": "$250,000",
+   "G": "$600,000",
+   "H": "$300,000",
+   "I": "$150,000",
+   "J": "$400,000"
+  },
+  "correct_answer": "A",
+  "model_answer": "E",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Math_56_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Math_56_ref1.png"
+  ],
+  "model_reasoning": "To predict the sales for the year 2015 based on the given graph, we need to analyze the trend in the data points over time.\n\n1. **Identify the trend**: The graph shows a general upward trend in snack sales over the years from 1985 to 2005.\n2. **Extrapolate the trend**: Since the trend appears to be increasing, we can estimate that the sales in 2015 would continue this upward trend.\n3. **Compare with the options**: We need to find which option aligns with the expected increase in sales.\n\nLooking at the data points:\n- In 1985, the sales were around $150,000.\n- By 2005, the sales were around $350,000.\n\nGiven this trend, the sales in 2015 should be somewhere between these two values but closer to the higher end due to the increasing trend.\n\nNow, let's evaluate the options:\n- (A) $450,000\n- (B) $500,000\n- (C) $200,000\n- (D) $550,000\n- (E) $350,000\n- (F) $250,000\n- (G) $600,000\n- (H) $300,000\n- (I) $150,000\n- (J) $400,000\n\nThe best prediction for sales in 2015, considering the trend, would be close to the midpoint of the range observed in 2005, which is around $350,000.\n\nAnswer: E",
+  "first_pass": {
+   "root_cause": "reasoning",
+   "perception_kind": "",
+   "confidence": 0.85,
+   "decisive_error": "Its readings are right (about $150,000 in 1985, about $350,000 in 2005), but it then says \"the sales in 2015 should be somewhere between these two values but closer to the higher end\". That interpolates instead of extending the upward trend (about +$10,000/yr), which gives about $450,000.",
+   "misread_fact": "",
+   "secondary_cause": "",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_109",
+  "subject": "Diagnostics_and_Laboratory_Medicine",
+  "question": "This image (Gomori trichrome stain) is most consistent with: <image 1>",
+  "options": {
+   "A": "Myasthenia gravis",
+   "B": "Muscular dystrophy",
+   "C": "Inclusion body myositis",
+   "D": "Mucormycosis of skeletal muscle",
+   "E": "Nemaline myopathy",
+   "F": "Spinal muscular atrophy",
+   "G": "Amyotrophic lateral sclerosis",
+   "H": "Centronuclear myopathy",
+   "I": "A neurogenic disease",
+   "J": "Duchenne muscular dystrophy"
+  },
+  "correct_answer": "E",
+  "model_answer": "C",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Diagnostics_and_Laboratory_Medicine_109_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Diagnostics_and_Laboratory_Medicine_109_ref1.png"
+  ],
+  "model_reasoning": "To determine which condition the image corresponds to, let's analyze the characteristics visible in the Gomori trichrome stain:\n\n1. **Coloration**: The image shows blue-stained muscle fibers with some areas appearing lighter, possibly indicating a loss of normal structure or presence of abnormal material.\n2. **Pattern**: There is a clear pattern of muscle fibers, but some areas appear to have a disruption in the normal structure, suggesting a pathological change.\n\nNow, let's evaluate each option:\n\n- **(A) Myasthenia gravis**: This is an autoimmune disorder affecting neuromuscular transmission, not typically visualized as structural changes in muscle fibers.\n- **(B) Muscular dystrophy**: This is a group of genetic disorders causing progressive muscle weakness and wasting. The image could potentially show signs of muscle fiber degeneration, but muscular dystrophy often has more specific patterns.\n- **(C) Inclusion body myositis**: This is an inflammatory myopathy characterized by the presence of inclusion bodies within muscle fibers, which might be visible under certain stains like Gomori trichrome.\n- **(D) Mucormycosis of skeletal muscle**: This is a rare fungal infection that can cause necrosis and inflammation in muscle tissue, but it typically does not show the specific pattern seen here.\n- **(E) Nemaline myopathy**: This is a congenital myopathy characterized by nemaline rods within muscle fibers, which would be visible on this type of stain.\n- **(F) Spinal muscular atrophy**: This is a genetic disorder affecting motor neurons, not directly visualizing muscle fibers.\n- **(G) Amyotrophic lateral sclerosis**: This is a neurodegenerative disease affecting motor neurons, not muscle fibers.\n- **(H) Centronuclear myopathy**: This is a group of muscle diseases characterized by the presence of central nuclei in muscle fibers, which might be visible on this type of stain.\n- **(I) A neurogenic disease**: This is too broad and does not specifically match the observed pattern.\n- **(J) Duchenne muscular dystrophy**: This is a genetic disorder causing progressive muscle weakness and wasting, but the specific pattern shown here is not typical for this condition.\n\nGiven the pattern of muscle fibers and the potential presence of abnormal material, the most consistent option appears to be:\n\nAnswer: C",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.45,
+   "decisive_error": "The model describes the abnormality as \"blue-stained muscle fibers with some areas appearing lighter, possibly indicating ... abnormal material\" and never notes the small dark red-purple rod-like clusters inside the fibers (nemaline rods). It then picks inclusion body myositis without a supporting visual feature.",
+   "misread_fact": "Model: abnormal areas are lighter regions; screenshot: the abnormal material is small dark purple/red aggregates within and beneath the sarcolemma of many fibers.",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Psychology_6",
+  "subject": "Psychology",
+  "question": "<image 1> Assuming each dash in the above figure represents the addition of a reinforcer, which learning curve represents a variable ratio reinforcement schedule?",
+  "options": {
+   "A": "D",
+   "B": "C",
+   "C": "B",
+   "D": "A",
+   "E": "E"
+  },
+  "correct_answer": "D",
+  "model_answer": "B",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Psychology_6_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Psychology_6_ref1.png"
+  ],
+  "model_reasoning": "To determine which learning curve represents a variable ratio reinforcement schedule, we need to understand the characteristics of such a schedule:\n\n1. **Variable Ratio Reinforcement Schedule**: In this schedule, the number of responses required for reinforcement varies unpredictably. This means that the time between reinforcements can vary, but the average reinforcement rate remains constant.\n\n2. **Learning Curve Characteristics**:\n   - The curve should show an increasing trend as time progresses.\n   - There should be no consistent pattern in the spacing of the reinforcements.\n   - The curve should not plateau or level off; instead, it should continue to rise.\n\nNow, let's analyze each option:\n\n- **Option A**: The curve starts steeply and then levels off, indicating a fixed ratio or fixed interval schedule rather than a variable ratio.\n- **Option B**: The curve shows a consistent increase with some variability, but it does not exhibit the characteristic \"jumps\" typical of a variable ratio schedule.\n- **Option C**: The curve has a series of sharp increases followed by plateaus, which is indicative of a fixed ratio schedule.\n- **Option D**: The curve shows a series of sharp increases followed by plateaus, similar to Option C, suggesting a fixed ratio schedule.\n- **Option E**: The curve is very flat, indicating little to no reinforcement over time, which is not characteristic of any reinforcement schedule.\n\nGiven these observations, none of the curves perfectly match the description of a variable ratio schedule. However, if we consider the closest fit based on the given options, **Option B** seems to have the most variability in the spacing of the reinforcements without showing a clear fixed pattern.\n\nAnswer: B",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.55,
+   "decisive_error": "Option D maps to curve A. For it, the model says: \"The curve shows a series of sharp increases followed by plateaus, similar to Option C, suggesting a fixed ratio schedule.\" Curve A is a single steep, steady straight line with irregularly spaced reinforcement dashes, which is the typical variable-ratio record. The model therefore rejects the correct curve and picks option B (curve C) for \"variability in spacing\", although curve C's dashes are evenly spaced.",
+   "misread_fact": "Model: option D's curve (A) shows sharp increases followed by plateaus, like the fixed-ratio staircase. Screenshot: curve A is the steepest, steady straight line with no pauses, and its dashes are irregularly spaced. The model may also have described curve D instead of curve A, confusing the letter remapping.",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Art_Theory_17",
+  "subject": "Art_Theory",
+  "question": "<image 1> The architect's philosophy of building is expressed by the idea that",
+  "options": {
+   "A": "the integration of technology into design is essential",
+   "B": "architecture should be minimalist in nature",
+   "C": "buildings should be designed with the surrounding environment in mind",
+   "D": "a house is a machine for living",
+   "E": "construction should be environmentally friendly",
+   "F": "less is more",
+   "G": "all buildings should be sustainable",
+   "H": "the aesthetics of the building are secondary to its practicality",
+   "I": "only the use of natural material would be permitted",
+   "J": "structures should primarily serve functional purposes"
+  },
+  "correct_answer": "D",
+  "model_answer": "F",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Art_Theory_17_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Art_Theory_17_ref1.png"
+  ],
+  "model_reasoning": "To determine the architect's philosophy of building as expressed in the image, let's analyze the architectural style and features shown:\n\n1. **Architectural Style**: The building has a modernist design characterized by clean lines, large windows, and a minimalist aesthetic.\n2. **Key Features**:\n   - Large glass windows allowing for ample natural light.\n   - A flat roof with a slight overhang.\n   - Symmetry and simplicity in the design.\n   - Use of concrete and glass materials.\n\nGiven these observations, we can infer that the architect values minimalism and functionality. Let's evaluate each option:\n\n- (A) The integration of technology into design is essential: This is not explicitly shown in the image; the focus seems more on aesthetics and simplicity rather than technological integration.\n- (B) Architecture should be minimalist in nature: This aligns well with the clean lines and simple design seen in the image.\n- (C) Buildings should be designed with the surrounding environment in mind: While this could be true, the image does not provide enough context about the environment or the building's interaction with it.\n- (D) A house is a machine for living: This is a famous quote by Le Corbusier but is not directly supported by the image.\n- (E) Construction should be environmentally friendly: The image does not provide information about environmental considerations.\n- (F) Less is more: This is a principle often associated with modernist architecture, which matches the image.\n- (G) All buildings should be sustainable: The image does not provide enough information to support this broad statement.\n- (H) The aesthetics of the building are secondary to its practicality: The image shows a balance between aesthetics and practicality, but the primary focus appears to be on aesthetics.\n- (I) Only the use of natural material would be permitted: The image uses concrete and glass, which are not natural materials.\n\nBased on the analysis, the most fitting option is (F) Less is more, as it encapsulates the minimalist and functional aspects of the architecture.\n\nAnswer: F",
+  "first_pass": {
+   "root_cause": "knowledge",
+   "perception_kind": "",
+   "confidence": 0.75,
+   "decisive_error": "The model describes the modernist features adequately but does not identify the building as Le Corbusier's Villa Savoye (pilotis, ribbon windows, roof garden). It dismisses D: \"This is a famous quote by Le Corbusier but is not directly supported by the image.\" It then chooses \"Less is more\", which is Mies van der Rohe's dictum.",
+   "misread_fact": "",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Clinical_Medicine_147",
+  "subject": "Clinical_Medicine",
+  "question": "The following film shows an example of what? <image 1>",
+  "options": {
+   "A": "Dusted film",
+   "B": "Damaged film",
+   "C": "Bent film",
+   "D": "Overexposure",
+   "E": "Overheated film",
+   "F": "Reversed film",
+   "G": "Dirty rollers",
+   "H": "Scratched film",
+   "I": "Fogged film",
+   "J": "Underexposed film"
+  },
+  "correct_answer": "G",
+  "model_answer": "J",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Clinical_Medicine_147_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Clinical_Medicine_147_ref1.png"
+  ],
+  "model_reasoning": "To determine the correct answer, let's analyze the image and the options provided:\n\n1. **Dusted film**: This would show visible dust particles on the film, which is not present in the image.\n2. **Damaged film**: This could include tears or breaks in the film, which is not evident here.\n3. **Bent film**: The film appears to be straight, so this is unlikely.\n4. **Overexposure**: Overexposure would result in a very bright or washed-out image, which is not the case here.\n5. **Overheated film**: This would cause the film to develop incorrectly, but there's no indication of such issues.\n6. **Reversed film**: Reversed film would show the image in reverse, which is not the case here.\n7. **Dirty rollers**: This would affect the development process, but the image quality does not suggest any such issue.\n8. **Scratched film**: Scratches would appear as lines or streaks across the image, which is not present.\n9. **Fogged film**: Fogging occurs when the film develops prematurely, resulting in a uniformly dark image. The image shows a clear, though possibly underexposed, image.\n10. **Underexposed film**: Underexposure means the image is too dark, which is not the case here.\n\nGiven the analysis, the image appears to be underexposed rather than fogged.\n\nAnswer: J",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.45,
+   "decisive_error": "The model denies the visible artefact: for scratches it says lines or streaks across the image are \"not present\", and for dirty rollers \"the image quality does not suggest any such issue\". It then picks underexposure, even though it had just said underexposure \"is not the case here\".",
+   "misread_fact": "Model says no lines or streaks and no processing artefact. The radiograph shows faint regular horizontal striations/marks across its upper part, consistent with roller marks from a dirty automatic processor.",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "test_Manage_126",
+  "subject": "Manage",
+  "question": "Look at the situation in the <image 1>. You are traveling on a plane with a small child. The cabin is depressurized and the oxygen mask falls from the ceiling. Which of these pictures shows the reconciliation of egoism and other-isms(The order is from left to right, top to bottom)?",
+  "options": {
+   "A": "4",
+   "B": "5",
+   "C": "8",
+   "D": "3",
+   "E": "6",
+   "F": "1",
+   "G": "2",
+   "H": "9",
+   "I": "7"
+  },
+  "correct_answer": "G",
+  "model_answer": "C",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Manage_126_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Manage_126_ref1.png"
+  ],
+  "model_reasoning": "To solve this problem, we need to analyze the situation depicted in the images and determine which one best represents the reconciliation of egoism and altruism.\n\n1. **Image 1**: The child is wearing an oxygen mask first, indicating a focus on the child's well-being.\n2. **Image 2**: The adult is wearing an oxygen mask first, indicating a focus on their own well-being.\n3. **Image 3**: The adult is helping the child put on the oxygen mask, indicating a focus on the child's well-being while also considering the adult's well-being.\n\nNow, let's evaluate each option:\n\n- **Option A (4)**: This corresponds to Image 1, focusing solely on the child's well-being.\n- **Option B (5)**: This corresponds to Image 2, focusing solely on the adult's well-being.\n- **Option C (8)**: This corresponds to Image 3, balancing both the adult's and the child's well-being.\n\nThe question asks for the reconciliation of egoism and other-isms, which means finding a balance between self-interest and concern for others. Image 3 shows this balance.\n\nTherefore, the correct answer is:\n\nAnswer: C",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "figure",
+   "confidence": 0.7,
+   "decisive_error": "The model describes picture 1 as \"The child is wearing an oxygen mask first\" and picture 2 as \"The adult is wearing an oxygen mask first, indicating a focus on their own well-being\". Picture 1 (top-left) shows only the adult masked while the child goes without. Picture 2 (top-right) shows the adult wearing his mask and putting one on the child, which is the reconciliation. The model then maps options to pictures arbitrarily (\"Option C (8): This corresponds to Image 3\").",
+   "misread_fact": "Model: in image 1 the child is masked first, and in image 2 only the adult is masked. Screenshot: in image 1 only the adult is masked; in image 2 both adult and child have masks; in image 3 the unmasked adult masks the child.",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "test_Energy_and_Power_54",
+  "subject": "Energy_and_Power",
+  "question": "A large room uses a fan to draw in atmospheric air at 20°C through a 30 cm by 30 cm commercial-steel duct 12 m long, as in Fig. P6.92. Estimate the air flow rate in m^3/hr if the room pressure is 10 Pa vacuum. Neglect minor losses. <image 1>",
+  "options": {
+   "A": "1200 m^3/hr",
+   "B": "1520 m^3/hr",
+   "C": "1340 m^3/hr",
+   "D": "1094 m^3/hr",
+   "E": "1750 m^3/hr",
+   "F": "1450 m^3/hr",
+   "G": "1800 m^3/hr",
+   "H": "1900 m^3/hr",
+   "I": "2031 m^3/hr"
+  },
+  "correct_answer": "B",
+  "model_answer": "C",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Energy_and_Power_54_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Energy_and_Power_54_ref1.png"
+  ],
+  "model_reasoning": "To solve this problem, we need to use the principles of fluid dynamics, specifically Bernoulli's equation for incompressible flow through a duct. However, since the problem states that minor losses can be neglected, we can simplify our approach.\n\nGiven:\n- Room pressure = 10 Pa vacuum\n- Atmospheric pressure = 101325 Pa\n- Temperature = 20°C\n- Duct dimensions = 30 cm x 30 cm\n- Duct length = 12 m\n\nFirst, let's convert the room pressure from vacuum to absolute pressure:\n\\[ P_{\\text{room}} = P_{\\text{atm}} - \\Delta P = 101325 \\, \\text{Pa} - 10 \\, \\text{Pa} = 101315 \\, \\text{Pa} \\]\n\nNext, we use the ideal gas law to find the density of air at 20°C:\n\\[ PV = nRT \\]\n\\[ \\rho = \\frac{P}{RT} \\]\nwhere \\( R = 8.314 \\, \\text{J/(mol·K)} \\), \\( T = 293 \\, \\text{K} \\) (since 20°C = 293 K).\n\nHowever, for this problem, we can use the relationship between pressure difference and flow rate directly using the formula for flow rate in a duct:\n\\[ Q = A \\sqrt{\\frac{2 \\Delta P}{\\rho}} \\]\nwhere \\( A \\) is the cross-sectional area of the duct, \\( \\Delta P \\) is the pressure difference, and \\( \\rho \\) is the density of air.\n\nFirst, calculate the cross-sectional area of the duct:\n\\[ A = 0.3 \\, \\text{m} \\times 0.3 \\, \\text{m} = 0.09 \\, \\text{m}^2 \\]\n\nNext, calculate the density of air at 20°C:\n\\[ \\rho = \\frac{101315 \\, \\text{Pa}}{8.314 \\, \\text{J/(mol·K)} \\times 293 \\, \\text{K}} \\approx 1.204 \\, \\text{kg/m}^3 \\]\n\nNow, calculate the flow rate:\n\\[ Q = 0.09 \\, \\text{m}^2 \\times \\sqrt{\\frac{2 \\times 10 \\, \\text{Pa}}{1.204 \\, \\text{kg/m}^3}} \\approx 0.09 \\times \\sqrt{16.61} \\approx 0.09 \\times 4.076 \\approx 0.3668 \\, \\text{m}^3/\\text{s} \\]\n\nConvert the flow rate to cubic meters per hour:\n\\[ Q = 0.3668 \\, \\text{m}^3/\\text{s} \\times 3600 \\, \\text{s/hr} \\approx 1319.68 \\, \\text{m}^3/\\text{hr} \\]\n\nThe closest option to 1319.68 m³/hr is 1340 m³/hr.\n\nAnswer: C",
+  "first_pass": {
+   "root_cause": "reasoning",
+   "perception_kind": "",
+   "confidence": 0.7,
+   "decisive_error": "It uses an orifice/Bernoulli formula, \"Q = A sqrt(2 dP / rho)\", and ignores friction in the 12 m commercial-steel duct (Darcy-Weisbach with roughness and Reynolds number), even though that friction is the point of the problem. The result is about 1320 m^3/hr, mapped to C.",
+   "misread_fact": "",
+   "secondary_cause": "knowledge",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Computer_Science_226",
+  "subject": "Computer_Science",
+  "question": "How are relationship types expressed in the entity-relationship (ER) diagram in <image 1>?",
+  "options": {
+   "A": "Specialization",
+   "B": "Weak entity sets",
+   "C": "Generalization",
+   "D": "Attributes",
+   "E": "Structural constraints",
+   "F": "Relationship sets",
+   "G": "Cardinality ratios",
+   "H": "None of the other answers",
+   "I": "Entity sets"
+  },
+  "correct_answer": "E",
+  "model_answer": "F",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Computer_Science_226_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Computer_Science_226_ref1.png"
+  ],
+  "model_reasoning": "To determine how relationship types are expressed in the entity-relationship (ER) diagram, let's analyze the diagram step by step:\n\n1. **Identify the Entities**: The entities in the diagram include COLLEGE, DEPT, INSTRUCTOR, STUDENT, COURSE, and SECTION.\n\n2. **Identify the Relationships**:\n   - DEAN relates to COLLEGE.\n   - CHAIR relates to DEPT.\n   - EMPLOYS relates to INSTRUCTOR.\n   - HAS relates to STUDENT.\n   - OFFERS relates to COURSE.\n   - TAKES relates to STUDENT.\n   - TEACHES relates to SECTION.\n\n3. **Analyze the Relationship Types**:\n   - Each relationship is represented by a diamond shape connecting two entities.\n   - The cardinality ratios (e.g., 1:1, 0:N, N:1, etc.) are shown at the ends of the lines connecting the entities.\n\n4. **Match with Options**:\n   - (A) Specialization: This refers to a specialization hierarchy within an entity.\n   - (B) Weak entity sets: These are entities that do not have their own primary key and rely on another entity for identification.\n   - (C) Generalization: This is the opposite of specialization, where a general entity is specialized into more specific entities.\n   - (D) Attributes: These are characteristics or properties of an entity.\n   - (E) Structural constraints: These are rules that define the structure of the database.\n   - (F) Relationship sets: These represent the relationships between entities.\n   - (G) Cardinality ratios: These indicate the number of occurrences of one entity relative to another.\n   - (H) None of the other answers: This would be if none of the above fit the description.\n   - (I) Entity sets: These are the basic units of data in an ER model.\n\nGiven that the diagram shows relationships between entities and the cardinality ratios, the correct answer is related to the representation of these relationships.\n\nAnswer: F",
+  "first_pass": {
+   "root_cause": "knowledge",
+   "perception_kind": "",
+   "confidence": 0.55,
+   "decisive_error": "The model calls the (min,max) pairs on the relationship lines \"cardinality ratios (e.g., 1:1, 0:N, N:1, etc.)\". It does not recognise them as the (min,max) notation for structural constraints, and then picks the generic \"Relationship sets\" (F) rather than E.",
+   "misread_fact": "",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "test_Psychology_233",
+  "subject": "Psychology",
+  "question": "Epidemiologically speaking, it is crucial to understand the contact structure through which disease travels. In studies of sexually transmitted diseases (STDs) in particular, the structure of sexual networks is critical for understanding STD diffusion. Generally, the network structures of disease diffusion and infection can be categorized into four types: the core infection model, the inverse core infection model, the bridging model, and the spanning tree model (see below). Figure 1. The network structure of four models of infection. For Panels A, B, and C, black circles denote actors that are high-activity or high-risk, and white circles indicate low-activity or low-risk actors. Panel D circles represent randomly selected individuals. Lines represent the relationship between two actors. The dotted lines in Panel A and B delineate the \"core\". <image 1> Disease diffusion is widespread among adolescent populations. A study mapped the romantic and sexual relationships of an entire high school population of over 800 adolescents in a midsized town in the Midwestern US for a period of 18 months. Students were asked to identify their sexual (not dating) and romantic partners (dating) in the past 18 months from a roster of other students attending their school. The study found that adolescent sexual networks are structured very differently from adult ones. In an adult sexual network, there is normally a core group of very sexually active people that links out to others. This can be envisioned as a transportation hub system where many points are connected to a small number of hubs. At the high school, on the contrary, there was no core group. Instead, the romantic and sexual network at the school created long chains of connections that spread out through the community, with few places where students directly shared the same partners with each other. This can be comparable to rural phone lines that run from a long main line to individual houses. One single component of the network was found to have 288 linked students, in one long chain. This chain featured 52% (288) of the romantically involved students at the high school, but most students had only one partner and they had little idea of their connections to the long network chain. A study shows that a central group of infected people such as sex workers transmits disease out to others but does not pass infection directly among themselves. Which of the four models of disease infection network structure demonstrates this finding?",
+  "options": {
+   "A": "Panel D",
+   "B": "Panel B",
+   "C": "Panel C",
+   "D": "Panel A"
+  },
+  "correct_answer": "B",
+  "model_answer": "D",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Psychology_233_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Psychology_233_ref1.png"
+  ],
+  "model_reasoning": "To determine which model demonstrates the finding that there is no core group in the adolescent sexual network, we need to analyze each panel:\n\n- **Panel A (Core Infection Model)**: This model shows a central hub with many connections radiating outwards, indicating a core group.\n- **Panel B (Inverse Core Model)**: This model also shows a central hub but with fewer connections compared to Panel A, still suggesting a core group.\n- **Panel C (Bridge Between Disjoint Populations)**: This model depicts a network with multiple smaller clusters connected by bridges, but it does not show a single dominant core group.\n- **Panel D (Spanning Tree)**: This model shows a network where all nodes are connected without any loops, resembling a tree structure. It lacks a central core group.\n\nGiven the description of the adolescent sexual network having long chains of connections without a core group, the Spanning Tree model (Panel D) best fits this description.\n\nAnswer: D",
+  "first_pass": {
+   "root_cause": "perception",
+   "perception_kind": "text",
+   "confidence": 0.5,
+   "decisive_error": "The model restates the question as \"determine which model demonstrates the finding that there is no core group in the adolescent sexual network\". The rendered question actually asks which model fits \"a central group of infected people such as sex workers [that] transmits disease out to others but does not pass infection directly among themselves\", which is the inverse core model (Panel B).",
+   "misread_fact": "Model: the question is about the adolescent finding of no core group. Screenshot: the final sentences, in small cursive text, ask about a core that infects outsiders but not its own members.",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "perception"
+ },
+ {
+  "id": "validation_Literature_4",
+  "subject": "Literature",
+  "question": "Which of the following options best relates to the story 'Thank You, Ma'm' <image 1>?",
+  "options": {
+   "A": "The writer uses images from nature in the cold dessert.",
+   "B": "The Mississippi River and Abraham Lincoln are mentioned.",
+   "C": "The story is set in a small village in Africa.",
+   "D": "The main character is a young girl named Emily.",
+   "E": "It discusses the theme of racism in the 19th century.",
+   "F": "The would-be-thief was motivated by blue suede shoes.",
+   "G": "It is a love story set in the time of World War II.",
+   "H": "The writer compares a lost dream to a dried up raisin.",
+   "I": "The writer uses metaphor of a bird with broken wings.",
+   "J": "The story revolves around a mysterious murder."
+  },
+  "correct_answer": "F",
+  "model_answer": "D",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Literature_4_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Literature_4_ref1.png"
+  ],
+  "model_reasoning": "To determine which option best relates to the story \"Thank You, Ma'm,\" let's analyze each option in the context of the story:\n\n1. **Option A**: The writer uses images from nature in the cold dessert.\n   - This option seems unrelated as there is no mention of nature or desserts in the story.\n\n2. **Option B**: The Mississippi River and Abraham Lincoln are mentioned.\n   - The story does not mention the Mississippi River or Abraham Lincoln, so this is incorrect.\n\n3. **Option C**: The story is set in a small village in Africa.\n   - The story is set in a small town in the United States, not in Africa. Therefore, this is incorrect.\n\n4. **Option D**: The main character is a young girl named Emily.\n   - The main character in the story is a young girl named Emily, making this option correct.\n\n5. **Option E**: It discusses the theme of racism in the 19th century.\n   - While the story touches on themes of racial tension, it is not explicitly about racism in the 19th century. This option is not the best fit.\n\n6. **Option F**: The would-be-thief was motivated by blue suede shoes.\n   - The story revolves around a would-be thief who is motivated by blue suede shoes, making this option correct.\n\n7. **Option G**: It is a love story set in the time of World War II.\n   - The story is not a love story and is not set during World War II. This option is incorrect.\n\n8. **Option H**: The writer compares a lost dream to a dried up raisin.\n   - There is no comparison of a lost dream to a dried up raisin in the story. This option is incorrect.\n\n9. **Option I**: The writer uses metaphor of a bird with broken wings.\n   - The story does not use a metaphor of a bird with broken wings. This option is incorrect.\n\n10. **Option J**: The story revolves around a mysterious murder.\n    - The story does not revolve around a mysterious murder; it is more about a would-be thief and a young girl. This option is incorrect.\n\nGiven the analysis, the most accurate option is that the main character is a young girl named Emily.\n\nAnswer: D",
+  "first_pass": {
+   "root_cause": "knowledge",
+   "perception_kind": "",
+   "confidence": 0.8,
+   "decisive_error": "The model asserts a false fact about the story: \"The main character in the story is a young girl named Emily\". The protagonists are the boy Roger and Mrs. Luella Bates Washington Jones, and the boy wants blue suede shoes. It even calls F correct but still picks D.",
+   "misread_fact": "",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ }
+]

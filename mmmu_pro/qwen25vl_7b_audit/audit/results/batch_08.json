@@ -1,0 +1,90 @@
+[
+  {
+    "id": "validation_Materials_7",
+    "root_cause": "reasoning",
+    "perception_kind": "",
+    "confidence": 0.75,
+    "decisive_error": "The model takes the full load as acting on a single block: \"The shear stress \\( \\tau \\) in the rubber block is given by: \\tau = \\frac{P}{bh}\". Plate A is bonded between two blocks, so each block carries P/2 (tau = P/(2bh)), giving delta = Pa/(2bhG).",
+    "misread_fact": "",
+    "visual_info_required": "That plate A sits between two rubber blocks of thickness a, so the load P is shared by two sheared faces of area b*h.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Clinical_Medicine_69",
+    "root_cause": "knowledge",
+    "perception_kind": "",
+    "confidence": 0.6,
+    "decisive_error": "After roughly correctly noting \"fluid or material in the mediastinum\", the model sets aside esophageal rupture (\"not necessarily indicated by the X-ray alone\") and attributes mediastinal material to aspiration. Mediastinal air or fluid after forceful vomiting with chest pain is the classic Boerhaave picture, whereas aspiration affects the lungs, not the mediastinum.",
+    "misread_fact": "",
+    "visual_info_required": "A widened, mottled mediastinum with pneumomediastinum and subcutaneous emphysema in the neck, consistent with esophageal rupture.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Clinical_Medicine_172",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.85,
+    "decisive_error": "The model says \"The image shows a heart with a dilated left ventricle, which is characteristic of congestive heart failure (CHF).\" The specimen shows a markedly thickened left ventricular wall with a small cavity (concentric hypertrophy). The model itself notes that hypertension is associated with hypertrophy, so a correct reading would plausibly have led it to C.",
+    "misread_fact": "Model: dilated left ventricle. Screenshot: a concentrically hypertrophied left ventricle with a very thick wall and a small, non-dilated cavity.",
+    "visual_info_required": "That the heart cross-section shows concentric left ventricular hypertrophy (thick LV wall, small cavity), the hallmark of hypertensive heart disease.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Math_26",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.75,
+    "decisive_error": "The model treats the shaded region as the lens between the curves: \"we need to determine the integral that represents the area between the curves \\( y = f(x) \\) and \\( y = g(x) \\)\". In the figure the lens between the curves is unshaded. The shaded parts are the region under f(x) and the region between g(x) and y=b, which gives b - g + f. The model then also mismatched its own integral of g - f to option B instead of J.",
+    "misread_fact": "Model: the shaded region is the area between f(x) and g(x). Screenshot: the area between the curves is white; the shading fills the rectangle [0,a]x[0,b] outside that lens (below f and above g).",
+    "visual_info_required": "Which parts of the rectangle 0<=x<=a, 0<=y<=b are shaded: the area under the lower curve f and the area between the upper curve g and the line y=b.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Electronics_171",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.8,
+    "decisive_error": "The model lists \"Inductance: \\( L = 0.2 \\text{ mH} \\)\", but the element labelled \"0.2A /90°\" is an independent current source. It also omits the 1 kΩ shunt resistor and so analyses the wrong circuit. It then made further slips (X_C computed as 200 Ω instead of 2000 Ω) and picked B without any computed match.",
+    "misread_fact": "Model: a 0.2 mH inductor in series. Screenshot: a 0.2 A at 90° current source in parallel, plus a 1 kΩ resistor across the output.",
+    "visual_info_required": "The circuit topology: a 10∠0° V source with 25 Ω in series, then 700 Ω, 100 pF, a 0.2∠90° A current source and 1 kΩ all in parallel across Vo.",
+    "secondary_cause": "calculation",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_History_70",
+    "root_cause": "reasoning",
+    "perception_kind": "",
+    "confidence": 0.6,
+    "decisive_error": "The model correctly concludes \"Finland, Estonia, Latvia, and Lithuania were created from Russian land\", which is option D (spelled 'Lavatia'), but then answers E (Finland, Estonia, Latvia), which drops Lithuania. This is an option-matching error. It may stem from the misspelling or from the run-together option text in the screenshot.",
+    "misread_fact": "",
+    "visual_info_required": "Which shaded 'new nations' on the post-WWI map lie wholly within the pre-WWI Russian border (Finland, Estonia, Latvia, Lithuania), plus matching that list to option D despite the 'Lavatia' typo.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Energy_and_Power_101",
+    "root_cause": "knowledge",
+    "perception_kind": "",
+    "confidence": 0.85,
+    "decisive_error": "The model uses a wrong view-factor formula: \"F_{21} = \\frac{4\\pi r_1^2}{r_2^2 - r_1^2}\". For concentric spheres with inner surface 1, F12 = 1 and F21 = A1/A2 = (r1/r2)^2, so r2 = 5/sqrt(0.6) ≈ 6.45 cm.",
+    "misread_fact": "",
+    "visual_info_required": "That surface 1 is the inner sphere (radius r1) and surface 2 is the outer sphere (radius r2), so F21 = (r1/r2)^2.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Art_Theory_53",
+    "root_cause": "ambiguous",
+    "perception_kind": "",
+    "confidence": 0.95,
+    "decisive_error": "No model error. The model correctly identifies the etching from its inscription \"El sueño de la razón produce monstruos\" as Goya's 'The Sleep of Reason Produces Monsters' (Los Caprichos No. 43) and answers D. The dataset label G (Piranesi) is wrong.",
+    "misread_fact": "",
+    "visual_info_required": "The etching of a sleeping figure beset by owls and bats, with the inscription 'El sueño de la razón produce monstruos', which identifies Goya's Caprichos plate 43.",
+    "secondary_cause": "",
+    "gold_questionable": true
+  }
+]

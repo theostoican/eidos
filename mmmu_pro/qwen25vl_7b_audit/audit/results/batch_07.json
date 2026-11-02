@@ -1,0 +1,178 @@
+[
+ {
+  "id": "validation_Music_24",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.5,
+  "decisive_error": "The model never reads the notes of chord C and asserts \"the chord C is a dominant seventh chord (V7) because it is built on the fifth degree of the scale (F)\", then maps it to Va.",
+  "misread_fact": "Model says chord C is an F dominant seventh (V7) in root position; the score shows Bb (soprano), F, D over an F bass, i.e. a Bb major triad in second inversion with no seventh (Eb) present (cadential Ic before V-I).",
+  "visual_info_required": "Read the four pitches of chord C (Bb, D, F with F in the bass) to identify it as the tonic triad in second inversion (Ic).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_301",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "decisive_error": "The model says \"the arrow points to a location above the 30° N line but below the 40° N line\" and \"west of the 90° W meridian but east of the 105° W meridian\", whereas the arrows run along the 30° parallel and the 90° meridian and meet at their intersection.",
+  "misread_fact": "Model: point lies between 30-40° N and between 90-105° W; screenshot: horizontal arrow follows the line labelled 30° and vertical arrow follows the meridian labelled 90°, meeting at 30° N, 90° W.",
+  "visual_info_required": "See that the horizontal arrow follows the 30° N parallel and the vertical arrow follows the 90° W meridian.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_56",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "decisive_error": "The model states \"There are 3 plants in the room\" and that the light fixture is \"closer to the left side of the room\" and that \"There is no plant directly to the left of the fireplace\".",
+  "misread_fact": "Model: 3 plants, pendant light closer to left, no plant left of fireplace; image: 4 plants (palm at left, flowers on mantel, bowl of greenery on the hearth left of the firebox, orange flowers on right side table), the white pendant hangs right of centre, and the hearth bowl sits directly left of the fireplace.",
+  "visual_info_required": "Count the 2 wine glasses and 4 plants, locate the pendant light on the right half, and note the plant bowl directly left of the fireplace opening.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Marketing_108",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.9,
+  "decisive_error": "The model says \"The shaded area starts at x = 3 and ends at x = 5\", giving a width of 2 instead of 3.",
+  "misread_fact": "Model: shaded region from 3 to 5; figure: shaded region spans from 2.5 to 5.5 (width 3) under height 1/10.",
+  "visual_info_required": "Read the shaded interval boundaries (2.5 to 5.5) on the uniform density of height 1/10.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Biology_157",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "decisive_error": "The model never localizes label 210 relative to the drawn landmarks; it treats \"Base of Skull\" as a filter and picks the option it believes is \"located at the base of the skull\": \"The most likely candidate is the Jugular foramen, which is a large opening in the occipital bone, located at the base of the skull.\"",
+  "misread_fact": "",
+  "visual_info_required": "See that 210 marks the small dark opening medial and anterior to the large jugular/carotid openings (209), at the apex of the petrous bone next to the basi-occiput, i.e. the foramen lacerum.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Physics_406",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "decisive_error": "Several options are physically correct for SHM (B, E, F, H, J); the model chose F (\"At x = 0, its velocity is at a maximum\"), which is a true statement, while the label is H. (Its analysis also wrongly called D correct and E incorrect, but that did not decide its answer.)",
+  "misread_fact": "",
+  "visual_info_required": "Read the diagram labels x = -A, x = 0, x = A marking the extremes and equilibrium of the oscillating block.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Marketing_150",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "For \"Players with shirt numbers from 1 to 33\" the model counts only the ≤210 cell (\"21 players\") instead of the whole row (21+5 = 26), then just sums the ≤210 column, so the union is never formed (correct: 26 + 33 - 21 = 38).",
+  "misread_fact": "",
+  "visual_info_required": "Read row 1-33 (21, 5, 0, 0) and the ≤210 column (21, 6, 6) of the table.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Finance_62",
+  "root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "For Project B, cumulative inflow reaches $135,000 after Year 2, yet the model writes \"the payback period for Project B is 3 + 0.5 = 3.5 years\" instead of 2 + 0.5 = 2.5 years.",
+  "misread_fact": "",
+  "visual_info_required": "Read the yearly cash inflows: A $45,000 each year; B $75,000, $60,000, then $30,000 per year.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Biology_1",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "decisive_error": "The model states \"Structure 170 appears to be located in the posterior compartment of the leg\", although its own option analysis notes peroneus longus is in the lateral compartment.",
+  "misread_fact": "Model: 170 is in the posterior compartment; figure: 170 points to the muscle mass lateral to the fibula, bounded by the anterior and posterior intermuscular septa (the lateral compartment), away from the posterior muscle mass.",
+  "visual_info_required": "Orient the section (tibia anteromedial, fibula lateral) and see that 170 marks the muscle lateral to the fibula in the lateral compartment, i.e. peroneus longus.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_History_87",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "decisive_error": "The model correctly identifies the fall of Constantinople and picks D (\"Constantinople became a Muslim city\"), which is also a historically valid consequence; the label H (Moscow as the leading Orthodox city) is only one of two defensible answers. The model did wrongly reject H.",
+  "misread_fact": "",
+  "visual_info_required": "Recognize the fresco as a depiction of the siege/fall of Constantinople.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Basic_Medical_Science_218",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.75,
+  "decisive_error": "The model says \"The cells at the surface are flat, which is characteristic of squamous cells\", which leads it to stratified squamous.",
+  "misread_fact": "Model: surface cells are flat; image: surface cells are large, rounded, dome-shaped (umbrella) cells bulging into the lumen, typical of transitional epithelium.",
+  "visual_info_required": "See the multilayered epithelium with large dome-shaped surface (umbrella) cells rather than flattened squames.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_12",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.5,
+  "decisive_error": "The model describes the given view as \"a rectangle with a smaller rectangle inside it\" and claims figure a) \"also shows the circle from the top view as a dashed line\", whereas all four candidates carry the same dash-dot centerline and a) differs only by a solid junction line where the tangent arm meets the cylinder.",
+  "misread_fact": "Model: given view is a rectangle containing a smaller rectangle, and only a) shows the circle as a dashed line; screenshot: given view is a square with a single vertical line, and every option has the same dash-dot centerline; a) adds a solid line at the plate/cylinder junction, which should be absent for a tangent transition (as in c).",
+  "visual_info_required": "Compare the candidate views' lines at the plate-cylinder junction and recognize that the tangent arm produces no visible junction line, which matches c).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Biology_295",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "Sequences are read correctly, but the model judges \"Species C's sequence TATATT is less aligned with the consensus\" than B's TTTAAT (both 5/6 to TATAAT) and concludes \"Species C has both regions less aligned\" despite noting C's -35 TTGAAA (5/6) is \"very close\" while B's TTGGCC is only 4/6.",
+  "misread_fact": "",
+  "visual_info_required": "Read the -10 and -35 sequences for each species (A: TAATAAT/TTGACA, B: TTTAAT/TTGGCC, C: TATATT/TTGAAA) to compare with TATAAT/TTGACA.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_93",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "decisive_error": "The model states \"The MRI shows a well-defined, enhancing lesion in the left temporal lobe\" with \"a ring-enhancing pattern\", leading to brain abscess.",
+  "misread_fact": "Model: ring-enhancing lesion in the left temporal lobe; image: a solid, homogeneously and intensely enhancing midline mass at the foramen of Monro/lateral ventricles with ventricular dilatation.",
+  "visual_info_required": "See the solidly enhancing intraventricular mass at the foramen of Monro with hydrocephalus (in a tuberous sclerosis patient, i.e. SEGA).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_35",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "The model inserts the substitution at the wrong place (\"New DNA sequence: 3' A T A T _ _ _ G T T T ...\") and concatenates the separated codons as \"Original mRNA: C G U U G A\", never using the tRNA anticodon UGG under positions 14-16 to deduce codon ACC (Thr) at base 14.",
+  "misread_fact": "",
+  "visual_info_required": "Use the position numbering and the tRNA UGG under bases 14-16 to infer mRNA ACC (Thr), DNA template T at base 14; T→G gives codon CCC (Pro).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_135",
+  "root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "decisive_error": "The model correctly notes dilated blood-filled vascular spaces but concludes \"(D) Vascular neoplasm\" and dismisses \"(H) None of the above\" as \"unlikely since there is a clear vascular component\", missing that such a lesion (cavernous/vascular malformation) is not a neoplasm.",
+  "misread_fact": "",
+  "visual_info_required": "See the low-power H&E showing a lesion composed of dilated, blood-filled vascular channels with hemorrhage (vascular malformation pattern).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ }
+]

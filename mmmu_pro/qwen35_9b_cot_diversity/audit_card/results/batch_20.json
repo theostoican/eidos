@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Sociology_20",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "Model classifies the professor's verbal reprimand as formal ('Since the Professor did it, it's Formal') and picks 'Formal negative sanction'; the textbook answer is informal negative sanction (J), but the labelled gold is G 'Informal positive sanctions', which is itself wrong for a reprimand.",
+  "misread_fact": "",
+  "visual_info_required": "Only the definitions of informal vs formal social control from the infographic (largely unnecessary; the scenario text decides it).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Mechanical_Engineering_201",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "Model never parses the drawing correctly: it says the top view 'consists of four concentric circles' and treats candidate D as 'a clean stepped geometry', ignoring how the groove/rim on the right of each half-section differs between candidates and must match the closely spaced outer circles.",
+  "misread_fact": "Model: 'four concentric circles' and D is a clean stepped profile; image: five circles (two closely spaced outer ones indicating a thin outer rim/annular groove) and the candidates differ in the groove at the lower right (open in C, closed across the top in B/D, hidden lines in A).",
+  "visual_info_required": "Count and spacing of the concentric circles in the top view and the exact shape of the flange groove/hatching in each candidate half-section.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Energy_and_Power_6",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "'Inside the vessel, there is a coiled tube or pipe spiraling around the inside' - the coil is drawn wrapped around the outside of the vessel wall, i.e. an external (jacket-type) coil, not an internal coil.",
+  "misread_fact": "Model: helical coil is inside the vessel; image: coil loops extend beyond the vessel outline and wrap around its exterior, with its own IN (top right) and OUT (bottom right).",
+  "visual_info_required": "Whether the heat-transfer coil is inside the vessel or wrapped around its outside wall.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Chemistry_447",
+  "root_cause": "reasoning",
+  "confidence": 0.55,
+  "decisive_error": "Image read correctly (A is the peak above the higher initial plateau); model then prefers the literal 'peak energy state' (A) over 'Energy is added to start the hot pack' (C), dismissing C because it 'describes an action, not the point itself'.",
+  "misread_fact": "",
+  "visual_info_required": "Point A is the maximum of the curve, above the initial level, with the final level lower than the initial (activation-energy hump of an exothermic process).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Geography_7",
+  "root_cause": "perception",
+  "confidence": 0.75,
+  "decisive_error": "'North America and Russia are gigantic ... The United States and Canada look huge' / 'The US is very populous, so it's huge. It is huge.' - in the cartogram North America is shrunk to a thin thread, which rules out present-day population or GDP.",
+  "misread_fact": "Model: United States/North America appear large; image: the Americas are thin slivers while India and China balloon, the pattern of wealth in year 1 AD.",
+  "visual_info_required": "Relative sizes of regions: enormous India/China, tiny thread-like Americas, small Europe/Africa.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_16",
+  "root_cause": "knowledge",
+  "confidence": 0.45,
+  "decisive_error": "Model characterises the lesion as 'cyst with an enhancing mural nodule' and applies the age-based prior ('Since the boy is 2, Pilocytic Astrocytoma is the statistical winner'); the irregular thick ring enhancement with central necrosis that it also notes ('ring-enhancing lesion') is the pattern pointing to a high-grade glioma.",
+  "misread_fact": "",
+  "visual_info_required": "Posterior fossa mass with irregular heterogeneous ring enhancement and central necrosis on post-contrast axial and sagittal MRI.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Materials_72",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "The question text omits the cross-sectional area and the value of P; the model correctly derives F_AB = 5P/3 (tension) and then has to guess P/A ('P/A = 10 ksi ... common textbook values'), landing on 16.667 instead of 10.667 (P = 8 kip, A = 1.25 in^2).",
+  "misread_fact": "",
+  "visual_info_required": "Truss geometry (3 ft rise, 4 ft run for AB) and load P at A; the numeric values of P and A are not in the image or the question.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_19",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "For figure B the model reads 'Three sixteenth notes beamed together' (0.75 beat) plus a quarter rest = 1.75 beats and rejects it; the group is sixteenth-eighth-sixteenth (partial secondary beams only on the outer notes) = 1 beat, so B totals 2 beats and is the correctly grouped bar.",
+  "misread_fact": "Model: three sixteenth notes under a full double beam; image: single primary beam with short secondary beam stubs on the first and last notes only (16th-8th-16th).",
+  "visual_info_required": "The exact beaming/note values in each bar, in particular the partial secondary beams in B and the grouping of rests/beams relative to the beats in A and C.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_143",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "Model extracts nothing diagnostic from the slide ('the low-power image is somewhat indistinct') and decides on the vignette alone: 'Fisherman ... Lyme is a strong mnemonic'. The whole-slide thumbnail does not visibly show microglial nodules/multinucleated giant cells, so the gold (HIV encephalitis) cannot be derived from this image.",
+  "misread_fact": "",
+  "visual_info_required": "Histological hallmarks of HIV encephalitis (microglial nodules, multinucleated giant cells, white-matter pallor), which are not resolvable at this magnification.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_29",
+  "root_cause": "reasoning",
+  "confidence": 0.55,
+  "decisive_error": "All four labelled steps are read correctly; the model then treats 'response' as the end result: 'D is the conclusion of the process ... So, D is the most likely answer', instead of the step following the stimulus in the feedback loop (step 2, clotting occurs as platelets adhere).",
+  "misread_fact": "",
+  "visual_info_required": "The four numbered labels of the feedback cycle and their order (1 stimulus, 2 clotting occurs as platelets adhere, 3 chemicals attract more platelets, 4 clotting proceeds until sealed).",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Energy_and_Power_4",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "Set-up s_gen = s2 - s1 is correct, but the table values are recalled wrongly ('s1 ~ 0.2161', 's2 = s_g ~ 0.2182') and partly back-fitted to an option; actual values are s1 ~ 0.2290 and s_g(10 psia) ~ 0.2295, giving ~0.00047.",
+  "misread_fact": "",
+  "visual_info_required": "Inlet state 100 psia, 100 F and outlet 10 psia across a throttling valve (also given in the text).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_18",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "'The teapot is by Josef Albers' - the object is correctly described as a Bauhaus silver teapot but attributed to the wrong designer (it is Marianne Brandt's tea infuser), so the mentor chain is wrong.",
+  "misread_fact": "",
+  "visual_info_required": "Recognising the hemispherical silver teapot with ebony semicircular handle and cross-shaped foot as Marianne Brandt's Bauhaus tea infuser.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Materials_1",
+  "root_cause": "perception",
+  "confidence": 0.75,
+  "decisive_error": "Model treats the section as an upright I-beam bent about its strong axis: 'Top Flange: Rectangle 200 mm wide by 20 mm high ... Web: 20 mm wide', later even assuming H = 240 mm, giving 1.17. In the figure the two 200 mm plates stand vertically and are joined by a horizontal 200 x 20 mm web, with M_p acting about the horizontal axis through the web (weak-axis bending, shape factor 1.57).",
+  "misread_fact": "Model: flanges horizontal at top and bottom, vertical web, bending about the strong axis; image: flanges are vertical 200 mm tall x 20 mm thick plates, web is horizontal, moment about the axis along the web.",
+  "visual_info_required": "Orientation of the H-section relative to the moment M_p and which dimension (200 mm height, 20 mm thickness, 200 mm web length) belongs to which element.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_105",
+  "root_cause": "knowledge",
+  "confidence": 0.55,
+  "decisive_error": "Image recognised correctly as a subjective-contour (Kanizsa-type) triangle; model asserts 'The creation of subjective contours is the result of applying the Law of Closure' and dismisses top-down processing as 'too vague', whereas the intended concept is that the brain supplies contours not present in the stimulus (top-down).",
+  "misread_fact": "",
+  "visual_info_required": "A white triangle implied by three black circular segments with no drawn triangle outline.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_222",
+  "root_cause": "perception",
+  "confidence": 0.75,
+  "decisive_error": "Model reads the angiogram as a carotid injection: 'The large vertical vessel at the bottom is the internal carotid artery ... it is definitely Anterior Circulation', so the arrowed vessel becomes the anterior choroidal artery. The image is a vertebrobasilar injection: two vertebral arteries join at the bottom into a single midline basilar trunk, and the arrow marks a branch near the basilar top.",
+  "misread_fact": "Model: ICA injection showing ACA/MCA trees; image: paired vertebral arteries merging into a midline basilar artery with posterior-circulation branches (PCA/SCA), arrow at a branch off the upper basilar.",
+  "visual_info_required": "That the injected vessels are the two vertebrals joining into the midline basilar artery and that the arrowed vessel arises from the basilar.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Art_Theory_23",
+  "root_cause": "knowledge",
+  "confidence": 0.7,
+  "decisive_error": "Model describes the welded geometric blocks on a cylindrical pedestal correctly but attributes them to Naum Gabo / 1940s Constructivism ('This style is highly characteristic of Naum Gabo ... 1940s'); the work is a David Smith 'Cubi'-type stainless-steel sculpture from the 1960s.",
+  "misread_fact": "",
+  "visual_info_required": "Recognising the stacked, tilted burnished steel boxes on a cylinder as David Smith's Cubi series (early 1960s).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ }
+]

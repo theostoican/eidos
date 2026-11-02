@@ -1,0 +1,162 @@
+[
+  {
+    "id": "test_Architecture_and_Engineering_403",
+    "root_cause": "calculation",
+    "confidence": 0.7,
+    "decisive_error": "Set-up (trapezoid + circular segment) and all readings are right, but the model evaluates the trapezoid as '489.63 x 430.1 ~ 210,580' (it is ~210,590) and gets 285,816 instead of ~285,827 (F). It then rationalises the gap by switching to pi = 22/7 to land on I (285,867).",
+    "misread_fact": "",
+    "visual_info_required": "Side lengths 445.62 ft with bearings N/S 15°10' W, base 373.04 ft due west, and the arc of R = 350.00 ft subtending 120° between points 4 and 1.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Public_Health_24",
+    "root_cause": "perception",
+    "confidence": 0.8,
+    "decisive_error": "The model counts every line as a 2010 onset: 'It appears all 18 cases had their onset in 2010', gets 0.71%, finds no matching option and then guesses N=9 from the options.",
+    "misread_fact": "Model: 18 lines, all with onset circles inside 2010 (e.g. 'Case 1: Onset May 2010', 'Case 4: Onset Jan 2010'). Image: 17 cases; cases 1-6 start at the left axis with no onset circle (existing before 2010), and only cases 7-17 carry an onset circle in 2010, i.e. 11 new cases (11/2528 = 0.44%).",
+    "visual_info_required": "Count the lines that have an onset circle within 2010 (cases 7-17 = 11) as opposed to lines that begin at the axis without an onset marker (cases 1-6).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Biology_17",
+    "root_cause": "perception",
+    "confidence": 0.65,
+    "decisive_error": "At the outset the model states 'Label 204 points to a large opening or foramen in the middle cranial fossa area' and from then on only considers foramina, settling on foramen ovale.",
+    "misread_fact": "Model: the 204 leader ends on a hole/foramen in the greater wing of the sphenoid. Image: the 204 leader ends on the bony plate just behind the last molar / beside the dark choanal area, i.e. the pterygoid process (lateral pterygoid plate), not on an opening. The model also mislabels neighbours (e.g. 208 as jugular foramen, 209 as internal acoustic meatus in an inferior view).",
+    "visual_info_required": "Where the 204 leader line terminates in the inferior skull view: on the plate of bone posterior to the maxillary teeth rather than on any foramen.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Biology_20",
+    "root_cause": "ambiguous",
+    "confidence": 0.55,
+    "decisive_error": "No clear model error: it reads ~90% at 60 mmHg and ~35% at 20 mmHg and answers 90-35 = 55%. Measuring the curve gives about 91% at 60 mmHg and about 33% at 20 mmHg (difference ~58%), which is nearer 55% than the gold 65%; the gold value seems to need either ~25% at 20 mmHg or loading at ~100%.",
+    "misread_fact": "",
+    "visual_info_required": "The saturation values of the curve at PO2 = 60 mmHg (~90%) and PO2 = 20 mmHg (~30-35%).",
+    "secondary_cause": "perception",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Design_4",
+    "root_cause": "knowledge",
+    "confidence": 0.75,
+    "decisive_error": "The model describes the collar correctly ('very wide', 'wraps around the shoulders', 'ruffled edge') but maps it to the wrong name, asserting that 'the 1890s Peter Pan collar was large and stood up, exactly like this' and dismissing Bertha as 'a neckline, not strictly a collar'.",
+    "misread_fact": "",
+    "visual_info_required": "A wide, flat, cape-like collar covering the shoulders with a frilled edge on a low neckline of a 19th-century dress (a bertha).",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Basic_Medical_Science_267",
+    "root_cause": "ambiguous",
+    "confidence": 0.7,
+    "decisive_error": "The model reads the figure correctly ('8 = Inferior Vena Cava') and, since no valve is at 8, picks the nearest right-sided valve (tricuspid). In the image the label 8 sits on the vessel at the bottom of the heart and the valves are lettered A-D, so no option, including the gold 'Pulmonary', is the valve at number 8.",
+    "misread_fact": "",
+    "visual_info_required": "Which structure the number 8 labels (the inferior vessel entering the right atrium) and that valves are lettered A-D rather than numbered.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Accounting_19",
+    "root_cause": "ambiguous",
+    "confidence": 0.5,
+    "decisive_error": "Table values are read correctly and fixed overhead is correctly rescaled (6 x 25,000 / 15,000 = $10). The model adds 'Indirect materials ($3) + Variable mfg. overhead ($2) = $5' for $15, whereas the gold $12 is 10 + 2 and leaves indirect materials out of overhead, which conflicts with the standard definition the model applied.",
+    "misread_fact": "",
+    "visual_info_required": "The per-unit costs in the table: indirect materials 3, fixed manufacturing overhead 6, variable manufacturing overhead 2.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Music_11",
+    "root_cause": "perception",
+    "confidence": 0.75,
+    "decisive_error": "The model never fixes the notes or the bracket extent and concludes 'The bracket clearly highlights two notes ... two preliminary notes leading to a resolution', hence double appoggiatura.",
+    "misread_fact": "Model: bracket covers two notes approaching a third; pitches variously read as B, A, E, D, F on or inside the staff. Image: the bracket spans three notes above the staff, A5 (ledger line) - G5 - A5 (two short notes then the dotted note), i.e. main note, lower neighbour, main note = lower mordent.",
+    "visual_info_required": "That the bracket spans three notes forming main note - step below - main note (A-G-A) with two fast notes followed by the longer note.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Architecture_and_Engineering_395",
+    "root_cause": "ambiguous",
+    "confidence": 0.65,
+    "decisive_error": "The model reduces the notes correctly (raw Elev BM K110 = 186.304 m) but the adjustment needs the published elevation of BM 132, which is neither in the table nor the question; it then picks J by inventing a misclosure ('Match Option J (186.330) with a logical adjustment of +26mm'). The gold 186.309 (+5 mm) cannot be derived from what is shown.",
+    "misread_fact": "",
+    "visual_info_required": "The BS/FS columns and the BM 130 elevation 188.567 (and a known BM 132 elevation, which the image does not give).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Music_105",
+    "root_cause": "perception",
+    "confidence": 0.85,
+    "decisive_error": "The model misreads violin bar 6 as 'Dotted quarter: D5 (4th line)', then an eighth rest, then F#5 and D5, and misreads the options ('Option A: Shows a Grand Staff', 'Option B: Shows a Treble Clef').",
+    "misread_fact": "Model: bar 6 = D5 dotted quarter, eighth rest, F#5, D5 high in the treble staff; A is a grand staff, B is in treble clef. Image: bar 6 lies below the staff on ledger lines - dotted quarter C4 slurred to an eighth B3 (no rest), then beamed eighths A3 and E4; A and B are in C clefs (alto/tenor) and C is in bass clef (C3-B2-A2-E3, the correct octave-lower version).",
+    "visual_info_required": "The exact pitches of bar 6 of the violin (ledger-line notes below the treble staff) and the clefs and pitches of excerpts A, B and C.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Sociology_229",
+    "root_cause": "ambiguous",
+    "confidence": 0.65,
+    "decisive_error": "The model transcribes the image definition correctly (collective behaviour is 'unplanned, non-institutionalized, and non-normative') and rejects J as 'Highly normative, institutionalized, follows strict rules'. The gold answer (reciting the pledge in a classroom) contradicts the definition shown in the image, so no model error can be pinned down.",
+    "misread_fact": "",
+    "visual_info_required": "The title 'Collective Behaviors' and its definition text (unstructured, unplanned, non-institutionalized, non-normative) with the Black Friday example.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Art_67",
+    "root_cause": "knowledge",
+    "confidence": 0.85,
+    "decisive_error": "The image is read correctly (white bird, green robe) but the model misremembers the Tate version: 'Tate Version: Beatrice wears a black robe ... The bird is a white gull', so it picks robe colour. In the Tate picture the robe is also green and the bird is red, so bird colour is the difference.",
+    "misread_fact": "",
+    "visual_info_required": "That the bird in the Birmingham version is white (and the robe green), to compare with the red dove of the Tate version.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Diagnostics_and_Laboratory_Medicine_116",
+    "root_cause": "perception",
+    "confidence": 0.6,
+    "decisive_error": "The model's first observation is 'a large, distinct structure on the left side that looks like an organism ... resembling a parasitic worm (helminth) ... The cuticle is visible as a clear halo', which makes the whole lesion a parasite-driven inflammatory reaction.",
+    "misread_fact": "Model: a helminth with cuticle embedded in the tissue. Image: a polypoid lesion covered by epithelium containing rounded cystic spaces filled with pink laminated keratin-like material and nests/strands of proliferating epithelium with a secondary cellular stroma; there is no organism.",
+    "visual_info_required": "That the lesion is a polypoid overgrowth of epithelium with keratin-filled cysts and epithelial nests (a proliferative lesion), the cellular infiltrate being secondary.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Architecture_and_Engineering_473",
+    "root_cause": "ambiguous",
+    "confidence": 0.55,
+    "decisive_error": "The stated data are inconsistent: with AB = 16.5 km, AC = 25.0 km and angle C near 71.5° no triangle exists, and the gold value is reproduced only by using 16.5 km for AC and 25.0 km for BC (ACB = 71°32'54\" + beta - alpha with those lengths gives about 71°27'47\"). The model set up angle ASC = 58°43'45\" correctly, could not complete the satellite-station reduction and guessed: 'the value closest to the observed angle with a plausible small correction is Option A'.",
+    "misread_fact": "",
+    "visual_info_required": "The figure geometry: S lies outside triangle ABC near C with lines AS and CB crossing, which fixes the signs of the corrections (ACB = theta + beta - alpha).",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Mechanical_Engineering_55",
+    "root_cause": "knowledge",
+    "confidence": 0.55,
+    "decisive_error": "Loading and M_max = 42.19 kN·m and S_req ~ 301 cm^3 (plus self-weight) are right, but Table F-1(b) is not provided and the model invents section moduli: 'W360*28 ... Typical S_x ... is approximately 370-380 cm^3. This is sufficient', so it picks C instead of the tabulated lightest adequate section W360x39.",
+    "misread_fact": "",
+    "visual_info_required": "That q acts only on the middle third (L/3 = 1.5 m) of the simply supported span.",
+    "secondary_cause": "ambiguous",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Music_251",
+    "root_cause": "knowledge",
+    "confidence": 0.6,
+    "decisive_error": "The model does not recognise the bracketed '4' as a quadruplet: 'a brace with the number 4 usually indicates a beat group ... This signifies a measure in 4/4 time'. It therefore treats image 1 as mere context and answers with the generic fact that a dotted half note substitutes for three quarter notes, instead of four-in-the-time-of-three quarter notes.",
+    "misread_fact": "",
+    "visual_info_required": "Image 1 is four quarter notes under a bracket marked 4 (a quadruplet), and the option images are three quarter notes, three beamed eighths, a dotted quarter and a dotted half.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  }
+]

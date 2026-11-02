@@ -1,0 +1,145 @@
+[
+ {
+  "id": "test_Psychology_293",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "Danny's only entry reads \"I feel like I'm getting this now... I'll have this DOWN. I will be the master of construction paper and glue!\", which is a statement about mastering the skill and contains nothing about grades, others or rewards.",
+  "reason": "Under Myers-style intro-psych usage, achievement motivation is defined as a desire for mastery of skills, so D can be defended. But the added option 'Mastery motivation' (mastery-goal orientation, Harter/Morgan) names exactly what Danny says and fits at least as well, and 'Competence motivation' is close too. The labelled D is therefore not uniquely correct, and the model read the text correctly.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Clinical_Medicine_172",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.75,
+  "what_the_image_shows": "A transverse heart section with a massively thickened, concentrically hypertrophied left ventricular wall and a small, non-dilated LV cavity; the thin-walled RV is on the right.",
+  "reason": "The model's \"dilated left ventricle\" is not defensible, since the cavity is small and the wall very thick. The model itself says hypertension goes with LV hypertrophy rather than dilation, so with a correct reading it would plausibly have chosen C over F.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Art_130",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "A small close-up of a Botticelli Madonna in a red veil embracing a curly-haired Christ Child with a rose on his body, with smooth modelling and almost no background.",
+  "reason": "The model makes no concrete false visual claim: it does not say there is a grotto, an angel or kneeling figures. 'Soft, hazy effect' is a debatable style judgement on a small, softly rendered thumbnail. Its error is attributing a Renaissance Madonna-and-Child to the wrong artist and painting, which is art-historical recognition (knowledge); even with the content described correctly, it would still need style knowledge to separate Botticelli from Leonardo or Raphael.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Physics_16",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "what_the_image_shows": "Bulbs 1 and 2 in series form one branch, with bulb 3 alone in the parallel branch, across a single cell.",
+  "reason": "In this circuit A (1 and 2 equally bright), E (3 brightest) and I (V2 = V1) are all true. The question asks for two answers, yet the label is the single letter E, and the scored model letter A is itself a true statement, so the item and label are defective. The model also made a genuine reasoning error (choosing D, V3 = V2), which is secondary.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Electronics_72",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.75,
+  "what_the_image_shows": "Three cascaded 2-input gates, each with a clear output inversion bubble (NAND): X=(AB)', Y=(XC)', F=(YD)'. This gives F = D' + A'C + B'C, which is option D.",
+  "reason": "The model reads the gates as AND, AND and a 'NOT gate with input D', so its expression has no D term and no NAND inversions; the bubbles are plainly visible in the screenshot. Its De Morgan step and option-matching are also sloppy, but the circuit misread comes first and alone makes the gold unreachable.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Mechanical_Engineering_12",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.5,
+  "what_the_image_shows": "The given views are a circle with a tangent rounded plate and a square with one vertical line. All four candidates are L-shapes with the same dash-dot centerline and differ only in the small junction lines; c) has no line at the tangent junction.",
+  "reason": "The model's sole discriminator, that its chosen option 'also shows the circle from the top view as a dashed line', is fabricated: every candidate has the same centerline. It also describes the given view as a rectangle with a smaller rectangle inside, and it describes A, B and C identically, so it never saw the real junction-line differences. Reaching c) would additionally require the tangent-line convention, hence the low confidence.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Biology_1",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "what_the_image_shows": "Label 170 points to the upper-left muscle mass lateral to the fibula, between the septa running from the fibula to the skin (the lateral compartment). The large posterior mass (168) is at the bottom of the section.",
+  "reason": "The model places 170 in the posterior compartment, which the pointer position contradicts. Its own option analysis correctly puts peroneus longus in the lateral compartment, so locating the pointer correctly would plausibly have given D. Orientation knowledge is a contributing factor.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Math_26",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.7,
+  "what_the_image_shows": "Inside the rectangle [0,a]x[0,b], the lens between the concave-down g (upper) and concave-up f (lower) is white. The shading fills the part below f and the part between g and y=b, giving the integral of (b - g + f).",
+  "reason": "The model treats the shaded region as the area between the curves, but that lens is exactly the unshaded part. That misread alone makes the answer wrong (it would give J). The mismatch to B is a secondary option-matching slip; with the shading read correctly, b - g + f maps directly to D.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Marketing_14",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.92,
+  "what_the_image_shows": "An 8-sector wheel with exactly one yellow sector (left, below horizontal), four red, two blue and one green.",
+  "reason": "The model says \"there are 2 sections that are yellow\". There is one, and with one its own method gives 1/8 = 0.125, which is A.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Art_208",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "Cope's 'Othello relating his adventures': a turbaned, bearded Moor in armour with a sword, seen from behind, talks to an old man in red robes (Brabantio) and a listening young woman (Desdemona) in a palatial Venetian interior.",
+  "reason": "What the model says about the image is generic but true: a formal noble chamber, several characters, period dress and a serious conversation. It never claims there is no soldier or Moor; it rejects Othello on a wrong belief that the play has only military settings. The failure is not recognising the painting or the iconography of the Moorish figure (knowledge), not a stated false visual fact.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Physics_161",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.65,
+  "what_the_image_shows": "In diagram A every arrow points inward toward the +10 uC sphere and the lines continue outside the shell. Diagram C (option D) has outward arrows both inside and outside the shell.",
+  "reason": "The model picks A because it 'shows field lines radiating from the inner sphere and ending on the outer sphere', which A does not show: A's arrows point inward and its lines run past the shell. The model's own physics (+10 uC on the outer surface, field radiating outward) matches diagram C, so a correct reading plausibly gives D. There is some risk it would have preferred B instead.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Finance_6",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "what_the_image_shows": "The table row for investment B reads $15,900 and 15 years, exactly as the model transcribed it.",
+  "reason": "There is no misread: the setup (15900/5000)^(1/15) - 1 is right, but 3.18^(1/15) is about 1.080 (8%), not 1.024. Mapping 2.4% to 12% is a secondary reasoning slip.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Public_Health_295",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.8,
+  "what_the_image_shows": "In the not-overweight stratum the No row reads cases 23(47.9) and controls 224(63.3); 48 and 354 are the Total row.",
+  "reason": "The model labels 48 and 354 as the no-alcohol cases and controls, taking them from the Total row. With the correct cells, its own formula (25/130)/(23/224) = 1.873 gives F. Choosing 1.842 as 'closest' to 1.419 is a secondary slip.",
+  "gold_defensible": true
+ }
+]

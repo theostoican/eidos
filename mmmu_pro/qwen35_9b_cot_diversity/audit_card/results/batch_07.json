@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Mechanical_Engineering_209",
+  "root_cause": "reasoning",
+  "confidence": 0.55,
+  "decisive_error": "After (eventually) reconstructing the object correctly as a cylinder with a front-to-back slot in the top, the model concludes the left view is a full-width rectangle: 'Left View: Cylinder Side with Slot lines. Option (b) fits best'. It never works out that the two remaining prongs are circular segments whose depth (chord at the slot wall) is narrower than the cylinder diameter, so the upper part must step inward as in (c).",
+  "misread_fact": "",
+  "visual_info_required": "Front view is a U-notched rectangle and top view is a circle with two vertical chord lines (slot through a cylinder); the four candidate left views differ in whether the upper part is narrower and where lines are dashed.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_201",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "The model asserts 'The cell body is roughly triangular. There is a prominent dendrite extending upwards (apical dendrite)' and uses this to pick pyramidal neuron over motor neuron.",
+  "misread_fact": "Model: triangular soma with one prominent apical dendrite plus basal dendrites. Image: a star/polygon-shaped soma with five roughly equal short dendritic tufts radiating all round and one long axon ending in terminals - the generic multipolar motor-neuron schematic, with no dominant apical dendrite.",
+  "visual_info_required": "The soma shape and dendrite arrangement (stellate multipolar body with several equal dendrites and a single long axon).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_History_220",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model shifts from the 'objects' the question asks about to the setting: 'The existence of a \"home\" is the primary evidence here against a nomadic lifestyle', dismissing E with '\"trade\" isn't directly shown' although it had correctly listed the baskets, hide frame and tools as technology.",
+  "misread_fact": "",
+  "visual_info_required": "That the room contains manufactured objects (woven baskets, hide stretched on a wooden frame, tools/containers), i.e. technological items rather than just a dwelling.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_283",
+  "root_cause": "ambiguous",
+  "confidence": 0.85,
+  "decisive_error": "The model correctly identifies an occlusive thrombus in a pulmonary artery and then has to choose between two near-synonymous options, 'Thromboembolism' (gold) and 'Pulmonary embolism'; it picks the more specific one ('Specificity wins').",
+  "misread_fact": "",
+  "visual_info_required": "A pulmonary artery branch in lung tissue whose lumen is filled by a layered red thrombus.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_2",
+  "root_cause": "reasoning",
+  "confidence": 0.65,
+  "decisive_error": "The model recognises the abscess and even that S. aureus is the etiology, but decides the stem is mis-worded: 'the word \"etiology\" is likely a mistake for \"diagnosis\"', and so answers with the lesion type (Brain abscess) instead of the causative organism asked for.",
+  "misread_fact": "",
+  "visual_info_required": "Low-power section of brain with a central necrotic/purulent cavity surrounded by an inflammatory capsule, i.e. a pyogenic abscess.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_282",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "The model applies the wrong agronomic rule: 'in multiple-choice questions about agriculture and humidity/dispersion, Fungi is the standard answer', whereas the convention being tested is that working among wet, slightly wounded plants spreads bacteria (via water films and wounds).",
+  "misread_fact": "",
+  "visual_info_required": "Essentially nothing decisive; the photo just shows beet/chard plants being hoed in moist soil, the answer rests on the text.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Accounting_20",
+  "root_cause": "ambiguous",
+  "confidence": 0.9,
+  "decisive_error": "The image (a two-portfolio beta table) does not contain the stock's factor betas or factor risk premiums needed for the labelled answer; the model correctly solves RP1=10%, RP2=5% from the table and then has to guess betas ('The missing information likely specified betas of roughly 1.0 and 0.5').",
+  "misread_fact": "",
+  "visual_info_required": "The stock's factor betas and factor risk premiums, which the supplied image does not show (it shows portfolios A and B with betas 1.5/2.0 and 2.2/-0.2 and returns 31%/27%).",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Pharmacy_21",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "The structure is correctly identified as cisplatin, but the model believes 'metallating agent' is a wrong description ('the drug itself is classified functionally as an alkylating agent analog') and accepts that A-T pairing is disrupted, whereas cisplatin is a metallating agent that binds guanine N7 and the A-T statement is the untrue one.",
+  "misread_fact": "",
+  "visual_info_required": "Square-planar Pt with two cis Cl and two NH3 ligands, i.e. cisplatin.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_72",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "The model locates the highlighted brown structure wrongly: 'The brown structure is clearly in the pathway from the LA to the LV. It has two distinct leaflets.'",
+  "misread_fact": "Model: brown-coloured leaflets lie between left atrium and left ventricle (mitral valve). Image: the brown cusps sit at the base of the opened pulmonary trunk, at the top of the right-ventricular outflow tract, i.e. the pulmonary semilunar valve; the mitral valve (with chordae) is the uncoloured structure lower right.",
+  "visual_info_required": "Where the brown-highlighted cusps are: at the root of the pulmonary trunk above the right ventricle.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_24",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "The model misreads the notes of chord C: 'The treble voices contain notes A and C ... The notes F-A-C form an F Major triad', giving V in root position.",
+  "misread_fact": "Model: bass F with A and C above (F major). Image: at bracket C (bar 3, beat 2) the notes are F in the bass, D in the tenor, and F and B-flat in the treble - a B-flat major triad over F (Ic, cadential 6/4); the F-A-C chord is the following beat.",
+  "visual_info_required": "The four notes sounding under bracket C (F, D, F, B-flat) in the key of B-flat major.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_231",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "The model reads step B correctly (sulfonyl chloride + N-methylpiperazine gives the sulfonamide) and labels it mechanistically as 'a classic nucleophilic substitution', whereas the key calls it 'Coupling'; both labels describe the same correctly-perceived transformation.",
+  "misread_fact": "",
+  "visual_info_required": "Step B converts the aryl-SO2Cl into an aryl-SO2-N(piperazine) sulfonamide using N-methylpiperazine/NaOH.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Biology_196",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model sees the purple/magenta margins on the deficient maize leaf and applies the standard textbook rule that purpling indicates phosphorus deficiency; the key says potassium, which contradicts the usual attribution (this textbook figure is the phosphate-deficient leaf).",
+  "misread_fact": "",
+  "visual_info_required": "A healthy green maize leaf versus a deficient leaf with reddish-purple margins.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Sociology_140",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "The model reads the title 'Gender Socialization' correctly but rejects the only gender-specific option ('D is a specific observation about gender socialization, not the definition of the process itself') and picks the general definition of socialization (J).",
+  "misread_fact": "",
+  "visual_info_required": "The infographic's title 'Gender Socialization' and its male/female figures with agents of socialization.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Math_12",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "With the constraints as printed (r2 = 3d2), the model's DP shows d2 cancels ('any d2 is optimal') and it tie-breaks to d2*=S2 (H) instead of d2*=0 (J); the garbled problem statement does not single out the keyed option.",
+  "misread_fact": "",
+  "visual_info_required": "Only the serial three-stage structure (stage 3 -> 2 -> 1 with S, d, r arrows); the answer depends on the text formulas.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Psychology_223",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model reads the graph correctly (accuracy falling from ~0.8 at 2 to ~0.15-0.35 for 5-9) and then must choose among near-synonymous options (Whorfian, Sapir-Whorf hypothesis, strong linguistic determinism); it picks 'Strong linguistic determinism' while the key is 'Whorfian'.",
+  "misread_fact": "",
+  "visual_info_required": "Proportion correct declines steeply as target number increases beyond about 4.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Math_2",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "The model miscounts the rooms in both plans: 'Figure (a): The layout appears to have 5 rooms ... K_{2,3}' and 'Figure (b) ... 4 distinct rooms ... cycle graph C_4', giving edge covers 3 and 2.",
+  "misread_fact": "Model: (a) 5 rooms, (b) 4 rooms. Image: (a) has 4 rooms (large top room, middle-left, bottom-left, right room) joined by 5 doorways, needing 2 attendants; (b) has 5 rooms (top-left, top-right, a full-width middle room, bottom-left, bottom-right) joined by 6 doorways, needing 3.",
+  "visual_info_required": "The number of rooms in each plan and which doorways connect which rooms.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ }
+]

@@ -38,6 +38,23 @@ PROMPT_STANDARD = (
     "options. Think step by step before answering."
 )
 
+# --setting vision: the OFFICIAL vision-setting prompt (prompts.yaml -> cot.vision, verbatim). In the official infer
+# code the whole prompt is this string and the only image is the screenshot (vision_mmmu_doc_to_visual -> [doc["image"]]),
+# which renders the question and all options; text first, then the image, as for the standard setting.
+PROMPT_VISION = (
+    "Write out the multiple-choice question in the image and then solve it. The last line of your response should be "
+    "of the following format: 'Answer: $LETTER' (without quotes) where LETTER is one of options. Think step by step "
+    "before answering."
+)
+
+def build_content_vision(image):
+    """the screenshot composited onto white, as the HF processor's convert_to_rgb does for the official pipeline"""
+    if image.mode in ("RGBA", "LA", "P"):
+        from PIL import Image
+        rgba = image.convert("RGBA"); bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+        image = Image.alpha_composite(bg, rgba).convert("RGB")
+    return [{"type": "text", "text": PROMPT_VISION}, {"type": "image_url", "image_url": {"url": b64_image(image)}}]
+
 IMG_MARK = re.compile(r"<image\s+(\d+)>")
 
 def parse_options(options):
@@ -71,6 +88,9 @@ def collect_images(row):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--model", default="Qwen/Qwen3.5-9B")
+    ap.add_argument("--setting", default="standard", choices=["standard", "vision"],
+                    help="MMMU-Pro config: standard (10 options) with the cot.standard prompt, or vision (one "
+                         "screenshot of question + options) with the cot.vision prompt")
     ap.add_argument("--sample-frac", type=float, default=0.05)
     ap.add_argument("--sample-seed", type=int, default=20260706)
     # NESTED SAMPLING. A plain sample() at a larger --sample-frac is NOT a superset of the
@@ -164,8 +184,9 @@ def main():
 
     MAX_IMAGES = 8          # must match limit_mm_per_prompt passed to LLM() below
 
-    print("[load] MMMU/MMMU_Pro standard (10 options) test ...", flush=True)
-    ds = load_dataset("MMMU/MMMU_Pro", "standard (10 options)", split="test")
+    config = "vision" if args.setting == "vision" else "standard (10 options)"
+    print(f"[load] MMMU/MMMU_Pro {config} test ...", flush=True)
+    ds = load_dataset("MMMU/MMMU_Pro", config, split="test")
     N = len(ds)
     k = max(1, round(args.sample_frac * N))
     if args.nest_from:
@@ -210,8 +231,10 @@ def main():
     for i in sel:
         row = ds[i]
         opts = load_options(row)
-        images = collect_images(row)
-        content = build_content(row["question"], opts, images)
+        if args.setting == "vision":
+            images = {1: row["image"]}; content = build_content_vision(row["image"])
+        else:
+            images = collect_images(row); content = build_content(row["question"], opts, images)
         n_img = sum(1 for c in content if c.get("type") == "image_url")
         if n_img > MAX_IMAGES:
             over_limit.append((row["id"], n_img))
@@ -268,6 +291,8 @@ def main():
         "max_model_len": args.max_model_len, "kv_cache_dtype": args.kv_cache_dtype,
         "model": args.model, "dtype": "bfloat16",
     }
+    if args.setting != "standard":                  # kept out for standard so existing files still resume
+        sampling_cfg["setting"] = args.setting
     cfg_tag = ("qwen-recommended" if (args.top_k == 20 and args.presence_penalty == 1.5)
                else "neutral" if (args.top_k == -1 and args.presence_penalty == 0.0)
                else "custom")
@@ -351,7 +376,7 @@ def main():
                     gen_tok += ntok
                     n_trunc += comp.finish_reason != "stop"
                     f.write(json.dumps({
-                        "id": qi["id"], "subject": qi["subject"], "top_p": p, "temperature": T,
+                        "id": qi["id"], "setting": args.setting, "subject": qi["subject"], "top_p": p, "temperature": T,
                         "sample_idx": s_idx, "gold": qi["gold"], "n_options": qi["n_options"],
                         "out_tokens": ntok, "finish_reason": comp.finish_reason,
                         "sampling_cfg": sampling_cfg, "cfg_profile": cfg_tag,

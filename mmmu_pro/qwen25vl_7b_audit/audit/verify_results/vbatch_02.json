@@ -1,0 +1,145 @@
+[
+ {
+  "id": "test_Agriculture_262",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "what_the_image_shows": "Leaf A's lower leaflet is a large dark brown, wilted, water-soaked necrotic patch (the classic late-blight lesion). B shows interveinal chlorosis, C is a small shriveled brown leaf with no rings, D has tan marginal lesions and E has a brown necrotic tip.",
+  "reason": "The model says 'Leaf A: Appears healthy', which the screenshot visibly contradicts. It also invents concentric rings on C and calls E healthy. The model eliminated the gold leaf on a false visual fact, and its own first criterion ('dark brown to black lesions') fits A best, so a correct reading plausibly leads to 'A'. Confidence is moderate because its loose symptom list and its C-and-D -> 'C and E' option mismatch could still have derailed it.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Physics_401",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "A meniscus lens whose two surfaces both bulge to the right. It is thick in the middle and comes to points at the edges, so it is a converging (positive) meniscus.",
+  "reason": "A converging lens can form real, inverted images that are smaller, larger or the same size, and also virtual, upright, enlarged images. So A, B, C, D, E and H are all 'possible', and nothing singles out B. If the lens were read as diverging, B would be impossible and the gold would fail outright. The model's pick A is physically valid.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_104",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "s is the vertical rise of collar B above the horizontal line through O, and d is the fixed horizontal distance from O to the cylinder line, so tan(theta) = s/d.",
+  "reason": "The model does misread s as the distance from O and the horizontal O-B distance as s cos(theta), when the figure labels it d. But the wrong answer does not depend on that misread: its method (v = r*omega with r approx s, giving omega = v/s) is invalid, and it then claims v/s 'matches the form of option (G)', which it does not. Reading s and d correctly would not rescue that chain, so reasoning stands, with perception secondary.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Sociology_15",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "what_the_image_shows": "An infographic titled 'Minority Groups' whose header defines a minority as a group 'who lack the collective numbers to sufficiently be protected from discrimination from society's dominant groups', with overview text and three examples.",
+  "reason": "The model's paraphrase of the infographic is accurate; it only attributes the header sentence to the 'Overview' box, which is immaterial. Its error is taking 'numerical minority' as the defining feature. Standard sociology defines a minority by subordinate status, or lack of power, not by size, so this is a knowledge error and not a misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Physics_406",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.9,
+  "what_the_image_shows": "A block on a spring at x = 0, with tick marks at x = -A, 0 and A. This is a standard horizontal simple harmonic oscillator.",
+  "reason": "For SHM, B, E, F, H and J are all true. No textbook convention makes H ('displacement maximum at x = A') uniquely correct over F ('velocity maximum at x = 0'), which is the model's choice and is also a true statement. The single-answer label cannot be defended.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Agriculture_174",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "what_the_image_shows": "A close-up of an Allium leaf covered in orange rust pustules, a fungal (biotic) disease. The question text asks only for a 'shared characteristic of garlic, onions, and leeks'.",
+  "reason": "Read literally, Edible, Aromatic and Biotic are all true of garlic, onions and leeks. 'Biotic' is only singled out if the question is reread as being about the rust disease they share, which the text never says. Even under that reading, 'Fungi' would compete with 'Biotic'. The gold is not uniquely defensible.",
+  "gold_defensible": false
+ },
+ {
+  "id": "validation_Manage_24",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "what_the_image_shows": "Of the 15 plotted diamonds, only the one at about (11, 11) sits on the dashed y = x line. The others lie above it or off it; the nearest, at about (15.2, 15.7), is visibly above the line.",
+  "reason": "The model correctly picks out the dashed y = x line, then states 'there are 6 points that lie exactly on the line y = x', which the figure contradicts. The task is purely a count, so with that count read correctly it would answer 1, the gold. Perception is decisive.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Marketing_150",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "Table rows: 1-33 = 21, 5, 0, 0; 34-66 = 6, 18, 7, 4; 66-99 = 6, 12, 22, 5. The <=210 column totals 33, row 1-33 totals 26, and the union is 26 + 33 - 21 = 38.",
+  "reason": "The model does misread the screenshot: row labels become '1-53', '54-66' and '67-99', and it reads the 66-99 <=210 cell as 8 instead of 6, which produces 35 rather than 33. But even with that cell read correctly its method still fails: it counts only the 21 cell for 'shirt 1-33' and never forms the union, giving 33/106. The misread changes which wrong option it picks but is not why it misses the gold, so reasoning stands, with perception secondary.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Manage_2",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "what_the_image_shows": "A hand-drawn balanced-scorecard diagram: Vision and Strategy at the centre, linked to Financial, Customer, Internal Business Processes and Learning & Growth boxes, each with objectives/measures/targets/initiatives columns. It lists no KPI categories.",
+  "reason": "The question asks which listed function is 'not included' among KPIs for the four BSC perspectives. Neither the image nor standard BSC convention gives such a list. Technology/IT KPIs are as standard as project-management KPIs, so 'technology' cannot be shown to be uniquely excluded. The label depends on an unseen source list.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Electronics_171",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "A 10∠0° V source drives, through a 25 Ω series resistor, a node with four elements in parallel to ground: 700 Ω, 100 pF, a 0.2 A∠90° current source and 1 kΩ. Solving it gives Vo ≈ 10.5∠25.9° V, which is the gold J.",
+  "reason": "Points (a) and (b) hold: the model reads the current source as a '0.2 mH' inductor and drops the 1 kΩ resistor. Point (c) fails. The model adds reactances as real resistances, gets X_C wrong (200 Ω, should be 2000 Ω), takes the phase as atan(X_L/R1), and then picks B ('closest match') although B matches none of its computed values (1.32 V, 8.5 V, 88.9°). The answer does not follow from the misread, and a correct circuit reading would not plausibly lead this chain to J.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_140",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "A whole-globe H&E section with a large, dark, densely cellular dome-shaped mass at the posterior pole beside the optic nerve, a detached retina, pink proteinaceous subretinal material, and the lens on the right. This looks like a choroidal (uveal) tumour, not an RPE lesion.",
+  "reason": "The model's visual statements are vague ('a disruption or alteration in the normal structure of the RPE'). It makes no checkable misread that the answer hinges on. The wrong answer comes from not knowing that a dome-shaped posterior-pole mass of this kind arises from uveal melanocytes (or the retina), not from the RPE. That is domain knowledge, so the knowledge call stands.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Clinical_Medicine_278",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.9,
+  "what_the_image_shows": "A lung granuloma: whorled epithelioid histiocytes with Langhans-type multinucleated giant cells (top centre and bottom centre) and a lymphocytic rim, with no neutrophil-filled alveoli.",
+  "reason": "Chronic fever, night sweats, weight loss, hemoptysis and upper-lobe reticulonodular infiltrates, together with granulomatous histology, is the textbook picture of Mycobacterium tuberculosis (E), the model's answer. Streptococcus pneumoniae causes acute neutrophilic lobar pneumonia, not granulomas. No reading supports the label F, so it is defective.",
+  "gold_defensible": false
+ },
+ {
+  "id": "test_Art_Theory_249",
+  "review_type": "ambiguous",
+  "verdict": "refuted",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "Hagia Sophia: an interior view of the central dome resting on pendentives between four great arches, and a plan showing four massive black piers at the corners of the domed nave square. There are no squinches.",
+  "reason": "The labelled option 'penthouses on piers' is an evident corruption of 'pendentives on piers', the standard textbook answer, and it is the only option naming the piers. So the gold is defensible. The model's 'squinches' is wrong under any reading: Hagia Sophia is the canonical pendentive building, and calling its arches 'squinches' is a domain-knowledge error. The first pass's primary cause (knowledge) stands; only its gold_questionable/ambiguity flag is refuted.",
+  "gold_defensible": true
+ }
+]

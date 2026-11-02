@@ -1,0 +1,178 @@
+[
+  {
+    "id": "test_Diagnostics_and_Laboratory_Medicine_140",
+    "root_cause": "knowledge",
+    "perception_kind": "",
+    "confidence": 0.5,
+    "decisive_error": "The model sees an abnormality but attributes it to the RPE: \"there seems to be a disruption or alteration in the normal structure of the RPE, suggesting ... neoplastic transformation.\" The large dome-shaped intraocular mass at the posterior pole with overlying retinal detachment is a uveal/choroidal (or retinal) tumour, not an RPE neoplasm. The model lacks the pathology knowledge to tell these apart and so maps the lesion to the wrong tissue of origin.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the large dark dome-shaped mass arising beneath the detached retina at the posterior globe as a choroidal/intraocular tumour, not a lesion of the RPE monolayer.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Electronics_137",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.8,
+    "decisive_error": "The model's first nodal equation is \"V1/600 + (V1 - V2)/3100 = 3 + j4\". It reads the 60 Ohm resistor as 600 and the -j30 Ohm capacitor as a real 3100. It also treats the other reactances (j30, j20, -j20) as real resistances (3300, 1200, 600) and places the 3+j4 A source at node 1. Every later equation inherits these wrong element values. The response was cut off afterwards, but the error comes first.",
+    "misread_fact": "Model: elements of 600, 3100, 3300 and 1200 Ohm (all real), with the source at node 1. Screenshot: 60 Ohm, j20 Ohm, -j30 Ohm, j30 Ohm, -j20 Ohm and 60 Ohm, plus a 60 Ohm resistor across the top from V1 to V3, and the 3+j4 A source feeding node V2.",
+    "visual_info_required": "Read each element's impedance (60, j20, -j30, j30, -j20, 60 Ohm and the 60 Ohm top branch), the circuit topology, and that the 3+j4 A source drives node V2.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Math_393",
+    "root_cause": "ambiguous",
+    "perception_kind": "",
+    "confidence": 0.85,
+    "decisive_error": "The model picks E, \"angle AEC congruent to angle BED\". In the figure these are vertical angles at E (ray EA is opposite ED and ray EC is opposite EB), so E must also be true, alongside the labelled C (triangle AEC similar to triangle BED by AA). The item has two correct options. The model's own justification for E (\"Inscribed Angle Theorem\") is wrong, but its answer is valid.",
+    "misread_fact": "",
+    "visual_info_required": "See that chords AD and BC cross at E so that angles AEC and BED are vertical angles, and that angles CAD/CBD and ACB/ADB subtend the same arcs.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": true
+  },
+  {
+    "id": "validation_Art_Theory_8",
+    "root_cause": "ambiguous",
+    "perception_kind": "",
+    "confidence": 0.6,
+    "decisive_error": "The model asserts that \"The figures appear to have a sense of hierarchy, with some figures appearing larger and more prominent\". This confuses size from perspective and placement with hierarchical scale, which is the labelled answer. However, the augmented option list contains other options that are also not exhibited by Gericault's Raft of the Medusa. The model's chosen F (\"use of vibrant colors\") fits the painting's muted brown palette, which it describes accurately, and B (everyday life) is also absent. So the item has no unique answer.",
+    "misread_fact": "",
+    "visual_info_required": "Identify the Raft of the Medusa and judge which listed features (hierarchical scale, colour palette, chiaroscuro, everyday life, etc.) are absent.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Psychology_293",
+    "root_cause": "ambiguous",
+    "perception_kind": "",
+    "confidence": 0.55,
+    "decisive_error": "The model reads Danny's quote correctly (\"I will be the master of construction paper and glue!\") and concludes \"This aligns most closely with mastery motivation.\" The added distractor \"Mastery motivation\" is a near-synonym of, and a subtype of, the labelled \"Achievement motivation\". It fits Danny's literal words at least as well, so the item does not have a single defensible answer.",
+    "misread_fact": "",
+    "visual_info_required": "Read Danny's 12:12 quotation in the observation table.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Computer_Science_226",
+    "root_cause": "knowledge",
+    "perception_kind": "",
+    "confidence": 0.55,
+    "decisive_error": "The model calls the (min,max) pairs on the relationship lines \"cardinality ratios (e.g., 1:1, 0:N, N:1, etc.)\". It does not recognise them as the (min,max) notation for structural constraints, and then picks the generic \"Relationship sets\" (F) rather than E.",
+    "misread_fact": "",
+    "visual_info_required": "Notice that each relationship participation is annotated with (min,max) pairs such as (1,1), (0,N), (0,1) and (5,N), which is the structural-constraint notation.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Art_Theory_17",
+    "root_cause": "knowledge",
+    "perception_kind": "",
+    "confidence": 0.75,
+    "decisive_error": "The model describes the modernist features adequately but does not identify the building as Le Corbusier's Villa Savoye (pilotis, ribbon windows, roof garden). It dismisses D: \"This is a famous quote by Le Corbusier but is not directly supported by the image.\" It then chooses \"Less is more\", which is Mies van der Rohe's dictum.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the white box raised on pilotis with a ribbon window and curved rooftop screens as Villa Savoye by Le Corbusier.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Design_168",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.55,
+    "decisive_error": "The model states \"Princess Seam: This seam is used to create a fitted look and is not visible on the dress\" and \"Flat-Fell Seam ... is visible on the dress.\" The bodice clearly shows curved vertical seams running from the armholes over the bust to the waist, which are princess seams. No flat-fell topstitching is visible.",
+    "misread_fact": "Model: no princess seam is visible, but a flat-fell seam is. Screenshot: curved princess seams run from the armhole over the bust down the bodice of the lace dress, with no visible flat-fell topstitching.",
+    "visual_info_required": "See the curved seam lines running from each armhole over the bust to the waist on the bodice.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "validation_Psychology_6",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.55,
+    "decisive_error": "Option D maps to curve A. For it, the model says: \"The curve shows a series of sharp increases followed by plateaus, similar to Option C, suggesting a fixed ratio schedule.\" Curve A is a single steep, steady straight line with irregularly spaced reinforcement dashes, which is the typical variable-ratio record. The model therefore rejects the correct curve and picks option B (curve C) for \"variability in spacing\", although curve C's dashes are evenly spaced.",
+    "misread_fact": "Model: option D's curve (A) shows sharp increases followed by plateaus, like the fixed-ratio staircase. Screenshot: curve A is the steepest, steady straight line with no pauses, and its dashes are irregularly spaced. The model may also have described curve D instead of curve A, confusing the letter remapping.",
+    "visual_info_required": "See that curve A is the steepest, steady line with irregularly spaced reinforcements, and map curve A to option D.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Biology_267",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.4,
+    "decisive_error": "The model never locates the target of label 103. It concludes: \"Given the location and typical labeling in anatomical diagrams, the structure labeled as 103 is most likely the Aorta.\" In fact, the 103 leader line ends on a thin vessel in the upper posterior mediastinum beside the vertebral column, not on the large aortic arch or descending aorta.",
+    "misread_fact": "Model: 103 is the aorta. Screenshot: the 103 pointer ends on a slender longitudinal vessel near the vertebral bodies at the top of the posterior mediastinum, distinct from the thick arched aorta.",
+    "visual_info_required": "Follow the 103 leader line to the slender vessel beside the vertebral column in the superior posterior mediastinum.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Art_Theory_249",
+    "root_cause": "knowledge",
+    "perception_kind": "",
+    "confidence": 0.6,
+    "decisive_error": "The model states that the dome rests on \"a series of arches that extend outward from the walls. These arches are known as 'squinches'\". It does not recognise Hagia Sophia, whose dome rests on pendentives over four massive piers, and it misapplies the term squinch. The labelled option text \"penthouses on piers\" is a garbled \"pendentives on piers\", which makes the item partly defective.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise Hagia Sophia from the interior view and the plan with four large piers around the central nave, and know that its dome sits on pendentives on those piers.",
+    "secondary_cause": "ambiguous",
+    "gold_questionable": true
+  },
+  {
+    "id": "test_Psychology_213",
+    "root_cause": "reasoning",
+    "perception_kind": "",
+    "confidence": 0.7,
+    "decisive_error": "The question asks for the LEAST useful test. The model correctly notes that coloring \"involves fine motor skills and creativity, not necessarily recognition\". It then concludes \"Option (B) directly tests Angela's ability to recognize objects, which is likely impaired\" and answers B, i.e. it selects the MOST useful test.",
+    "misread_fact": "",
+    "visual_info_required": "Read the question's 'least useful' wording. The charts show Angela with poor face discrimination but intact tracing, consistent with ventral 'what' pathway damage.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Mechanical_Engineering_104",
+    "root_cause": "reasoning",
+    "perception_kind": "",
+    "confidence": 0.55,
+    "decisive_error": "The model uses an invalid kinematic method: \"v = r omega ... r = s cos(theta) approx s for small angles\", giving omega = v/s. It ignores the geometry tan(theta) = s/d, which gives omega = v d/(s^2+d^2). It then claims v/s \"matches the form of option (G)\", which it does not. It also misreads s as the distance from O and the horizontal O-B distance as s cos(theta), when the figure labels it d.",
+    "misread_fact": "",
+    "visual_info_required": "Read that s is B's vertical height above the horizontal through O and d is the fixed horizontal distance from O to the cylinder line, so tan(theta) = s/d.",
+    "secondary_cause": "perception",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Art_176",
+    "root_cause": "knowledge",
+    "perception_kind": "",
+    "confidence": 0.75,
+    "decisive_error": "The model correctly describes \"a serene landscape with figures in a boat and on the shore\" and \"period clothing\". It then attributes the work to Alfred Sisley because of its \"serene and somewhat pastoral nature\". The painting is Manet's 'Fishing' (La Peche), with a rainbow and a couple in 17th-century Rubens-style costume.",
+    "misread_fact": "",
+    "visual_info_required": "Recognise the river landscape with a rainbow, fishermen in a boat, a dog and a couple in 17th-century dress as Manet's 'Fishing'.",
+    "secondary_cause": "",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Agriculture_19",
+    "root_cause": "reasoning",
+    "perception_kind": "",
+    "confidence": 0.5,
+    "decisive_error": "The model never examines the pictured insect. It infers from the question's wording alone: \"Given the context of the question, the most logical choice would be one that aligns with the idea that the insect is beneficial in controlling pests.\" The pictured insect is a plant-feeding leaf-footed (coreid) bug, a crop pest, not a predator.",
+    "misread_fact": "",
+    "visual_info_required": "Identify the large dark bug on the stem as a leaf-footed/coreid sap-sucking bug, i.e. a crop pest, not a predatory insect.",
+    "secondary_cause": "knowledge",
+    "gold_questionable": false
+  },
+  {
+    "id": "test_Physics_161",
+    "root_cause": "perception",
+    "perception_kind": "figure",
+    "confidence": 0.7,
+    "decisive_error": "The model's physics is right (-10 uC induced on the inner surface, +10 uC on the outer surface, field radiating outward). However, it describes diagram A as \"Shows field lines radiating from the inner sphere and ending on the outer sphere\" and picks it. In diagram A, all arrows point inward toward the +10 uC sphere, both inside and outside the shell.",
+    "misread_fact": "Model: diagram A shows lines radiating outward from the inner sphere and ending on the shell. Screenshot: diagram A's arrows all point inward, and the lines continue outside the shell. Diagram C, which is option D, shows lines radiating outward both inside and outside the shell.",
+    "visual_info_required": "Read the arrow directions in each diagram and whether lines continue outside the shell, then map diagram C to option D.",
+    "secondary_cause": "reasoning",
+    "gold_questionable": false
+  }
+]

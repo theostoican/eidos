@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Design_95",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "Sees a Japanese ukiyo-e landscape print correctly, then asserts Japonisme did transmit a 'fascination with urban settings' ('A is linked') and picks 'emphasis on geometric shapes' as the exception because it 'is the hallmark of ... Cubism'; the expected art-history fact is that urban fascination was not what such prints contributed.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the image as a Japanese (Hokusai) landscape woodblock print with flat colour, cropping and everyday figures.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Music_53",
+  "root_cause": "perception",
+  "confidence": 0.75,
+  "decisive_error": "Misreads the staves from the start: 'Note 1: G4 (Second line)' in image 1 and, for image 2, 'Note 1: E4 (Bottom line)', note 2 'on the 3rd line (B) with a flat sign', note 3 'in the 3rd space (C) with a natural sign', so it judges the third note correct.",
+  "misread_fact": "Model: img1 note 1 = G4 on second line; img2 = E4, Bb4 (flat), C natural (3rd space, natural sign), E5. Image: img1 note 1 is G5 above the top line; img2 shows E5 (top space), A#4 (second space with a sharp), B4 on the middle line with no accidental, C#5 (third space). The third note should be B#, so it is wrong.",
+  "visual_info_required": "Exact pitches and accidentals of the four notes in both staves, especially the third note of the transposed bar (B without a sharp).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_103",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Treats the question as 'whose study is this' rather than which theory describes the perception process: 'The passage describes his famous cross-cultural study ... This aligns perfectly with Ekman's theory', dismissing Lazarus although subjects appraise a story/situation cognitively before labelling the emotion.",
+  "misread_fact": "",
+  "visual_info_required": "Tables show stories (situations) being matched to emotion photographs; little beyond the text is needed.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_518",
+  "root_cause": "reasoning",
+  "confidence": 0.55,
+  "decisive_error": "Reads the coordinates and geometry correctly (BC = 808 m, deflection angles ~48.8 and ~54.0 deg, shift 5/6 m) but cannot establish the tangent-length relation including the transition half-lengths; its trial equations give 838, 730, 980 and it finally guesses: 'Let's guess Option A: 686.4'.",
+  "misread_fact": "",
+  "visual_info_required": "Coordinates of A-D from the table and the reverse-curve layout (B, C as intersection points, deflection angles) from the sketch.",
+  "secondary_cause": "calculation",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Physics_16",
+  "root_cause": "ambiguous",
+  "confidence": 0.85,
+  "decisive_error": "No real error: the model reads the circuit correctly (1 and 2 in series, in parallel with 3) and correctly finds A, E and I all true; it answered 'A, E' for a 'select two' question whose key is the single letter E, and the first letter was scored.",
+  "misread_fact": "",
+  "visual_info_required": "Circuit topology: bulbs 1 and 2 in series on the top branch, bulb 3 alone on a parallel branch across the battery.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Materials_16",
+  "root_cause": "knowledge",
+  "confidence": 0.85,
+  "decisive_error": "Set-up is right (2P1 through the 6x6 in. segment, L = 120 in., delta = 0.08 in.) but it assumes 'A typical value for the modulus of elasticity of high-strength concrete is around 5000 ksi', giving 60 kip; the textbook value E = 4.20(10^3) ksi gives 50.4 kip.",
+  "misread_fact": "",
+  "visual_info_required": "Two P1 loads at A, segment AB length 10 ft with 6 in. x 6 in. section (a-a).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_21",
+  "root_cause": "knowledge",
+  "confidence": 0.45,
+  "decisive_error": "Correctly sees a backlit concert crowd with raised hands, then applies the heuristic 'Hands up = Motion = Sport mode' instead of the photographic convention that low-light, high-contrast concert scenes call for manual exposure control; note 'Pro' and 'Manual' are near-synonymous options.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the scene as a dark concert with bright stage lights and silhouetted crowd.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Art_117",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "Describes the visible scene adequately (rocky gorge, waterfall, red glow, tiny figure at the bottom) but maps it to the wrong work: 'This painting is \"Icarus\" (1807) by Henry Fuseli', then rationalises Rasselas; it is John Martin's 'Sadak in Search of the Waters of Oblivion' from The Tales of the Genii.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the painting (John Martin's Sadak: tiny figure climbing a rock ledge in a vast infernal landscape).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Sociology_5",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Describes the cartoon correctly but fails to resolve what concept the image stands for in the sentence: it considers and rejects 'meritocracy' ('the question probably isn't about meritocracy') and instead assumes 'Knowledge Economy ... or simply Skilled Workforce', leading to E rather than the pay-for-skill evidence I.",
+  "misread_fact": "",
+  "visual_info_required": "The cartoon satirises meritocracy (equal IQ, unequal resources, 'you're just not working hard enough'), so the blank is 'meritocracy'.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_93",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "Reads the cover ('CORPORATE CRIME') correctly and notes 'Both Fraud and Embezzlement fit', then picks Fraud as 'the most general and pervasive form'; both options are legitimate examples of corporate crime, so the key (Embezzlement) is not uniquely determinable.",
+  "misread_fact": "",
+  "visual_info_required": "Read the title 'Corporate Crime' on the book cover.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Art_12",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "Describes a dark, loosely painted feast scene around a long table reasonably, but attributes it to Munch with an invented title: 'The painting is indeed \"Wedding Feast at Aschehoug\" ... by Edvard Munch'; it is Cezanne's early 'The Feast (The Orgy)'.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the early Cezanne banquet painting from its composition and thick, turbulent brushwork.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Computer_Science_198",
+  "root_cause": "knowledge",
+  "confidence": 0.55,
+  "decisive_error": "Reads the diagram accurately (2->3 arrow unlabeled, no b-transition from 3) and even shows states 1 and 2 are equivalent, but applies a strict totality requirement: 'Decision: It is not a DFA' because of missing transitions, whereas the intended convention accepts a partial deterministic automaton as a DFA (hence DFA, not minimal).",
+  "misread_fact": "",
+  "visual_info_required": "Transitions: 1-a->2, 1-b->3, 2-a->2, 2->3 (unlabeled, implied b), 3-a->2; accepting states 1 and 2.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_55",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "Assumes differing lesion appearance implies different pathogens: 'two different types of pathological symptoms visible ... there are two different pathogens involved' (Net Blotch + Rust); the spots are abiotic/physiological leaf spotting with no pathogen. It also describes 'orange/yellow pustules' on the right leaf where there are only brown necrotic flecks with slight yellow halos.",
+  "misread_fact": "",
+  "visual_info_required": "Brown necrotic spots/blotches without fungal structures (no pustules, pycnidia or mycelium) on both leaves, consistent with physiological leaf spot.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Biology_23",
+  "root_cause": "perception",
+  "confidence": 0.75,
+  "decisive_error": "States 'Label 112 points to a pear-shaped sac hanging below a large organ. This is characteristic of the gallbladder' and takes 113 as stomach; in the drawing 112 points to the cut open end of the haustrated colon at the upper left (right side of body) continuous with the ascending colon below, and 113 is the duodenum.",
+  "misread_fact": "Model: 112 is a pear-shaped sac tucked under the liver; 113 is the stomach fundus. Image: 112 is the sectioned tubular end of the colon (hepatic flexure) sitting atop the sacculated ascending colon; 113 points to the C-shaped duodenum around the pancreatic head.",
+  "visual_info_required": "Leader line 112 ends on the cut end of the large bowel at the right colic (hepatic) flexure, continuous with the haustrated ascending colon.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Computer_Science_15",
+  "root_cause": "ambiguous",
+  "confidence": 0.85,
+  "decisive_error": "The model answered 'M:N' (C) and the key is 'N:M' (G), which denote the same many-to-many cardinality; in addition the question asks about WORKS_ON while the image shows WORKS_FOR, whose instances are actually N:1 (each employee one department).",
+  "misread_fact": "",
+  "visual_info_required": "Instance diagram of WORKS_FOR: each e_i links to exactly one r_i, several r_i link to the same d_j.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Art_63",
+  "root_cause": "knowledge",
+  "confidence": 0.85,
+  "decisive_error": "Describes the two figures correctly (toga-clad Roman gesturing, ragged bearded man) but maps the scene to a non-existent work: 'The painting is titled \"Gracchus and Diogenes\" ... The artist is Alexei Harlamov'; it is Nikolai Ge's 'What is Truth? Christ and Pilate'.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the painting as Ge's 'What is Truth?' (Pilate in a sunlit toga facing Christ in shadow).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ }
+]

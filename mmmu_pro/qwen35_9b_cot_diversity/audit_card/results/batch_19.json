@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Agriculture_190",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "Describes the distorted, crinkled, wavy-margined leaves roughly correctly but asserts this is 'very characteristic of mite damage' and dismisses mineral deficiency with 'Chlorosis (yellowing) is the main sign'.",
+  "misread_fact": "",
+  "visual_info_required": "Leaf appearance: green, cupped/crinkled leaves with wavy irregular margins and no chlorosis, lesions or pests, to be matched to a nutrient-deficiency deformation.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_80",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "Fails to recognise the Mamluk inlaid brass basin (Baptistere de St Louis) and its courtly/hunting figural bands, calling it a Safavid/Timurid silver bowl with Shahnameh battle scenes, and dismisses the Pyxis of al-Mughira as 'usually geometric/animal styles' although it carries courtly figural medallions.",
+  "misread_fact": "",
+  "visual_info_required": "The object is an Islamic inlaid metal basin with bands of standing courtiers and roundels of mounted hunters/princely figures, matching courtly medallion scenes on the al-Mughira pyxis.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Energy_and_Power_25",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "Cannot recall the air-table values (flails over Pr values, then uses 'for Pr2s ~ 25.8, T2s ~ 670 K and h2s ~ 675 kJ/kg' where the table gives ~692), so its compressor work is too low; it then back-fits Option A with a loose constant-k consistency check instead of computing.",
+  "misread_fact": "",
+  "visual_info_required": "State data from the diagram: P1=100 kPa, T1=40 C, P2=1.6 MPa, T4=650 C (all read correctly).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Art_Theory_12",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "Notices the fading background ('background trees are lighter and fainter... This is atmospheric perspective') but overrides it with a prior: 'Most art history quizzes asking about Western influence on Mughal art have Linear Perspective as the answer', also claiming 'tree trunks... converge towards a vanishing point'.",
+  "misread_fact": "",
+  "visual_info_required": "The landscape recedes via hazy, paler background forms with no converging orthogonals or vanishing point, i.e. atmospheric rather than linear perspective.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_165",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "Describes 'clusters of popcorn-like densities' in the pelvis correctly but states 'This is classic for bladder calculi' and that fibroid calcification is 'usually well-defined round'; popcorn/mottled clustered calcification in a 57-year-old woman is the classic calcified fibroid pattern.",
+  "misread_fact": "",
+  "visual_info_required": "Multiple clustered, mottled popcorn-type calcifications scattered in the mid-pelvis above the bladder base on a plain pelvic film.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_159",
+  "root_cause": "reasoning",
+  "confidence": 0.55,
+  "decisive_error": "Sees the lower outer wall ('There's a lower wall section. Is that a barbican? Maybe') but rejects it using its own definition ('A barbican is usually a gatehouse') instead of the question's definition of barbicans as high stone walls surrounding the castle, then picks 'crenellations but no moat'.",
+  "misread_fact": "",
+  "visual_info_required": "The castle has crenellated battlements and a lower crenellated outer wall encircling the main structure (the barbican per the passage), with no moat visible.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_8",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "Misidentifies the tissue: first 'a bone biopsy or a section of a long bone', finally 'resembles lung parenchyma (thin septa, large airspaces)' -> bronchopulmonary dysplasia in a pre-term infant.",
+  "misread_fact": "Model: lung parenchyma with thin septa and large simplified airspaces (BPD). Image: a whole-mount brain section, solid cortex/white matter with gyral contours and a few irregular cystic cavities, not lung or bone.",
+  "visual_info_required": "The section is brain with cystic cavitation whose distribution (cortical/subcortical rather than periventricular) indicates a hypoxic-ischaemic insult in a term infant.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_79",
+  "root_cause": "knowledge",
+  "confidence": 0.7,
+  "decisive_error": "Describes the wooden standing male figure accurately but attributes it to Benin/Igbo/Dahomey ('This looks like a Benin Wood Sculpture') and hence 'portraits of ancestors', not recognising a Fang byeri reliquary guardian figure.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the stylistic features of a Fang reliquary (byeri) figure: bulbous muscular limbs, heart-shaped concave face, hands clasped at chest, glossy dark patina.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Materials_239",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "Takes the 6-kip load as 'perpendicular to this surface... the force vector makes an angle of 30 deg below the horizontal (pointing down and to the right)', giving Px=6cos30 rightward; the figure shows the force along the member axis at 60 deg to the horizontal pointing down-left.",
+  "misread_fact": "Model: force at 30 deg below horizontal directed down-right, perpendicular to the 60 deg surface. Image: force arrow along the member axis, 60 deg from horizontal, directed down and to the left into the notch.",
+  "visual_info_required": "The 6-kip force acts along the member at 60 deg to horizontal toward the lower left, bearing on vertical face AB (1.5 in. high) and on face BC inclined 20 deg.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Manage_20",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "The question (which option 'is not a relationship that the founders focused on') cannot be answered from the four-tenet triangle; the model reads the image correctly and guesses 'individual ambition' by thematic contrast, while the gold 'honest' is not derivable.",
+  "misread_fact": "",
+  "visual_info_required": "Only the four tenets (stakeholder integration, higher purpose & core values, conscious leadership, conscious culture & management), which do not determine the answer.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Mechanical_Engineering_372",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Ignores the idealized-plasticity hint and treats the ball-loaded ends as a net section: 'the end section is likely treated as a circular rod of diameter 0.5 in., giving a stress of approximately 20 ksi', instead of recognising that contact stress under the hardened balls reaches yield (50 ksi).",
+  "misread_fact": "",
+  "visual_info_required": "Sections A and E are at the ball contact points (point loading), B is 1 in. wide, C has two 1-in. webs around the slot, D is 2 in. wide.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Biology_1",
+  "root_cause": "reasoning",
+  "confidence": 0.45,
+  "decisive_error": "Imposes an assumed orientation over the visible bone sizes: 'Bone (Tibia) is Medial. So Bone should be on the Left. But the bone-like structure is on the Right. This implies the bone is the Fibula', making 170 a medial anterior muscle (tibialis anterior).",
+  "misread_fact": "",
+  "visual_info_required": "The large triangular bone at upper right is the tibia and the small bone centre-left is the fibula; 170 points to the muscle lateral to the fibula (lateral compartment).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Biology_13",
+  "root_cause": "reasoning",
+  "confidence": 0.7,
+  "decisive_error": "Infers that the rise after the trough must be food: 'If they eat at 2, peak would be around 3... This timing makes Statement III extremely likely to be True', rather than attributing the D-to-E rebound to glucagon-driven glucose release.",
+  "misread_fact": "",
+  "visual_info_required": "The curve: baseline ~1.0 mg/ml, peak B ~1.6 at 1 h, C on the falling limb at ~1.0, trough D ~0.75 at 2 h, smaller peak E ~1.2 at 3 h.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_134",
+  "root_cause": "perception",
+  "confidence": 0.9,
+  "decisive_error": "Misreads the oboe line, e.g. 'Measure 3: The oboe plays a rapid descending run of sixteenth notes. Starting from a high A5... A4... A3' and invents A's in bars 4-5, while missing the three A's in bar 7.",
+  "misread_fact": "Model: bar 3 is a sixteenth-note scale from A5 down to G3 containing three A's, bar 4 has A2, bar 5 A3, bar 7 one A. Image: bar 3 is eight staccato eighths around G5-F5-E5-D5 with no A; A's occur in bar 1 (1), bar 4 (A5 and A4), bar 6 (A5), bar 7 (three A4) = 7.",
+  "visual_info_required": "Read each oboe pitch in the 8 bars and count the A's (bars 1, 4, 6, 7).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Biology_132",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "Assigns the wrong structures: 'The vertical tube at the top center is the oesophagus' and 107 'appears to be a hollow viscus with mucosal folds (rugae), continuous with the structure labeled 113... the fundus of the stomach'.",
+  "misread_fact": "Model: 107 is a rugose stomach fundus continuous with 113, oesophagus is the central vertical tube. Image: 107 points to a separate short cut tube emerging through the diaphragm at upper right (oesophagus stump); the central vertical tube with two openings is the IVC, and 113 is the duodenum curving round the pancreatic head.",
+  "visual_info_required": "Leader 107 ends on a cut tubular stump passing through the diaphragmatic crura left of the IVC, i.e. the abdominal oesophagus with the stomach removed.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Energy_and_Power_191",
+  "root_cause": "reasoning",
+  "confidence": 0.65,
+  "decisive_error": "Sets up pure Hagen-Poiseuille with head = pipe length so 'the length L cancels out... The 20 cm might be a distractor', omitting the exit kinetic-energy term in the energy equation; finding Re~2450 it then switches to an Re=2300 limit to get 2.60 m^2.",
+  "misread_fact": "",
+  "visual_info_required": "Vertical drainpipe drop of 20 cm from gutter to outlet (with the 2 mm diameter from the text).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ }
+]

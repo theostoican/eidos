@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Physics_61",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "The model correctly derives CW current in Loop 1, downward increasing flux and CCW induced current in Loop 2, but then mis-traces the wiring: \"On the right side, current flows Up/Out. Connects to point Y. So current flows from Loop 2 to Y\", and invents a point Z (\"The cursor in Loop 2 is likely point Z\").",
+  "misread_fact": "Model: the CCW loop current leaves on the wire that leads to Y (enters R2 at Y), and a cursor/point Z exists in Loop 2. Image: for a CCW current (seen from above) the current leaves Loop 2 on the lower lead, which runs along the bottom edge of Circuit 2 to X, so it goes through R2 from X to Y; the resistor ends are labelled X and Y, there is no Z or cursor (the option's '*' stands for X).",
+  "visual_info_required": "Battery polarity, the winding sense/lead attachment of both loops, and which lead of Loop 2 runs to X versus Y of R2.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Sociology_30",
+  "root_cause": "knowledge",
+  "confidence": 0.9,
+  "decisive_error": "Image correctly read as divorce, but the model recalls the wrong study: \"Williams and Clark (1989) are frequently cited for finding evidence that divorce has become normalised\" (a fabricated attribution); the textbook answer is Mitchell and Goody (option G).",
+  "misread_fact": "",
+  "visual_info_required": "Only that the image depicts divorce (the word 'Divorce' and two separated rings).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Finance_14",
+  "root_cause": "knowledge",
+  "confidence": 0.55,
+  "decisive_error": "All table values are read correctly, but the model defines after-tax operating income as \"NOPAT = 20,437 x (1 - 0.35) = 13,284.05\" and subtracts cash from capital, instead of the textbook convention net income + after-tax interest (13,659 + 0.65 x 2,178 = 15,075) less 5% x (long-term debt + equity = 114,694), which gives 9,340; it then rounds its 7,322 to the nearest option.",
+  "misread_fact": "",
+  "visual_info_required": "Fiscal 2017 net income, interest expense, long-term debt and shareholders' equity from the table.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Chemistry_354",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "For image 1 (option C) the model states the structure is \"Me-CH=CH-C+(Me)-CH=CH-iPr ... a tertiary carbocation ... tertiary bis-allylic\", and concludes it is the most stable.",
+  "misread_fact": "Model: in image 1 the positive charge sits on the methyl-bearing chain carbon between the two double bonds (tertiary, doubly allylic). Image: the plus sign is drawn at the free end of the downward substituent bond, i.e. on the exocyclic CH2 (a primary, non-conjugated cation); it also calls image 3 a secondary allylic cation although the charge is on an alkene (vinylic) carbon.",
+  "visual_info_required": "The exact carbon bearing the positive charge in each of the four skeletal structures relative to the double bonds.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_7",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "The model misreads the figure's given data at the outset: \"N_fw = 3 ... the number of load cycles\", \"c = 4.5 in. ... is the face width b\", \"h = 1.0 in.\", and then assumes a single-start worm (\"assumes a single-start worm (N_w=1)\"), giving ~0.7 efficiency and option C.",
+  "misread_fact": "Model: 'N_fw = 3' is some fatigue/cycle factor, c = 4.5 in is the gear face width, and 'h = 1.0 in' is the worm face width, so N_w is taken as 1. Image: N_w = 3 (triple-thread worm), c = 4.5 in is the centre distance, b = 1.0 in is the gear face width; with N_w = 3 the lead angle and efficiency (~0.9) match 4.8 hp in / 4.3 hp out.",
+  "visual_info_required": "N_w = 3, N_g = 45, p = 0.5 in, f = 0.029, phi_n = 20 deg, centre distance c = 4.5 in, face width b = 1.0 in and 1200 rpm from the figure.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_270",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "Table is read correctly (cell 3 = didn't stand + received a pellet), but the model treats 'not standing' as the behaviour being rewarded: \"A positive stimulus (food) is added to strengthen a behavior (not standing)\" -> positive reinforcement, instead of reading the row as the outcome (stimulus added, target behaviour standing absent/decreased = positive punishment).",
+  "misread_fact": "",
+  "visual_info_required": "Cell 3 is the intersection of 'Sniffy Didn't Stand on Her Hind Legs' and 'Sniffy Received a Food Pellet'.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_26",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "The model rejects diagram c because \"the top and bottom 'wings' or ends are completely empty (white) with no hatching\", and says only c differs in this way.",
+  "misread_fact": "Model: diagram c has unhatched top and bottom bands while a, b, d are hatched. Image: all four diagrams have the same hatched wall segments in the top and bottom bands and a hatched vertical web; they differ in line weights (b draws thread lines and section boundary all thick with a heavy dashed line), cutting-plane marks and where the hatching/thin lines terminate.",
+  "visual_info_required": "The line weights (thick vs thin) of the thread crest/root lines and how far the hatching extends in each of the four sectional views.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Sociology_21",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "The labelled answer 'Feminist perspective' does not fit the sentence; the sensible fill is 'Knowledge gap' attributed to the digital divide shown in the image. The model instead fills the blank with the image's own title (\"the blank should be filled with 'Digital divide'\"), making the sentence circular.",
+  "misread_fact": "",
+  "visual_info_required": "The image's title 'Digital Divide' and its definition, which is what the blank is attributed to.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Art_Theory_16",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "Question is defective: the plan and section (an Old St Peter's-type basilica) show an apse, nave, atrium and narthex - several options are true - while the section shows an open timber-truss roof, not the labelled 'vaulted ceiling'. The model picked \"a narthex\" as the most specific true feature (while confusing the colonnaded atrium court with the narthex).",
+  "misread_fact": "",
+  "visual_info_required": "The plan elements (apse, transept, nave with double aisles, colonnaded atrium, narthex) and the timber truss roof in the section.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Finance_122",
+  "root_cause": "reasoning",
+  "confidence": 0.85,
+  "decisive_error": "The model reads the table correctly and even notes \"This suggests I need the risk-free rate. Is it hidden in the text? No.\", but then abandons that conclusion, invents an online lookup (\"Found it on Chegg.com ... Correct Answer: A. At the midpoint of the SML\") and answers by beta being halfway between 0 and 1.",
+  "misread_fact": "",
+  "visual_info_required": "Returns (11%, 14%) and betas (0.5, 1.0) from the table, and the absence of any risk-free rate.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_39",
+  "root_cause": "reasoning",
+  "confidence": 0.55,
+  "decisive_error": "The model identifies the notes as F#-A and says \"This is a Harmonic Minor Third\" (it is actually a minor tenth), yet chooses the presentation label over the quality: \"the visual is definitive for Harmonic, I'll go with D\" - an option-matching error, since the expected 'type' is the interval quality (minor).",
+  "misread_fact": "",
+  "visual_info_required": "Bass clef, the sharps of the key signature, the lower note below the bottom line (F#) and the upper note on the top line (A).",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Economics_30",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "The question as given omits the premise that each bottle imposes a $1 external cost and does not say whether total or per-unit cost is asked; gold 3 = 3 bottles consumed after the tax x $1. The model computed the post-tax quantity of 3 correctly but answered the per-unit figure: \"the term 'external cost' ... typically refers to the ... Marginal External Cost\" = 1.",
+  "misread_fact": "",
+  "visual_info_required": "The willingness-to-pay schedule ($5, 4, 3, 2, 1, 0) to find that 3 bottles are bought at a price of $2.50.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Literature_105",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "The definition ('natural forms ... accurate representations without idealization') fits both 'Naturalistic art' and 'Realistic art', which are near-synonyms among the options; the model chose \"Naturalistic art. Fits perfectly\" over the labelled 'Realistic art'. (It also misidentified the Vermeer 'Woman Holding a Balance' as Ribera's 'Judith with Her Maidservant', but that did not affect the choice.)",
+  "misread_fact": "",
+  "visual_info_required": "Only that the painting is a faithful, non-idealised depiction of a real-looking scene; the answer hinges on terminology.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Psychology_111",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "Both bar charts are read correctly (schizophrenia 16/8/15/11, mood disorders 8/16/15/11), but the model judges the best follow-up to be more descriptive data: \"Action: Compare other diagnoses ... I will bet on A\", rather than a study probing a cause of the differences (SES and stress of those diagnosed, option H).",
+  "misread_fact": "",
+  "visual_info_required": "The reversed pattern between African American and White admissions across the schizophrenia and mood-disorder charts.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Public_Health_152",
+  "root_cause": "knowledge",
+  "confidence": 0.85,
+  "decisive_error": "Timeline is read correctly (wound opened to fascial level on 4/29, MRSA culture 5/1, within 30 days of the 4/12 hysterectomy), but the model applies a non-existent surveillance rule: \"CDC Guideline: Patients who were MRSA-positive on admission screening... postoperative cultures... do not count as an SSI diagnosis\"; NHSN has no such exclusion, so this is a deep incisional SSI.",
+  "misread_fact": "",
+  "visual_info_required": "Dates of surgery, readmission and culture, the positive pre-op MRSA screen, and that the surgeon opened the wound to the fascial level with a positive culture.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_History_6",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model reads the poster and caption correctly and gives the standard contrast for nationalist fervor (\"socialism in one country\" vs Marx's internationalism, option G); the labelled answer D (militaristic vs peaceful) is not supported by the question's focus on nationalism and misstates Marx, so the gold label looks defective.",
+  "misread_fact": "",
+  "visual_info_required": "The poster's appeal to defend the 'Motherland' won by the fathers in 1917, with armed young soldiers, as given in the caption.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ }
+]

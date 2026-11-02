@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Sociology_90",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "Image correctly read as religious symbols; the model then recalls the wrong statistic: 'According to the 2011 Census, 85% of the population belonged to a religious group', instead of the textbook figure of 80 percent.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise that the grid of symbols stands for 'religious' affiliation.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_428",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "The model applies the standard composite-foundation formula (m=0.0474, Ra=686 kN, fspk = m*Ra/Ap + beta(1-m)fak = 365 kPa -> 360) with no identifiable slip; the gold 300 is not reproducible from the stated data, and the cropped image (6 m footing, 9200 kN) hints the intended question needs information that is not given.",
+  "misread_fact": "",
+  "visual_info_required": "Nothing decisive: the image only shows a footing sketch with '6m' and '9200kN', which the text parameters do not use.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Accounting_30",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "The model reads the table correctly and computes PV of payments at 10% = 9,685.46 > 9,400, NPV = -285.46, hence 'No'. This arithmetic is correct; the labelled answer 'Yes' appears to be wrong (a financing-type offer with IRR above 10% should be rejected).",
+  "misread_fact": "",
+  "visual_info_required": "Read the cash-flow table: +9,400 at year 0, then -4,500, -3,100, -2,400, -1,800.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Basic_Medical_Science_230",
+  "root_cause": "reasoning",
+  "confidence": 0.7,
+  "decisive_error": "The model correctly sees that 'D points to the peak of the curve' of an action potential, but rejects 'Action potential' ('That's the whole signal') and instead picks 'Equilibrium potential' on the argument that the peak approaches E_Na.",
+  "misread_fact": "",
+  "visual_info_required": "See that arrow D points at the peak of the spike in the membrane-potential trace, the labelled feature that is the action potential itself.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_102",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "Portraits correctly identified as Enlightenment thinkers; the model then asserts the statement 'sounds like a valid summary' of their belief, when the textbook view is that the philosophes held progress to be inevitable/natural rather than conditional on societies choosing it.",
+  "misread_fact": "",
+  "visual_info_required": "Read the name labels (Franklin, Hume, Diderot, Burke, Goethe, Kant, Jefferson, Voltaire) and recognise them as Enlightenment thinkers.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Biology_160",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "The model claims grass features that the plate does not show: 'a leaf clearly emerges from the middle of the shaft' on plant B and 'Fruits are caryopses', and uses the supposed cauline leaves to rule out Cyperaceae.",
+  "misread_fact": "Model: leaves emerge at nodes along the stem and inflorescences are grass spikes with caryopses. Image: Cyperus-type sedge - leaves sheathing from the base of a leafless culm, with a terminal umbel-like cluster of flattened brown spikelets subtended by long leafy involucral bracts, plus a nutlet/achene detail.",
+  "visual_info_required": "Notice the sedge habit: basal leaves, unbranched culm ending in clustered flat spikelets with long leaf-like bracts beneath.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Psychology_12",
+  "root_cause": "knowledge",
+  "confidence": 0.75,
+  "decisive_error": "The model dismisses Vygotsky as 'Not specifically about linguistic determinism' and restricts itself to F/G ('It must be F or G'), missing that the view that language develops in response to cultural/social need is Vygotsky's position.",
+  "misread_fact": "",
+  "visual_info_required": "None essential: the graph (proportion correct falling with target number) is not needed for this theory-matching question.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Finance_250",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "The correlation between the two stocks (0.30 implied by the gold 33.94%) is not given in the question or image; the model notes 'I am missing rho' and then invents one from the betas (sigma_m ~ 15%), landing on 37.08%. The question as posed is under-determined.",
+  "misread_fact": "",
+  "visual_info_required": "Read the standard deviations 18.9% and 23.1% (and betas 1.26, 0.96) from the table.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Basic_Medical_Science_35",
+  "root_cause": "perception",
+  "confidence": 0.65,
+  "decisive_error": "The model states 'The epithelial cells are tall and column-like' with elongated nuclei and that the dome/umbrella cells are absent, leading to pseudostratified columnar.",
+  "misread_fact": "Model: tall columnar cells, elongated nuclei at staggered levels, flat apical border without dome cells. Image: several true layers of rounded/polygonal cells with round nuclei and a scalloped surface of larger rounded (dome-shaped) superficial cells - transitional epithelium.",
+  "visual_info_required": "See multiple layers of rounded cells with round nuclei and bulging dome-shaped surface cells, without cilia.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_83",
+  "root_cause": "knowledge",
+  "confidence": 0.95,
+  "decisive_error": "Text read correctly ('POWER FLOWS FROM THE BARREL OF A GUN') but the model attributes it wrongly: 'It's a very famous quote attributed to Benito Mussolini' - it is Mao Zedong's.",
+  "misread_fact": "",
+  "visual_info_required": "Read the quote embroidered on the patch.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_92",
+  "root_cause": "knowledge",
+  "confidence": 0.55,
+  "decisive_error": "The model does not know that the brown velvety erineum of lychee erinose mite is commonly mistaken for downy mildew; it reinterprets the question as picking the closest pest category: 'Only Option A is a mite'.",
+  "misread_fact": "",
+  "visual_info_required": "See the rust-brown, felt-like velvety coating on the distorted leaves, which resembles a fungal mildew growth.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_27",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "The Arnolfini Portrait is correctly identified and its symbolism acknowledged ('potentially religious undertones'), but the model decides the question asks for the dominant stylistic trait and picks 'Naturalistic elements' over the intended 'religious symbolism'.",
+  "misread_fact": "",
+  "visual_info_required": "Recognise the Arnolfini Portrait and its symbolic objects (single lit candle, mirror with Passion roundels, rosary beads, dog).",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_242",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "At the outset the model states 'Distributed load w = 1.5 kips/ft over the entire span', giving a 60-kip distributed load and H=30, N=37.5; the figure shows the load only over the left half (A to C).",
+  "misread_fact": "Model: uniform load spans all 40 ft. Image: the 1.5 kips/ft load covers only the left 20 ft (A to C), with the 30-kip point load at D. Correctly read, Ay=Ey=30, H=20 and the axial force just right of D is 20(0.8)+30(0.6)=34 kips.",
+  "visual_info_required": "Read the extent of the distributed load (left half only), the 30-kip load at D, and the geometry (10 ft panels, h=15 ft, 11.25 ft at quarter points).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Math_435",
+  "root_cause": "ambiguous",
+  "confidence": 0.65,
+  "decisive_error": "The model reads the tableau correctly (4 occupied cells < m+n-1 = 5, degenerate) and gives the standard remedy, a very small amount in a zero box (B). The gold option F refers to a 'd entry' not present in the image and describes the last clean-up step rather than how to progress, so the key is doubtful.",
+  "misread_fact": "",
+  "visual_info_required": "Read the allocations (5, 20, 10, 10) and count occupied cells to detect degeneracy.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Agriculture_18",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "The model describes the deposit as dry: 'They are not liquid drops' ... 'These specks look dry and matte', and so prefers pollen over honeydew.",
+  "misread_fact": "Model: dry, matte, sandy yellowish granules. Image: countless tiny clear, glistening droplets with specular highlights giving the leaf a wet, sticky sheen - a liquid honeydew film.",
+  "visual_info_required": "See that the specks are tiny shiny liquid droplets (sticky glossy film) rather than dry powder.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Agriculture_11",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The question is garbled (a yes/no stem with adjective options) and the gold 'Confused' cannot be derived from the image; the model reasonably describes the dense trunk sprouting and picks 'Lush'.",
+  "misread_fact": "",
+  "visual_info_required": "See the dense mass of epicormic shoots sprouting along the willow trunk.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ }
+]

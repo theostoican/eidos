@@ -1,0 +1,145 @@
+[
+ {
+  "id": "validation_Marketing_13",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.6,
+  "what_the_image_shows": "A plain text matching table: 1 Retailer, 2 Manufacturer, 3 Distributor, 4 Agent vs I low margin/high volume, II does not take title, III direct link with customer, IV gives products to distributes; correct key A (1-III, 2-IV, 3-I, 4-II).",
+  "reason": "The model quotes the table text correctly (including 'Gives products to distributes'), so there is no misread; it assigns 'does not take title' to the manufacturer and garbles the rest (derived 1-III, 2-II, 3-IV, 4-I is already wrong), then mismatches that string to option E, which is a secondary option-matching slip rather than a misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Chemistry_24",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "Table of six (T, P) pairs for ClF3, including -46.97 C / 29.06 Torr and -33.14 C / 74.31 Torr, which the model copied correctly.",
+  "reason": "The data points are read correctly; ln(74.31/29.06) is 0.939 not 0.913, the 1/T difference is -0.0002548, and the model's own expression gives ~29.2, not 27.45; correct arithmetic on its chosen points gives ~30.6 kJ/mol (D). Pure arithmetic failure.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Computer_Science_307",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.7,
+  "what_the_image_shows": "Both E and D are double-circled (accepting); C has only a b-transition to F (no a-transition); A-a->B, B-a->D, B-b->E, E-a->D, E-b->F, F-a->F, F-b->D, D-a,b->D; all states are pairwise distinguishable, so the DFA is minimal.",
+  "reason": "The model's text contains both misreads ('state D is the only accepting state', 'A and C both transition to B on a'), the screenshot clearly shows E double-circled and no a-edge from C, and its two merges (A+C, B+E) rest directly on these misreads; its one-symbol equivalence test is also flawed (secondary reasoning), but with E accepting and C's edges read correctly neither merge would be available.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Biology_334",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "Posterior gluteal dissection (gluteus maximus removed): 157 marks the obliquely running triangular muscle just below the fan-shaped gluteus medius/minimus (149/150) with the sciatic nerve emerging beneath it, i.e. piriformis.",
+  "reason": "The model's only visual claims ('superficial', 'near the hip joint', in the gluteal region) are vague but not false for this dissection, so no concrete misread can be pinned on it; the failure is mapping that location to the wrong muscle (gluteus medius instead of piriformis), a knowledge/identification error.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Architecture_and_Engineering_214",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "what_the_image_shows": "B1 spans 40 ft between grid lines 1 and 2 in bay B-C, where beams are spaced '5 @ 8' = 40''; no 4 ft dimension exists and C1/C2 are columns at grid 3-C and 2-B, not B1's supports; tributary area = 8 x 40 = 320 sf.",
+  "reason": "The model's statements 'B1 appears to be 4 feet wide (as indicated in the floor plan)' and 'distance from C1 to C2 is approximately 30 feet' are in its text and contradicted by the (very small) plan; its own width x length formula with the correct 8 ft spacing and 40 ft span would give 320 sf, so the misread is decisive even though its later '120 -> 360 closest' mapping is also unsound.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Marketing_130",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "what_the_image_shows": "Graph (b) is U-shaped: bar 1 ~4, bar 2 ~2.6, bar 3 ~1.3 (lowest), bar 4 ~2, bar 5 ~4.6 (tallest); graph (a) peaks at 3; both cumulative distributions cross the half-way point inside bar 3, so both medians are 3.",
+  "reason": "The model explicitly reads (b) as counts 2,1,2,3,2, which contradicts the U-shaped bars; that misread is what produces median 3.5, and with the actual heights the same procedure gives 3 and 'True' (C).",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Mechanical_Engineering_2",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "what_the_image_shows": "An L-shaped bent plate with an inclined lug and four near-identical partial auxiliary views A-D (round-ended lug with hole, centre lines, wavy break line) that differ only in small outline/break-line details; options map (A)=D, (B)=C, (C)=A, (D)=B, gold is view D.",
+  "reason": "The model makes no concrete visual claim that could be checked (every view is described as 'a straight line and a circle'), and simply asserts that 'Option B' aligns with the 3D object while treating option letters as view labels; there is no specific misread on which the choice depends, so the unsupported comparison is the root cause.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Computer_Science_227",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "what_the_image_shows": "T(n) = 2T(ceil(sqrt n)) + 1, T(1) = 1, transcribed correctly by the model.",
+  "reason": "The recurrence is read exactly; the model counts log log n levels but ignores the factor-2 branching (2^(log log n) = Theta(log n)), concluding Theta(log log n). Reasoning error, no misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Architecture_and_Engineering_493",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "what_the_image_shows": "Coordinate table A(1607.65 N, 1189.14 E), B(1000, 1000), C(1025.76, 1653.89), D(1406.28, 1613.19); the shoelace formula gives ~272,814 ft^2 (B).",
+  "reason": "The model transcribes all eight coordinates correctly, then multiplies northings by northings instead of cross-multiplying N_i with E_{i+1}, gets 101055 (matching nothing) and guesses E; a method error, with extra arithmetic slips, not a misread.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_1",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "A low-power H&E whole-slide section of a cellular tumor with dense basophilic zones alternating with pale eosinophilic (likely necrotic) areas and some fascicular regions; in the screenshot it is a tiny thumbnail where cytologic detail is invisible.",
+  "reason": "If the label J (a GBM variant, likely gliosarcoma) is true, then C ('a primary brain tumor originating from glial cells') is necessarily also true, so two options are correct statements and the model's C is not false; a best-answer convention favours the more specific J but cannot make C incorrect, so the item is defective (likely from option augmentation).",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Chemistry_8",
+  "review_type": "perception",
+  "verdict": "confirmed",
+  "final_root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.9,
+  "what_the_image_shows": "Fischer projection labelled 'Threose' with four carbons: CHO, HO-C-H, H-C-OH, CH2OH.",
+  "reason": "The model explicitly says 'There are 3 carbon atoms in the molecule', which the screenshot clearly contradicts; with four carbons its own aldose + carbon-count logic yields aldotetrose (C).",
+  "gold_defensible": true
+ },
+ {
+  "id": "test_Architecture_and_Engineering_443",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.5,
+  "what_the_image_shows": "Table: from B, sight A has vertical angle 28°21', horizontal angle 82°03'00\", sight C has vertical angle 20°30' and staff readings 1.140, 2.292, 3.420 (all on C's row); intercept 2.28 gives V = 74.79 m and RL of C = 27.30 + 1.35 + 74.79 - 2.292 = 101.148 m (B).",
+  "reason": "The decisive failure is not knowing stadia tacheometry (D = r/tan(theta) with single readings, splitting the three hair readings between A and C, dropping 2.292), so its computation yields nothing and it guesses; it then writes height 101.148 but outputs F (101.548), a letter/value mismatch with no explicit misread of the option text and downstream of an unsupported guess, so it does not overturn the knowledge call.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Pharmacy_8",
+  "review_type": "perception",
+  "verdict": "refuted",
+  "final_root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "what_the_image_shows": "A line rising linearly from the origin with x-axis [HCl] and y-axis '?'; script-font options with (A) pH and (F) [H+].",
+  "reason": "The model reads the graph correctly and concludes '[H+]', then outputs 'Answer: A' without ever stating what option A says; its numbered list ([H+], pH, [OH-]) mirrors the stem order, so the slip looks like mapping the stem's first item to letter A (option-matching), and no statement attributed to it actually misdescribes the screenshot, so criterion (a) for perception is not met.",
+  "gold_defensible": true
+ }
+]

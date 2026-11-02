@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_28",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "Model describes a dark sheet of blood over the convexity and maps it to subdural, dismissing SAH because 'Subarachnoidal hemorrhages - Usually less voluminous and more in cisterns/fissures'; it does not know that blood adherent to the bared brain surface, filling sulci under the arachnoid with dura removed, is the gross look of subarachnoid hemorrhage.",
+  "misread_fact": "",
+  "visual_info_required": "That the blood is a thin film adherent to the exposed brain surface, tracking in sulci beneath the arachnoid (gyri still visible through it), with no dura or separable clot.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Accounting_21",
+  "root_cause": "ambiguous",
+  "confidence": 0.85,
+  "decisive_error": "Model reads the table correctly, computes CAPM returns correctly and concludes X incorrectly rejected / Z incorrectly accepted; options B and H state exactly this same content in different order, and the model picked B ('H ... Same meaning as B').",
+  "misread_fact": "",
+  "visual_info_required": "Beta and IRR values of projects W-Z from the table.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Music_7",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "Model misreads the notes of chord A: 'In the bass clef (left hand), the lowest note appears to be on the first space (A) and the note above it is on the second space (C)' and treble 'F (with a sharp, making it F#)', building F#dim/A = IIb.",
+  "misread_fact": "Model: bass A-C in the lowest spaces, sharp on F in the treble. Image: bass notes sit high in the staff (F# on the 4th line with B above), treble has D# (sharp on the lower note) and F# -> B major over F# = Vc.",
+  "visual_info_required": "The exact pitches of the four notes at bracket A, especially the bass note F# and the accidental D#.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Art_Theory_375",
+  "root_cause": "ambiguous",
+  "confidence": 0.65,
+  "decisive_error": "Model identifies the work as a Roman Republican veristic portrait group (man holding ancestor busts) and links it to wax death masks, the standard art-historical association; the gold 'kouros images' is not supported by the image (clothed, veristic, non-Archaic).",
+  "misread_fact": "",
+  "visual_info_required": "Recognising a togate Roman figure holding two veristic portrait busts of ancestors.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Materials_204",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "Model concludes x=0 because the dotted guide from the tip drops vertically and runs horizontally along the -y axis ('the vector lies in the y-z plane'), giving [0-11]; this matches what the drawing shows (tip at height c, offset one b along -y, no oblique x offset), while gold [1-11] requires an x component not evident in the figure.",
+  "misread_fact": "",
+  "visual_info_required": "The projections of the vector tip on the x, y, z axes via the dotted construction lines and the a, b, c dimension labels.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Computer_Science_19",
+  "root_cause": "ambiguous",
+  "confidence": 0.85,
+  "decisive_error": "Model ends with the correct edge weights (incl. b-f=2) and correctly finds that A, B, C, E, F, H and J are all non-sorted, hence all 'cannot be' sequences; with ten options the question has many valid answers and it arbitrarily picked A.",
+  "misread_fact": "",
+  "visual_info_required": "All edge weights, including the top arc b-f = 2 and bottom arc c-f = 7.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_1",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "After first recognising the GBM pattern (geographic necrosis with hypercellular rim), the model asserts 'there are dark brown/black specks ... interpreted as pigment' / 'scattered dark brown/black granular deposits, which are suggestive of melanin pigment' and switches to metastatic melanoma (G).",
+  "misread_fact": "Model: brown/black melanin pigment granules within the tumor. Image: plain H&E pink/purple tissue with necrosis; only a small dark-purple basophilic focus and grey dust specks on the slide background, no brown/black pigment.",
+  "visual_info_required": "Low-power H&E pattern: hypercellular tumor with geographic necrosis and no melanin pigment.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Agriculture_20",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "Model correctly sees crown dieback on an ivy-covered roadside ash and picks pure fungal ash dieback (J) over 'combination of fungal and abiotic' (D); nothing visible in the photo discriminates between the two - the gold relies on the source caption.",
+  "misread_fact": "",
+  "visual_info_required": "Crown dieback of a roadside ash next to a field; the abiotic contribution is not visibly determinable.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Music_289",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "Model places the lower note on a line: 'Lower Note: This note is positioned on the third line from the bottom ... the note is a D', giving D-Gb = diminished 4th.",
+  "misread_fact": "Model: lower note on the middle line (D). Image: lower whole note sits in the space above the middle line (third space, E, flattened by the key signature = Eb); with the upper Gb this is a minor 3rd.",
+  "visual_info_required": "Exact staff positions of both notes in bass clef plus the two-flat key signature and the flat accidental.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_174",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "Model correctly sees a rust-infected leaf and notes that Edible, Biotic and Aromatic are all true shared characteristics of garlic/onion/leek, then picks Aromatic; the question as worded does not single out 'Biotic' (it appears to be a garbled biotic-vs-abiotic disease question).",
+  "misread_fact": "",
+  "visual_info_required": "That the leaf shows rust pustules (a biotic disease) - only loosely connected to the question as asked.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Pharmacy_201",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "Model reads the G/NG table correctly and chooses the fastest-acting preparation (B in distilled water); the table only tests Salmonella, so the gold 'All of them' for Staphylococcus is not derivable (it argues all eventually kill, but so does the model).",
+  "misread_fact": "",
+  "visual_info_required": "G/NG results per disinfectant at 10, 20, 30 min.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Manage_4",
+  "root_cause": "ambiguous",
+  "confidence": 0.85,
+  "decisive_error": "Model reads all nine values correctly and its least-squares fit is exact: b=17/15, a=131/9, forecast 27.022 -> 27,020 (H). Gold 27,030 only arises from rounded textbook coefficients, so the model's answer is the mathematically correct one.",
+  "misread_fact": "",
+  "visual_info_required": "The nine yearly registration values.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Electronics_6",
+  "root_cause": "ambiguous",
+  "confidence": 0.8,
+  "decisive_error": "Model's final analysis has the right topology and gets tau=0.05 s and vc(inf)=100 V, hence 100(1-e^{-20t}) for is=25u(t) mA with zero initial state, which is not among the options; gold (40+60(...)) needs a nonzero initial source (e.g. 10+15u(t) mA) not stated in the question, so it guessed D.",
+  "misread_fact": "",
+  "visual_info_required": "Circuit topology: source parallel 8k, then (5uF parallel 20k) in series with 12k.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Economics_93",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "Model treats E as 'a theoretically unconditional truth' by reinterpreting 'does not decrease utility' as 'not below the endowment utility', although it itself notes U(R')<U(R) and calls C 'likely true'; it then prefers E over C.",
+  "misread_fact": "",
+  "visual_info_required": "Both budget lines pivot through endowment A, R and R' both lie right of A (borrower), and the steeper r' line has a smaller today-intercept B' < B (lower wealth, lower indifference curve).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Materials_2",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "Model states 'the angle theta is marked between the vertical direction and the slanted face of the shaded section', so it takes theta as the normal's angle to the axis and gets (P/A)cos^2(theta), overriding the text 'from the horizontal'.",
+  "misread_fact": "Model: theta is measured from a vertical line to the section. Image: the theta arc sits between the bar's horizontal bottom edge (load axis) and the inclined edge of the shaded section, so the plane is at theta from the horizontal -> (P/A)sin^2(theta).",
+  "visual_info_required": "Which two lines the theta arc spans (horizontal bar edge and the inclined section).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Manage_126",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "Model swaps the content of the two right-hand cartoons: 'Top Right Image: The parent puts the mask on the child but neglects themselves (indicated by spirals/dizziness)' and 'Bottom Right Image: ... both have masks on', so it picks picture 3 as the reconciliation.",
+  "misread_fact": "Model: top-right = dizzy unmasked parent, bottom-right = both masked. Image: top-right shows the parent wearing his own mask while fitting the child's (reconciliation, picture 2); bottom-right shows the dizzy parent without a mask helping the child.",
+  "visual_info_required": "Which of the three cartoons shows the parent masked AND helping the child (the top-right, 2nd picture).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ }
+]

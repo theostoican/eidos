@@ -1,0 +1,24 @@
+[
+ {
+  "id": "test_Sociology_155",
+  "review_type": "control",
+  "verdict": "confirmed",
+  "final_root_cause": "knowledge",
+  "perception_kind": "",
+  "confidence": 0.85,
+  "what_the_image_shows": "A gavel with the word 'AUTHORITY' on it, and the four options Dictatorial, Traditional, Charismatic, Rational-legal, which the model transcribed and interpreted correctly as types of authority.",
+  "reason": "The model made no perception error: it read the topic (authority) and all four options correctly. It failed because it had Weber's typology wrong. It placed traditional authority in custom rather than in the person of the traditional ruler, and it missed that rational-legal authority is the type vested in the office and rules rather than in a leader, so this is a knowledge error.",
+  "gold_defensible": true
+ },
+ {
+  "id": "validation_Sociology_20",
+  "review_type": "ambiguous",
+  "verdict": "confirmed",
+  "final_root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.75,
+  "what_the_image_shows": "Passengers packed tightly against the windows of a Tokyo train's closed doors, with a caption repeating the open-ended discussion prompt 'How would a visitor from a rural Canadian town act and feel on this crowded Tokyo train?'",
+  "reason": "The labelled answer J only follows if you adopt the source textbook's personal-space-norm framing, and neither the image nor the question states that framing. On any ordinary reading, 'overwhelmed', 'anxious' and 'frustrated' are at least as defensible, so J is not uniquely correct. The model read everything correctly, so its miss comes from the defective question, not from perception.",
+  "gold_defensible": false
+ }
+]

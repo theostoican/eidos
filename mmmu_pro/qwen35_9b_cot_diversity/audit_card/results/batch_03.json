@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Chemistry_197",
+  "root_cause": "ambiguous",
+  "confidence": 0.9,
+  "decisive_error": "No model error: it reads CH3-CH(NH2)-CH2-CH2-CH3 correctly and concludes 'nitrogen atom is attached to only one carbon atom ... primary amine'. The labelled answer 'secondary amine' is chemically wrong (it conflates a secondary carbon with a secondary amine).",
+  "misread_fact": "",
+  "visual_info_required": "The NH2 group attached to the second carbon of a five-carbon chain (N bonded to one carbon only).",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Pharmacy_260",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model narrows to E vs F and picks F ('It remains in the plasma membrane') over the gold E ('hydrophobic molecule'), arguing DAG is 'amphipathic' so E is 'chemically imprecise'. Both statements are true of DAG; the added option F makes the item double-keyed.",
+  "misread_fact": "",
+  "visual_info_required": "That the product labelled DG is a diacylglycerol (two OCOR ester chains, one free OH) released by phospholipase C; the rest is recall.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Basic_Medical_Science_6",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "The blank is a blacked-out box, so the answer is not recoverable from the image; the model rejects gold F because 'Epithelial cells are upstream ... They don't sit downstream waiting for DCs' and picks the generic 'Activated Dendritic cell secretes cytokines'. Gold follows the idiosyncratic source notes (and the erroneous term 'thymic stromal lymphocytes'), while J is also consistent with the visible arrows.",
+  "misread_fact": "",
+  "visual_info_required": "The flow of the handwritten pathway: DC activation -> [hidden step] -> 'Attract Th2 cells' and 'enable D.C. to differentiate T-cells to Th2 cells'.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Architecture_and_Engineering_391",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "The model reads both cross-sections correctly (A1 = 265.5 sq ft, A2 = 152.0 sq ft) and computes V = 20875/27 = 773.15 cu yd, then picks the nearest option J (773.4). My own computation gives the same 773.15; gold F (772.4) is farther from the correct value than the model's choice, so the option set/gold is defective.",
+  "misread_fact": "",
+  "visual_info_required": "Cut depths and slope-stake offsets at both stations (C8.0/31.0, C6.0/0, C5.0/25.0 and C6.0/27.0, C4.0/0, C2.0/19.0) plus the 30 ft base geometry.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_History_26",
+  "root_cause": "knowledge",
+  "confidence": 0.7,
+  "decisive_error": "The chart (Mound Builders) is irrelevant and correctly read; the model relies on recall and asserts 'A. ball games, city structure, and written language ... looks like the winner', dismissing J because 'Carvings is weak'. It over-credits city structure/written language as the Olmec legacy instead of the expected calendars, carvings and ball games.",
+  "misread_fact": "",
+  "visual_info_required": "Nothing decisive; the chart concerns Hopewell/Mississippian mound builders and the answer comes from history knowledge.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_2",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "The model never forms a correct picture of the drawing: it calls the bent plate an 'L-shaped bracket' with a 'domed top (not visible in Left Image, maybe implied?)' and invents differences between candidates ('Option C has a \"waist\" (narrowing)', 'Option B shows the arch cutting the hole'), then picks view A. The four candidate views are near-identical at this resolution and none has a waist.",
+  "misread_fact": "Model: 'Option C has a \"waist\" (narrowing)' and B's arch intersects the hole; image: all four views are the same rounded-top lug with a centred circle and wavy break line, differing only in very fine line details, and the object is a plate bent upward with a hole in the inclined leg viewed along an oblique arrow.",
+  "visual_info_required": "The viewing-arrow direction on the inclined leg with the hole, and the fine line differences (outline/break/hidden lines) between the four near-identical auxiliary views.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Design_139",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "The model sees the painted hide correctly and even notes H 'describes the medium well', but dismisses it ('\"stencils\" is a specific technique that isn't always the case') and chooses I, 'storytelling and historical record keeping'. It does not know this specific work (Cotsiogo's Eastern Shoshone hide painting, made with stencils), so it falls back on generic Plains hide-painting function.",
+  "misread_fact": "",
+  "visual_info_required": "That the work is a painted animal hide with repeated, stencil-like bison/horse/rider figures in several colours, and recognising the specific artwork.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Literature_28",
+  "root_cause": "ambiguous",
+  "confidence": 0.9,
+  "decisive_error": "No model error: it identifies Holdaway's Big Book approach as 'Shared-book Experience' (F), which is the correct term. The labelled answer J 'Survival And Adventure' is a genre and cannot be right.",
+  "misread_fact": "",
+  "visual_info_required": "Almost nothing; the photo shows a teacher sharing a picture book with a small group, the answer is the textual definition.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Psychology_24",
+  "root_cause": "ambiguous",
+  "confidence": 0.6,
+  "decisive_error": "The model locates the blue region correctly ('the lower, tapered portion of the brainstem, situated below the pons') and names it medulla oblongata, rejecting G because the reticular formation is 'a network within the brainstem, not a gross external structure'. The highlighted gross region is indeed the medulla; the gold 'reticular formation' is not determinable from a surface highlight.",
+  "misread_fact": "",
+  "visual_info_required": "The location of the blue overlay: the lower brainstem below the pons, in front of the cerebellum, running down toward the spinal cord.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Art_19",
+  "root_cause": "reasoning",
+  "confidence": 0.5,
+  "decisive_error": "The model describes all three photos correctly but equates strong negative space with the largest share of plain background: 'In Photo 1, the negative space (light ground) occupies ~75% of the image ... So Photo 1 has a larger proportion'. It dismisses Photo 3, where the sky between the two towers forms a distinct active shape, as 'just the setting'.",
+  "misread_fact": "",
+  "visual_info_required": "Whether the empty area forms a deliberate shape: the blue sky wedge between the two brick towers in photo 3 versus textured paving behind figures in photo 1 and blurred dark background in photo 2.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_157",
+  "root_cause": "reasoning",
+  "confidence": 0.75,
+  "decisive_error": "The model reads the graph correctly (FBT rising to ~10%, EOIT flat ~2-3%) and even notes that the graph 'measures \"Mean Degree of Change in Body Weight,\" not \"negative thought processes\"', yet still selects B because FBT looks 'superior'. It fails to make the intended inference that the success of family-based therapy supports the relevance of attachment/family bonds (E).",
+  "misread_fact": "",
+  "visual_info_required": "The y-axis variable (change in body weight, not cognitions) and that the FBT line rises well above the flat EOIT line over 12 months.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_14",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "The model correctly identifies the lesion as primary acquired melanosis of the conjunctiva and even concedes 'Histologically, flat PAM resembles a junctional nevus', but selects E on the belief that conjunctival melanoma has 'a distinct predilection for metastasizing to the liver' (a uveal-melanoma fact; conjunctival melanoma spreads first to regional lymph nodes).",
+  "misread_fact": "",
+  "visual_info_required": "Flat, patchy brown pigmentation of the bulbar conjunctiva around the limbus, i.e. primary acquired melanosis.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_55",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "First statement: 'I see a long, narrow country stretching north-south. This is characteristic of Chile ... To the east of this long strip, there is a larger landmass', later 'it connects to the rest of the continent at the top'. The image shows an island entirely surrounded by ocean (New Zealand's South Island with the Southern Alps and Stewart Island below), with no adjoining landmass.",
+  "misread_fact": "Model: a thin strip (Chile) attached to a larger landmass (Argentina) and connected to a continent at the top; image: a single elongated island completely surrounded by sea, with a small island off its southern tip and another island beyond a strait at the top.",
+  "visual_info_required": "That the landmass is an isolated island with a snow-capped range along one coast and a smaller island off its tip (South Island, New Zealand).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Sociology_114",
+  "root_cause": "reasoning",
+  "confidence": 0.75,
+  "decisive_error": "The image is read correctly (anti-ageism infographic), but the model interprets 'reflects' as an action that counters the harm: 'To \"reflect\" the image's message ... one should perform an action that mitigates those harms', choosing E. The question asks for an action that exemplifies ageism (speaking slowly and loudly to someone over 65); it had correctly flagged B as 'patronizing ... a form of negative ageism' before discarding it.",
+  "misread_fact": "",
+  "visual_info_required": "Only the title/topic 'Ageism is harmful'.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_14",
+  "root_cause": "knowledge",
+  "confidence": 0.85,
+  "decisive_error": "The model reads the layout and labels correctly but misidentifies the diagram as 'Hoyt's Sector Model or perhaps a modification of Burgess's' and admits 'Zone of In Situ Accretion is not a standard term', guessing the spine A. It does not know the Griffin-Ford Latin American city model, in which the ring labelled D (between the zone of maturity C and the periphery E) is the zone of in situ accretion.",
+  "misread_fact": "",
+  "visual_info_required": "The arrangement of labelled zones: A spine from the CBD, B flanking sector, C inner ring, D middle ring, E outer ring.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Mechanical_Engineering_3",
+  "root_cause": "reasoning",
+  "confidence": 0.55,
+  "decisive_error": "The model reads the given views roughly correctly (square opening with a circle in the front view, D-shaped top view with a circle) but projects wrongly: 'The top view shows a curved edge at the bottom (front) ... Therefore, the right edge of the view should show a curved profile', and it assumes the left view must be symmetric, so it picks (a). In a left view the semicircular front projects as a straight edge and only the front side gets a stepped notch where the square hole cuts the curved surface, giving the asymmetric view (b).",
+  "misread_fact": "",
+  "visual_info_required": "Front view: square through-opening with a circle; top view: flat back, semicircular front and a vertical round hole; and each candidate's left/right edge profiles (straight, curved notch or rectangular step).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ }
+]

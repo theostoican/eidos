@@ -1,0 +1,178 @@
+[
+ {
+  "id": "test_Materials_253",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "decisive_error": "The model treats the load as a single triangle over the beam: \"The area under the triangular load curve from 0 to 9 ft (total length) ... = 27 kips\", giving R_A = R_B = 13.5 kips. The figure shows two triangular loads (6 kip/ft at each end, zero at D) over a 12 ft span, so the total is 36 kips and each reaction is 18 kips.",
+  "misread_fact": "Model: one triangular load over a 9 ft total length. Screenshot: spans of 3 ft + 3 ft + 6 ft = 12 ft, with two triangular loads meeting at zero at D.",
+  "visual_info_required": "The load geometry (two linear loads, each going from 6 kip/ft at a support to 0 at D) and the dimensions 3 ft, 3 ft, 6 ft, which give reactions of 18 kip and the load intensity at C of 3 kip/ft.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_5",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.85,
+  "decisive_error": "The model says \"The key signature indicates that the key is G♭ major\" and \"The note in the image is A♭\". The staff has no key signature and no accidental, so the whole note is A natural, not the supertonic A♭.",
+  "misread_fact": "Model: a G♭-major key signature and an A♭ note. Screenshot: a treble clef with no key signature and an A with no flat sign.",
+  "visual_info_required": "The note's pitch (A in the second space) and the absence of any flat or key signature, so it is A natural and not A♭.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_233",
+  "root_cause": "perception",
+  "perception_kind": "text",
+  "confidence": 0.5,
+  "decisive_error": "The model restates the question as \"determine which model demonstrates the finding that there is no core group in the adolescent sexual network\". The rendered question actually asks which model fits \"a central group of infected people such as sex workers [that] transmits disease out to others but does not pass infection directly among themselves\", which is the inverse core model (Panel B).",
+  "misread_fact": "Model: the question is about the adolescent finding of no core group. Screenshot: the final sentences, in small cursive text, ask about a core that infects outsiders but not its own members.",
+  "visual_info_required": "The final sentence of the question (core transmits outward, not internally), matched to the Panel B 'Inverse Core Model' label and its core nodes linked only to outside nodes.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Agriculture_20",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.45,
+  "decisive_error": "The model makes no false visual statement. It picks J because \"Ash dieback is a well-known disease affecting ash trees ... a common cause of branch dieback\" and does not use the adjacent cultivated field or the road as evidence of an extra abiotic stress. One photo cannot really separate pure ash dieback from the labelled 'combination of fungal and abiotic dieback'.",
+  "misread_fact": "",
+  "visual_info_required": "Dead, bare crown twigs typical of ash dieback, together with the ploughed field and road right next to the trunk, pointing to added abiotic root damage.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Art_208",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.5,
+  "decisive_error": "The model describes only a regal chamber with \"attire ... consistent with the Elizabethan period\" and rejects Othello because it \"involves a military setting and does not match the regal setting in the image\". It never notices the turbaned, dark-skinned figure in armour with a sword who is telling a story to an old Venetian senator and a young woman, which marks the scene as Othello with Brabantio and Desdemona.",
+  "misread_fact": "Model: a regal scene with nothing military, matching Hamlet. Screenshot: a Moorish soldier in turban and armour is the foreground figure, speaking to an elderly man in red robes and a listening young woman.",
+  "visual_info_required": "The turbaned Moor in armour narrating to an old senator and a young woman, i.e. Othello telling his adventures to Brabantio and Desdemona.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Materials_392",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "decisive_error": "The values read off the figure are correct (250 N, 60 deg, 150 mm, 162.5 mm, 75x50 mm), but the method is wrong. The model computes the couple as \"M = 250 N x 0.15 m = 37.5 Nm\", ignoring the 60-degree force directions. It then treats 162.5 mm (the inner radius) as an arc length in an invented formula \"R = L^2/(4d)\" and uses sigma = M/R instead of the curved-beam flexure formula.",
+  "misread_fact": "",
+  "visual_info_required": "The two 250 N forces at 60 deg and their 150 mm and 75 mm offsets (for the couple moment), the 162.5 mm inner radius, and the 75 mm x 50 mm cross-section at a-a.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Mechanical_Engineering_234",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "decisive_error": "The model takes the gate's depths as \"the bottom of the gate (6 meters below the surface)\" and \"the top of the gate (4 meters below the surface)\". In the figure, A lies 1 m along the 40-degree incline below the corner, which is 4 m deep, and the gate is 1.2 m long, so its centroid is about 5.03 m deep. The 6 m label is the tank's horizontal width, not a depth.",
+  "misread_fact": "Model: gate spans depths 4 m to 6 m. Screenshot: gate starts 1 m down the 40-degree slope from the 4 m-deep corner (top about 4.64 m, bottom about 5.41 m deep); 6 m is the horizontal width of the tank.",
+  "visual_info_required": "The 4 m vertical depth to the corner, the 1 m slant offset to A, the 1.2 m gate length, the 40-degree incline and SG = 0.82.",
+  "secondary_cause": "calculation",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Physics_384",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "decisive_error": "There is no error. The model correctly derives v_B = 2 v_A and picks I, \"The speed of B is twice that of A\". This states exactly the same thing as the gold option C, \"The speed of A is half that of B\", so two options are correct.",
+  "misread_fact": "",
+  "visual_info_required": "Both coins are on the same turntable (same angular velocity), with B twice as far from the axis as A.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Clinical_Medicine_20",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.55,
+  "decisive_error": "The model correctly notes \"There are no distinct P waves visible, which suggests that this is not sinus rhythm\" and narrow, regular QRS complexes. It then contradicts itself by concluding \"Sinus Tachycardia\" instead of a narrow-complex rhythm without P waves at an accelerated rate, i.e. accelerated junctional rhythm.",
+  "misread_fact": "",
+  "visual_info_required": "A regular, narrow-QRS rhythm with no preceding P waves at roughly 60-100 bpm (R-R interval of about 4 large boxes).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Accounting_3",
+  "root_cause": "calculation",
+  "perception_kind": "",
+  "confidence": 0.95,
+  "decisive_error": "All cash flows are read correctly, but the sums are wrong. \"NPV_A = -20,000 + 11,478.26 + 6,269.84 + 2,106.32 approx 1,814.42\" actually adds to about -146 (correct NPV_A is about -142). \"NPV_B ... approx 1,648.21\" adds to about 648 (correct NPV_B is about 668). So B, not A, has the higher (and only positive) NPV.",
+  "misread_fact": "",
+  "visual_info_required": "The cash flows from the table: A = -20,000, 13,200, 8,300, 3,200; B = -24,000, 14,100, 9,800, 7,600.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_308",
+  "root_cause": "reasoning",
+  "perception_kind": "",
+  "confidence": 0.8,
+  "decisive_error": "The model judges only by closeness of the average to 47.32 g (\"we need to compare each student's average measurement to the correct mass\") and ignores precision (spread). Colin's readings range from 46.83 to 47.94, so they are imprecise; Lamont's are tightly clustered near 47.42 g. Its averages are also mis-added (Colin 190.37 instead of 189.37; Lamont 188.67 instead of 189.67), but even correct averages would still favour Colin under its method.",
+  "misread_fact": "",
+  "visual_info_required": "The four weighings per student from the table, to judge both spread (precision) and closeness to 47.32 g (accuracy).",
+  "secondary_cause": "calculation",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_210",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.6,
+  "decisive_error": "The model claims \"the central carbon atom (labeled as 'a') is bonded to four different groups: two benzene rings, one oxygen atom, and one aluminum hydride group\". In the drawing, a) is an sp2 aromatic carbon of the naphthalene, bonded to O, to the other naphthyl and to ring carbons, and not to Al. The molecule (BINAL-H) is axially chiral and has no stereocentre.",
+  "misread_fact": "Model: position a is a tetrahedral carbon bearing two benzene rings, O and an Al-H group. Screenshot: a, b and c are all ring carbons of fused aromatic naphthalene rings; Al is bonded only to the two O atoms, OR and H.",
+  "visual_info_required": "That the labelled positions a, b and c are aromatic (sp2) carbons of the binaphthyl, so none can be an asymmetric centre.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Manage_2",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.65,
+  "decisive_error": "The figure shows only the four BSC perspectives (Financial, Customer, Internal Business Processes, Learning & Growth) and lists no KPI categories. The label 'technology' cannot be derived from the image, and the model's choice of 'project management' is no less supported by it.",
+  "misread_fact": "",
+  "visual_info_required": "The four perspective boxes of the Balanced Scorecard diagram; they do not determine which of the listed KPI areas is 'not included'.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Math_19",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.55,
+  "decisive_error": "The model says the spanning tree \"consists of edges e2, e4, e5, and e7\". The tree drawing has 5 edges, corresponding to e1, e2, e3, e5 and e6, so there should be 5 fundamental cut sets. From this wrong tree, the model's cut sets are all {e1, e8} and it picks a 3-set option.",
+  "misread_fact": "Model: the tree has 4 edges, e2, e4, e5, e7. Screenshot: the tree has 5 edges, x-top-left-top-right, x-right and x-bottom-left-bottom-right (e2, e3, e5, e1, e6).",
+  "visual_info_required": "Which edges of the graph make up the 5-edge spanning tree (e1, e2, e3, e5, e6), and the chords e4, e7, e8 that cross each fundamental cut.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Manage_126",
+  "root_cause": "perception",
+  "perception_kind": "figure",
+  "confidence": 0.7,
+  "decisive_error": "The model describes picture 1 as \"The child is wearing an oxygen mask first\" and picture 2 as \"The adult is wearing an oxygen mask first, indicating a focus on their own well-being\". Picture 1 (top-left) shows only the adult masked while the child goes without. Picture 2 (top-right) shows the adult wearing his mask and putting one on the child, which is the reconciliation. The model then maps options to pictures arbitrarily (\"Option C (8): This corresponds to Image 3\").",
+  "misread_fact": "Model: in image 1 the child is masked first, and in image 2 only the adult is masked. Screenshot: in image 1 only the adult is masked; in image 2 both adult and child have masks; in image 3 the unmasked adult masks the child.",
+  "visual_info_required": "Who is wearing a mask in each of the three cartoons, and their left-to-right, top-to-bottom order (the top-right cartoon, where both are masked, is picture 2).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_174",
+  "root_cause": "ambiguous",
+  "perception_kind": "",
+  "confidence": 0.7,
+  "decisive_error": "The question as rendered asks for a shared characteristic of garlic, onions and leeks. 'Edible' (the model's choice), 'Aromatic' and 'Biotic' are all literally true of them. The label 'Biotic' only makes sense if the question refers to the rust disease shown on the leaf, which the question text does not say.",
+  "misread_fact": "",
+  "visual_info_required": "The orange pustules on the allium leaf (rust, a biotic fungal disease), which is what the gold answer appears to refer to.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ }
+]

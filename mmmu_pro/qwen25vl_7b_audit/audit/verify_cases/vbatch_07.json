@@ -1,0 +1,66 @@
+[
+ {
+  "id": "test_Sociology_155",
+  "subject": "Sociology",
+  "question": "Which of the following types of <image 1> does not reside primarily in a leader?",
+  "options": {
+   "A": "Dictatorial",
+   "B": "Traditional",
+   "C": "Charismatic",
+   "D": "Rational-legal"
+  },
+  "correct_answer": "D",
+  "model_answer": "B",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Sociology_155_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/test_Sociology_155_ref1.png"
+  ],
+  "model_reasoning": "To determine which type of authority does not primarily reside in a leader, let's analyze each option:\n\n(A) Dictatorial - This type of authority is characterized by a leader who holds absolute power and makes decisions without consultation. It is often associated with a single individual who has complete control over the group or organization.\n\n(B) Traditional - This type of authority is based on long-standing customs, traditions, and established practices. It relies on the respect for tradition rather than the personal qualities of the leader.\n\n(C) Charismatic - This type of authority is based on the personal魅力 and appeal of the leader. Followers are drawn to the leader's personality, vision, and ability to inspire others.\n\n(D) Rational-legal - This type of authority is based on rules, laws, and formal procedures. It is structured around a hierarchical system where decisions are made according to established rules and regulations.\n\nGiven these definitions, traditional authority is the one that does not primarily reside in a leader but rather in the established customs and practices of the group or society.\n\nAnswer: B",
+  "first_pass": {
+   "root_cause": "knowledge",
+   "perception_kind": "",
+   "confidence": 0.7,
+   "decisive_error": "The model claims 'traditional authority is the one that does not primarily reside in a leader but rather in the established customs'. In Weber's typology, traditional authority is vested in the person of the traditional ruler, while rational-legal authority resides in the office and rules, which the model itself describes as 'based on rules, laws, and formal procedures'.",
+   "misread_fact": "",
+   "secondary_cause": "reasoning",
+   "gold_questionable": false
+  },
+  "review_type": "control"
+ },
+ {
+  "id": "validation_Sociology_20",
+  "subject": "Sociology",
+  "question": "How would a visitor in <image 1> from a rural Canadian town act and feel on this crowded Tokyo train?",
+  "options": {
+   "A": "frustrated",
+   "B": "anxious",
+   "C": "understandable",
+   "D": "indifferent",
+   "E": "overwhelmed",
+   "F": "excited",
+   "G": "sad",
+   "H": "happy",
+   "I": "curious",
+   "J": "feel it is being rude"
+  },
+  "correct_answer": "J",
+  "model_answer": "E",
+  "response_cut_off": false,
+  "screenshot": "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Sociology_20_screenshot.png",
+  "reference_images": [
+   "/root/eidos/mmmu_pro/qwen25vl_7b_audit/audit/images/validation_Sociology_20_ref1.png"
+  ],
+  "model_reasoning": "To determine how a visitor from a rural Canadian town would act and feel on this crowded Tokyo train, let's consider the following:\n\n1. **Frustration**: Rural visitors might find the crowded conditions frustrating due to the lack of personal space.\n2. **Anxiety**: The crowdedness could make them anxious about safety or the possibility of getting lost in such a busy environment.\n3. **Understanding**: They might understand that this is a common occurrence in urban areas but still find it unusual.\n4. **Indifference**: It's unlikely they would be indifferent as the situation seems unusual for them.\n5. **Overwhelmed**: The crowdedness could overwhelm them due to the sensory overload and the unfamiliarity of the setting.\n6. **Excitement**: While possible, excitement is less likely given the crowded nature of the train.\n7. **Sadness**: Sadness is not a typical reaction to being in a crowded train.\n8. **Happiness**: Happiness is also less likely given the crowded conditions.\n9. **Curiosity**: Curiosity might be present, but it's not the primary emotion one would expect in such a situation.\n10. **Feeling it is rude**: This is an extreme reaction and not typically how people would act in such a scenario.\n\nGiven these considerations, the most likely emotions would be frustration, anxiety, or feeling overwhelmed. However, since the question asks for the most fitting option, \"overwhelmed\" seems the most appropriate as it captures the sense of being unable to cope with the situation.\n\nAnswer: E",
+  "first_pass": {
+   "root_cause": "ambiguous",
+   "perception_kind": "",
+   "confidence": 0.7,
+   "decisive_error": "The model picks \"overwhelmed\" and dismisses J as \"an extreme reaction\". The question asks for a subjective feeling with several defensible answers (frustrated, anxious, overwhelmed), and the gold \"feel it is being rude\" reflects one textbook's framing of personal-space norms. The question cannot be answered from the image alone.",
+   "misread_fact": "",
+   "secondary_cause": "knowledge",
+   "gold_questionable": true
+  },
+  "review_type": "ambiguous"
+ }
+]

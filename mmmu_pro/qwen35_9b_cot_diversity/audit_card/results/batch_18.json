@@ -1,0 +1,162 @@
+[
+ {
+  "id": "validation_Diagnostics_and_Laboratory_Medicine_10",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "The model asserts 'central areas of pink, amorphous material surrounded by cellular infiltrates ... characteristic of caseating granulomas' and picks TB; the image is a whole-slide scan thumbnail of five tissue fragments in which no granulomas, necrosis or organisms can be resolved, so the gold (Trypanosomiasis) cannot be derived from the image either.",
+  "misread_fact": "",
+  "visual_info_required": "High-power histologic features (organisms/inflammatory pattern) that are not resolvable in this low-magnification slide overview.",
+  "secondary_cause": "perception",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Architecture_and_Engineering_312",
+  "root_cause": "calculation",
+  "confidence": 0.85,
+  "decisive_error": "Coordinates and angles were read correctly and the intersection set-up is right, but the model evaluated it with 5-digit rounded sines ('0.82086 x 0.74923 / 0.97128' etc.) and got 'Result 11.6 mm'; the exact computation gives 14.0 mm (its own differential estimate gave ~14 mm, which it discarded).",
+  "misread_fact": "",
+  "visual_info_required": "The station coordinates of A and B and the before/after horizontal angles BAC and ABC from Table 9.2.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Psychology_293",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "Danny's quote is read correctly, but the model maps 'I will be the master of construction paper and glue' to 'Mastery motivation' ('a pun intended to signal Mastery'), rejecting achievement motivation as merely 'the umbrella term'; the key treats striving to accomplish/master the task as achievement motivation.",
+  "misread_fact": "",
+  "visual_info_required": "Danny's 12:12 quotation in the observation table.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Basic_Medical_Science_269",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "'I see large, polygonal cells with distinct cell borders ... numerous dark, round-to-oval structures which are likely nuclei' and 'There are no clear Haversian systems' - it took the osteons for cells and their central canals for nuclei.",
+  "misread_fact": "Model: sheet of tightly packed polygonal/columnar cells with nuclei, no Haversian systems. Image: ground compact bone with concentric lamellae around Haversian canals, cement lines, and tiny lacunae dotted through the matrix.",
+  "visual_info_required": "Recognise osteons: concentric lamellae with lacunae around central Haversian canals.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_90",
+  "root_cause": "reasoning",
+  "confidence": 0.6,
+  "decisive_error": "The model correctly identifies the blue area as the rhea's range and recognises a rhea photo, but ignores the explicit option-to-image mapping (B = <image 5>) and assumes 'A=1, B=2, C=3, D=4', after also mis-ordering the photos ('Image 1: Shows an emu... Image 2: Shows an ostrich' and a non-existent second rhea).",
+  "misread_fact": "",
+  "visual_info_required": "Blue area is South America (rhea range) and which of the four bird photos is the rhea (image 5, option B).",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_4",
+  "root_cause": "perception",
+  "confidence": 0.9,
+  "decisive_error": "'The numbers are a 3 over a 4. This indicates a 3/4 time signature.' The staff shows 2/4; the model also misread the dotted-eighth/sixteenth groups and then forced the notes into 4 bars of 3 beats.",
+  "misread_fact": "Model: time signature 3/4 (and plain eighth/sixteenth pairs). Image: time signature 2/4 with dotted-eighth + sixteenth pairs, quarter notes, a quarter rest and three half notes, totalling 14 beats = 7 bars.",
+  "visual_info_required": "The 2/4 time signature and the duration of each note/rest, with no bar lines drawn.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Marketing_40",
+  "root_cause": "reasoning",
+  "confidence": 0.75,
+  "decisive_error": "'Since the samples are matched by year, this is a paired t-test' - it tests equality of means (t~45) instead of the chi-square test of homogeneity that the 'same distribution' wording and the row/column totals call for; the year-wise proportions are nearly identical, so the null is not rejected.",
+  "misread_fact": "",
+  "visual_info_required": "The EU and US yearly values with row and column totals (a contingency table).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Public_Health_243",
+  "root_cause": "knowledge",
+  "confidence": 0.8,
+  "decisive_error": "The timeline is read correctly, but the model invents its own definition ('Infection Window Period typically begins with the first onset of symptoms') and picks tachypnea on 8/18; under the NHSN definition the window is set by the first positive diagnostic test - here the first chest imaging on 8/21 - with signs/symptoms used only when no diagnostic test exists.",
+  "misread_fact": "",
+  "visual_info_required": "The dated events on the timeline, in particular the first CXR with new infiltrate on 8/21 versus tachypnea on 8/18.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Economics_26",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model's analysis (a = intercept so C shifts up; b = slope so C gets steeper, answer F) is the standard reading of C = a + bY and matches the graph; the labelled answer G ('shifts upwards' for a rise in b) looks defective, and the image does not define a and b otherwise.",
+  "misread_fact": "",
+  "visual_info_required": "The straight consumption line with intercept 10 and slope (40-10)/50; a and b are not labelled in the graph.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Biology_195",
+  "root_cause": "ambiguous",
+  "confidence": 0.55,
+  "decisive_error": "The model correctly sees that individual 3 is shaded (affected) and concludes 'Individual 3 is affected, so he is homozygous recessive, not a carrier' -> False. The statement about an affected individual being 'a carrier' is ill-posed (the unaffected individuals who must be carriers are 4, 8's children and 16), so the gold 'True' is not clearly derivable.",
+  "misread_fact": "",
+  "visual_info_required": "Which individuals are shaded and the parent-child links (3 shaded, 4 unshaded, children 11 and 12 affected; 15 x 16 unaffected with affected 18).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Agriculture_169",
+  "root_cause": "knowledge",
+  "confidence": 0.6,
+  "decisive_error": "The model describes the leaves roughly correctly (leaflets 'half green half yellow', whole yellow leaflets) but labels this 'mottle or mosaic pattern is characteristic of viral infections', dismissing chimera as 'less likely'; sharply bounded straight-edged yellow/green sectors are the signature of a genetic chimera/somatic mutation, not a virus mosaic.",
+  "misread_fact": "",
+  "visual_info_required": "The yellow areas are large, sharp-edged sectors splitting leaflets along straight lines (plus the normal pale chevron), not diffuse mottling.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Energy_and_Power_33",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "'The label 20 cm is next to the oil layer. So depth of oil = 0.2 m ... 60 cm is next to the water layer', giving a total liquid depth of 80 cm; it noticed '80 cm' but never assigned it. Subsequent method (p_cg = F/A minus hydrostatic head) is correct and would give ~58.8 kPa with the right depths.",
+  "misread_fact": "Model: oil 20 cm, water 60 cm, panel centroid 45 cm into water. Image: three stacked dimensions 20 cm (air), 60 cm (SAE 30 oil), 80 cm (water), so centroid is under 60 cm oil + 65 cm water.",
+  "visual_info_required": "The thickness of each layer (air 20 cm, oil 60 cm, water 80 cm) and that the 30 cm high panel sits at the bottom of the water.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Diagnostics_and_Laboratory_Medicine_68",
+  "root_cause": "perception",
+  "confidence": 0.8,
+  "decisive_error": "'So the sequence is: QRS -> T -> [Boxed Wave] -> P -> QRS' - the model claims a separate P wave lies between the highlighted wave and the next QRS. There is none: the boxed deflection is itself the wave immediately preceding the QRS.",
+  "misread_fact": "Model: boxed wave lies after the T wave and before a further P wave (hence U wave). Image: the boxed upright wave sits directly before the next QRS spike, with the small T wave earlier after the preceding QRS - it is the P wave.",
+  "visual_info_required": "The position of the highlighted box relative to the adjacent QRS complexes (immediately before a QRS).",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Clinical_Medicine_278",
+  "root_cause": "ambiguous",
+  "confidence": 0.9,
+  "decisive_error": "No error in the model's chain: chronic fever, night sweats, weight loss, hemoptysis, upper-lobe infiltrates and a granuloma with Langhans-type giant cells point to M. tuberculosis (E). The labelled answer 'Streptococcus pneumoniae' is inconsistent with both vignette and image.",
+  "misread_fact": "",
+  "visual_info_required": "Granulomatous inflammation with epithelioid histiocytes and multinucleated giant cells in the lung section.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Agriculture_22",
+  "root_cause": "knowledge",
+  "confidence": 0.7,
+  "decisive_error": "The dark, warty, corky outgrowths are described correctly, but the model attributes them to fungi ('whether it's Cytospora or Hymenoscyphus, the answer is Fungal disease') and only briefly mentions bacteria; these erumpent corky knots on ash are bacterial canker (Pseudomonas savastanoi pv. fraxini).",
+  "misread_fact": "",
+  "visual_info_required": "Dark, rough, erumpent corky knots/cankers scattered on the smooth bark of a young ash stem.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Physics_401",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "The model correctly identifies a converging (positive meniscus) lens and correctly notes that 'A, B, C, D, E, H are all possible', then arbitrarily picks C; the question is a multi-answer item forced into single choice, and the gold B is only one of several equally valid options.",
+  "misread_fact": "",
+  "visual_info_required": "The lens is a crescent/meniscus shape thicker at the centre than at the tips, i.e. converging.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": true
+ }
+]

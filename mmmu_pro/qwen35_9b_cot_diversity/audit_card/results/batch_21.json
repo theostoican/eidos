@@ -1,0 +1,162 @@
+[
+ {
+  "id": "test_Chemistry_461",
+  "root_cause": "perception",
+  "confidence": 0.75,
+  "decisive_error": "The model decides 'C1 is always sp3 ... So the OH group is ... not resonance stabilizing', then ranks only by allylic conjugation and picks the bis-allylic cation of image 4.",
+  "misread_fact": "Model: 'In Image A, same. So C1 is always sp3' (no double bond at the OH carbon in any structure). Image: in images 1 and 2 the OH-bearing carbon is part of a ring C=C (enol); in image 2 the cation is conjugated through both double bonds to that carbon, so the charge is delocalised onto the C-OH carbon and stabilised by the oxygen lone pair.",
+  "visual_info_required": "Position of the two ring double bonds and of the + charge relative to the OH-bearing carbon in each structure (whether the OH carbon is sp2 and in conjugation with the cation).",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Manage_10",
+  "root_cause": "ambiguous",
+  "confidence": 0.7,
+  "decisive_error": "Model picks 'may lead to price reductions' after weighing B, C and D as all valid benefits (and inventing an answer key); the gold 'Improve output ratio' is not distinguishable from the other options, all of which are commonly listed benefits of economies of scale.",
+  "misread_fact": "",
+  "visual_info_required": "Only that average cost falls as output rises (already stated in the question); the image does not discriminate between the options.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Pharmacy_226",
+  "root_cause": "knowledge",
+  "confidence": 0.45,
+  "decisive_error": "Model cannot recall raltegravir or its synthesis ('This confirms the molecule in Image 2 is NOT Raltegravir. It is likely Imatinib') and falls back on a generic heuristic 'Standard answer for where to put diversity is the terminal aryl group. So A', instead of knowing the oxadiazole acyl group (C) is introduced in the last step.",
+  "misread_fact": "",
+  "visual_info_required": "The labelled positions A-D on raltegravir (image 2) and which fragment is attached last in the synthetic scheme; image 1 shows two unrelated dipeptide-like structures rather than a real scheme, so the answer effectively requires prior knowledge of the synthesis.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Agriculture_210",
+  "root_cause": "ambiguous",
+  "confidence": 0.65,
+  "decisive_error": "Model dismisses 'D. Confused: Not a biological term' and picks 'Dehydrated' from the rolled/drooping leaves; the gold 'Confused' cannot be derived from the image or the question and the option set is ill-formed.",
+  "misread_fact": "",
+  "visual_info_required": "Leaves are long, green, rolled/drooping without blistering or reddening; nothing in the image identifies 'confused' as the cause.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Literature_23",
+  "root_cause": "knowledge",
+  "confidence": 0.55,
+  "decisive_error": "Model says 'Option H \"Complex multiple plots\" is a bit vague ... \"Parallel narratives\" is a standard term' and chooses F; it does not know the specific textbook label ('complex multiple plots') used for simultaneous nonlinear plots as in Holes.",
+  "misread_fact": "",
+  "visual_info_required": "Nothing decisive: the image is just a picture of a hole alluding to the book title; the answer rests on the textbook term.",
+  "secondary_cause": "ambiguous",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Materials_392",
+  "root_cause": "perception",
+  "confidence": 0.7,
+  "decisive_error": "In computing the couple the model takes both 250 N forces as inclined '60 deg with the horizontal' and 'assuming they act on the same vertical line', giving M = 250*150*cos60 = 18.75 N.m; it then doubles M ad hoc to match an option.",
+  "misread_fact": "Model: forces at 60 deg from horizontal, applied on the same vertical line 150 mm apart (M = 18.75 N.m). Image: the 60 deg angles are drawn between the force arrows and the vertical edges of the leg, and the forces act on opposite faces of the 75 mm wide leg, so M = 250 sin60(0.15) + 250 cos60(0.075) = 41.85 N.m; also 162.5 mm is the inner radius (arrow to the inner surface), which the model first treated as centroidal.",
+  "visual_info_required": "Force angles relative to the vertical leg, the 150 mm vertical and 75 mm horizontal offsets between the forces, the 162.5 mm inner radius and the 50x75 mm section orientation.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Energy_and_Power_378",
+  "root_cause": "ambiguous",
+  "confidence": 0.5,
+  "decisive_error": "Model sets up Hagen-Poiseuille with head = pipe length = 20 cm and mu = 1.0e-3 Pa.s, getting 0.0139 m^3/h, then picks the nearest option D (0.0150); the gold 0.0107 corresponds to the same formula with a different unstated viscosity (~1.3e-3 Pa.s) or source-specific property values, not given in the question.",
+  "misread_fact": "",
+  "visual_info_required": "The 20 cm vertical pipe length/head from the figure (read correctly by the model).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "test_Music_322",
+  "root_cause": "perception",
+  "confidence": 0.85,
+  "decisive_error": "Model misreads the staves: it treats example C as 'two distinct patterns separated by a double bar line' (D major + a flat scale) and example D as 'Bass clef. Notes: D2, D#2, E3, E#3 ...' i.e. a single chromatic/mixed pattern, so it selects C.",
+  "misread_fact": "Model: C contains two scales separated by a double bar; D is a single bass-clef chromatic-like pattern. Image: A, B, C are each one line of stacked thirds; D (treble clef) shows two simultaneous voices - lower D E F# G A B C# D (D major) and upper B C# D E F# G A B (B minor) - the major/minor pair.",
+  "visual_info_required": "The pitches and accidentals of both voices in each of the four examples, to see that D stacks a major scale with its relative minor.",
+  "secondary_cause": "",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Music_20",
+  "root_cause": "perception",
+  "confidence": 0.45,
+  "decisive_error": "Model mis-transcribes the rhythms and judges meter from imagined beaming: 'Fragment A: Shows notes beamed in groups of four sixteenth notes ... Simple Meter' and 'Fragment C ... a bracket with a number 3 (a triplet)'; it then keeps only B and D.",
+  "misread_fact": "Model: A has four beamed sixteenths; C ends with a '3' triplet bracket. Image: A's final group is four beamed eighth notes preceded by sixteenth rests/notes, and C has no tuplet number at all (only D carries a '4'); total durations of the fragments do not fit simple meters.",
+  "visual_info_required": "Exact note and rest values of each fragment to sum the bar length and infer the (compound) meter.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "validation_Chemistry_29",
+  "root_cause": "perception",
+  "confidence": 0.6,
+  "decisive_error": "Model assumes 'Path: C(OMe) -> C -> C -> C(OH). That's a 1,4 relationship. Let's assume all are 1,4-disubstituted' and reads image 4 as 'OMe bond is Slanted Down -> Axial (Trans-1,4 aa)', so it never considers the H-bonded cis-1,3-diaxial structure and picks the diequatorial image 1.",
+  "misread_fact": "Model: substituents are 1,4 and in image 4 the OMe is slanted down (trans-diaxial). Image: substituents are on 1,3-related carbons, and in image 4 both OH and OMe are vertical (axial) bonds pointing up on the same face - a cis-1,3-diaxial arrangement allowing an intramolecular O-H...O hydrogen bond.",
+  "visual_info_required": "Relative ring positions (1,3) of OH and OMe and whether each bond is axial or equatorial and on which face, to spot the syn-diaxial H-bonded isomer.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Geography_45",
+  "root_cause": "ambiguous",
+  "confidence": 0.65,
+  "decisive_error": "Model correctly identifies mechanised harvesting (combine, tractor, grain cart) and answers petroleum (diesel); the gold 'natural gas' is not supported by the image and is at best an indirect fertiliser argument.",
+  "misread_fact": "",
+  "visual_info_required": "That the image shows mechanised grain harvesting with a combine and tractor-drawn grain cart.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Music_21",
+  "root_cause": "perception",
+  "confidence": 0.5,
+  "decisive_error": "Model reads the bracketed notes as 'Third Horn ... sharp accidental ... written note is C#' and 'Violin II ... fourth line ... D', then transposes the F horn down only a major second, giving B-D minor 3rd.",
+  "misread_fact": "Model: horn III written C#, violin II D. Image: bracket 3 joins horn III's written C (no sharp on that note; horn staff has no key signature) to violin II's note in the third space, which is C# under the two-sharp key signature; horn sounds F, giving F-C# = augmented 5th.",
+  "visual_info_required": "The written pitches at bracket 3 in bar 11 for horn III (in F) and violin II, including key signature/accidentals, then transposition of the horn.",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Architecture_and_Engineering_442",
+  "root_cause": "ambiguous",
+  "confidence": 0.75,
+  "decisive_error": "Model's virtual-work solution (sum of M*m integrals = 705.3 kN^2.m^3, EI = 40000 kN.m^2 -> 17.6 mm) is correct for the stated I = 200e6 mm^4; the gold 44.1 mm is reproduced only with I = 80e6 mm^4, so the stated data and key are inconsistent and the model just guessed the nearest multiple.",
+  "misread_fact": "",
+  "visual_info_required": "Frame geometry (3 m and 4 m horizontal, 4 m rise), pin at A, roller at C, 60 kN vertical load at B - all read correctly by the model.",
+  "secondary_cause": "",
+  "gold_questionable": true
+ },
+ {
+  "id": "validation_Clinical_Medicine_24",
+  "root_cause": "knowledge",
+  "confidence": 0.5,
+  "decisive_error": "Model rejects the correct option outright with 'E. Localized ileus: Ileus is generalized' and then interprets the few dilated loops as a 'step-ladder' small bowel obstruction, not recognising the sentinel-loop pattern as localized ileus.",
+  "misread_fact": "",
+  "visual_info_required": "A few dilated gas-filled bowel loops confined to the left upper/mid abdomen (sentinel loops) with gas elsewhere not diffusely distended and no stacked step-ladder pattern.",
+  "secondary_cause": "perception",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Pharmacy_45",
+  "root_cause": "perception",
+  "confidence": 0.55,
+  "decisive_error": "Model reads the curve crossing -25 C at about x = 1.13 ('At x=1.13 ... y looks like -25 or -26') using B at (1.11, -17) and linear interpolation to C; on the graph the concave curve reaches -25 C nearer 1.14.",
+  "misread_fact": "Model: curve at -25 C is at density ~1.13 (B at about -17 C). Image: B sits at about -15.5 C / 1.105 and the curve bows above the B-C chord, crossing -25 C at roughly 1.14 g/cm^3.",
+  "visual_info_required": "The x-coordinate of the curve at y = -25 C, read precisely against the 0.02-spaced density axis.",
+  "secondary_cause": "reasoning",
+  "gold_questionable": false
+ },
+ {
+  "id": "test_Economics_210",
+  "root_cause": "reasoning",
+  "confidence": 0.65,
+  "decisive_error": "Model itself notes that for a cash deposit 'the immediate change in Money Supply is 0' and that the bank may lend nothing, yet concludes 'the minimum increase is the initial $100 deposit itself', treating the deposit as new money.",
+  "misread_fact": "",
+  "visual_info_required": "Balance-sheet figures: reserves 882, loans 1218, deposits 2100 (read correctly).",
+  "secondary_cause": "knowledge",
+  "gold_questionable": false
+ }
+]
