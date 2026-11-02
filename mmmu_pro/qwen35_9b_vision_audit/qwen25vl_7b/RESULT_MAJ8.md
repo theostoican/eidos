@@ -79,7 +79,7 @@ Of the 104 losses whose greedy answer was also wrong, the vote's leading wrong a
 | test_Marketing_130 | C | B B C B C B B C (gold C) | perception |
 | validation_Mechanical_Engineering_2 | C | D B B A B B B B (gold A) | reasoning |
 
-## G. Against Qwen3.5-9B (standard setting, model-card sampling, 8 samples; section B of `qwen35_9b_cot_diversity/outputs/RESULT_CARD_FAILURES_AUDIT.md`)
+## G. Against Qwen3.5-9B (standard setting, model-card sampling, 8 samples; section B of `../standard_audit/outputs/RESULT_CARD_FAILURES_AUDIT.md`)
 
 | | 7B, these 200 questions | 9B, these 200 questions | 9B, all questions |
 |---|---|---|---|

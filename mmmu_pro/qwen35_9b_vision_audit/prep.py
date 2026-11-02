@@ -3,8 +3,8 @@
 
   python prep.py [--vision GLOB] [--k 8]   -> outputs/questions.json (+ a printed summary)
 
-Vision: the rows generate.sh writes (outputs/vision_card.jsonl, or committed shards cots/vision_card*.jsonl.gz).
-Standard: cots/card_t10.shard*.jsonl.gz, the model-card arm whose vote failures ../qwen35_9b_cot_diversity/audit_card
+Vision: the rows generate.sh writes (gen/outputs/vision_card.jsonl, or the committed shards cots/vision_card*.jsonl.gz).
+Standard: ../qwen35_9b_cot_diversity/cots/card_t10.shard*.jsonl.gz (on main), the model-card arm whose vote failures standard_audit/audit_card
 audited (its labels are attached as standard_root_cause). Both settings are scored exactly like the 9B analysis
 (card_failures.py): common/analyze.parse_answer on finished samples (cut-off or rejected samples are spoiled ballots),
 the vote by analyze.majk_cell (plurality; a tie goes to the answer reached first), and the groups
@@ -16,7 +16,7 @@ import argparse, collections, glob, gzip, json, random, sys
 from pathlib import Path
 import numpy as np
 
-HERE = Path(__file__).resolve().parent; NINEB = HERE.parent / "qwen35_9b_cot_diversity"
+HERE = Path(__file__).resolve().parent; NINEB = HERE.parent / "qwen35_9b_cot_diversity"; STD = HERE / "standard_audit"
 sys.path.insert(0, str(HERE.parent / "common"))
 from analyze import parse_answer, majk_cell
 
@@ -51,7 +51,7 @@ def summarize(b, g, rng):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--vision", default=str(NINEB / "outputs" / "vision_card.jsonl") + "," + str(NINEB / "cots" / "vision_card*.jsonl.gz"),
+    ap.add_argument("--vision", default=str(HERE / "gen" / "outputs" / "vision_card.jsonl") + "," + str(HERE / "cots" / "vision_card*.jsonl.gz"),
                     help="comma-separated globs of the vision rows")
     ap.add_argument("--standard", default=str(NINEB / "cots" / "card_t10.shard*.jsonl.gz"))
     ap.add_argument("--k", type=int, default=8); ap.add_argument("--out", default=str(HERE / "outputs" / "questions.json"))
@@ -65,7 +65,7 @@ def main():
                 V[q]["ballots"].update(v["ballots"]); V[q]["tokens"].update(v["tokens"])
             else: V[q] = v
     S = load(a.standard)
-    labels = json.load(open(NINEB / "audit_card" / "final_labels.json"))
+    labels = json.load(open(STD / "audit_card" / "final_labels.json"))
     rng = random.Random(0); out = {}; short = []
     for q in sorted(V):
         v = V[q]; idx = sorted(v["ballots"])
@@ -91,9 +91,9 @@ def main():
     print(f"  vision16  on {len(sub)} questions with 16 samples: " + (f"maj@16 {np.mean([r['vision16']['vote'] for r in sub]):.4f}  "
           f"pass@16 {np.mean([r['vision16']['pass_k'] for r in sub]):.4f}  vote losses {sum(r['vision16']['cat'] in 'CDE' for r in sub)}"
           f"  (their maj@8 {np.mean([r['vision8']['vote'] for r in sub]):.4f})" if sub else "none yet"))
-    old = json.load(open(NINEB / "outputs" / "card_failures_questions.json"))   # check: the standard side matches the 9B analysis
+    old = json.load(open(STD / "outputs" / "card_failures_questions.json"))   # check: the standard side matches the 9B analysis
     agree = sum(float(old[q]["vote"]) == out[q]["standard8"]["vote"] for q in both if q in old)
-    print(f"  check: standard-run votes agree with outputs/card_failures_questions.json on {agree}/{sum(q in old for q in both)}")
+    print(f"  check: standard-run votes agree with standard_audit/outputs/card_failures_questions.json on {agree}/{sum(q in old for q in both)}")
 
 if __name__ == "__main__":
     main()

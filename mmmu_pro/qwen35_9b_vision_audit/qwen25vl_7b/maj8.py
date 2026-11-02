@@ -1,7 +1,7 @@
 #!/usr/bin/env python
 """Where Qwen2.5-VL-7B loses the 8-sample majority vote on MMMU-Pro (vision), and why.
 
-Every question is put in the same groups as the Qwen3.5-9B analysis (../qwen35_9b_cot_diversity/card_failures.py):
+Every question is put in the same groups as the Qwen3.5-9B analysis (../standard_audit/card_failures.py):
 A solid right (vote right, 7-8/8 correct) | B right, contested | C outvoted (correct sampled, vote lost) |
 D never right, one consistent wrong answer (>=5/8) | E never right, scattered.
 The vote splits ties: a question scores 1/k when the gold answer is one of k tied leaders, and the vote counts as
@@ -161,11 +161,11 @@ def report(a):
         L += ["", f"## F. Questions greedy got right but the vote lost ({len(newl)})\n", "| id | group | ballots | root cause |", "|---|---|---|---|"]
         for q in newl:
             L.append(f"| {q} | {C[q]['cat']} | {' '.join(x or '-' for x in B[q])} (gold {gold[q]}) | {cause[q] or 'not audited yet'} |")
-    nine = HERE.parent / "qwen35_9b_cot_diversity" / "outputs"
+    nine = HERE.parent / "standard_audit" / "outputs"
     Q9 = json.load(open(nine / "card_failures_questions.json")); l9 = [q for q, v in Q9.items() if v["cat"][0] in LOSS]
     k9 = collections.Counter(Q9[q]["cat"][0] for q in l9); s9 = [q for q in qs if q in Q9]
     L += ["", "## G. Against Qwen3.5-9B (standard setting, model-card sampling, 8 samples; section B of "
-          "`qwen35_9b_cot_diversity/outputs/RESULT_CARD_FAILURES_AUDIT.md`)\n",
+          "`../standard_audit/outputs/RESULT_CARD_FAILURES_AUDIT.md`)\n",
           "| | 7B, these 200 questions | 9B, these 200 questions | 9B, all questions |", "|---|---|---|---|",
           f"| maj@8 | {np.mean([C[q]['vote'] for q in qs]):.3f} | {np.mean([float(Q9[q]['vote']) for q in s9]):.3f} | "
           f"{np.mean([float(v['vote']) for v in Q9.values()]):.3f} |",

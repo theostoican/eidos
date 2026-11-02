@@ -1,6 +1,8 @@
 # Handoff: why Qwen3.5-9B fails on MMMU-Pro **vision**, and what majority voting can and cannot fix
 
-**For:** the next Claude agent, on a machine with H100s (or other ≥80 GB GPUs). Everything needed is in this repo.
+**For:** the next Claude agent, on a machine with H100s (or other ≥80 GB GPUs). Everything needed is in this folder,
+plus two things already on main that it only reads: `../qwen35_9b_cot_diversity/cots/card_t10.shard*.jsonl.gz` and
+`../common/analyze.py`. **Keep all new work inside this folder.**
 **Owner:** Theo Stoican. Ask before spending money or pushing.
 
 ## The task in one paragraph
@@ -19,10 +21,10 @@ the same model on the same questions with typed text vs a screenshot, and a root
 
 | what | where |
 |---|---|
-| Standard-setting run, same model and sampling (1,729 questions × 8) | `../qwen35_9b_cot_diversity/cots/card_t10.shard*.jsonl.gz` |
-| Its audit of all 464 vote failures (two passes) | `../qwen35_9b_cot_diversity/outputs/RESULT_CARD_FAILURES_AUDIT.md`, labels in `../qwen35_9b_cot_diversity/audit_card/final_labels.json`, instructions in `audit_card/*.md` |
-| The same method on Qwen2.5-VL-7B, vision setting, 200 questions, greedy + 8 samples | `../qwen25vl_7b_audit/RESULT.md`, `RESULT_MAJ8.md`, `charts/` |
-| The generator (vision support added in this PR) | `../qwen35_9b_cot_diversity/cot_gen_stream.py --setting vision` (prompt code in `cot_gen.py`) |
+| Standard-setting run, same model and sampling (1,729 questions × 8), on main | `../qwen35_9b_cot_diversity/cots/card_t10.shard*.jsonl.gz` |
+| Its audit of all 464 vote failures (two passes) | `standard_audit/outputs/RESULT_CARD_FAILURES_AUDIT.md`, labels in `standard_audit/audit_card/final_labels.json`, instructions in `standard_audit/audit_card/*.md` (see `standard_audit/README.md`) |
+| The same method on Qwen2.5-VL-7B, vision setting, 200 questions, greedy + 8 samples | `qwen25vl_7b/RESULT.md`, `RESULT_MAJ8.md`, `charts/` |
+| The generator: the repo's `cot_gen.py` / `cot_gen_stream.py` with `--setting vision` added | `gen/` (with `serve.sh` and the engine settings `serve_gpu*.env`) |
 
 Findings so far that this run should confirm or refute on a strong thinking model:
 - **9B, standard setting:**
@@ -56,7 +58,7 @@ Findings so far that this run should confirm or refute on a strong thinking mode
   which would take 5–6 days, so don't.
 - **Disk:** about 30 GB for the model and data, plus about 1 GB of output.
 - **Software:** Python 3.12; `vllm==0.30.0` (the standard run used 0.26; both load Qwen3.5); `datasets`, `aiohttp`,
-  `numpy`, `scipy`, `pillow`, `matplotlib`. `serve.sh` activates `/venv/vllm` if it exists, otherwise the current environment.
+  `numpy`, `scipy`, `pillow`, `matplotlib`. `gen/serve.sh` activates `/venv/vllm` if it exists, otherwise the current environment.
 - **Audit:** each case cost about 7k subagent tokens in the first pass and about 8k in the second. The audited set is
   every question lost at maj@16 or maj@8; with accuracy around 0.6–0.7 expect 500–700 of them. That's about 35–45
   first-pass batches, about 20 review batches, about 6–8M tokens. Run
@@ -78,7 +80,7 @@ real run.
 ```bash
 ENV_FILE=serve_gpu0.env OUT=smoke_vision ./generate.sh 1 8 --limit 6 --max-tokens 4096
 ENV_FILE=serve_gpu0.env OUT=smoke_vision ./generate.sh 1 16 --limit 6 --max-tokens 4096
-python prep.py --vision ../qwen35_9b_cot_diversity/outputs/smoke_vision.jsonl --out outputs/smoke_questions.json
+python prep.py --vision gen/outputs/smoke_vision.jsonl --out outputs/smoke_questions.json
 ```
 Check:
 - 96 rows: the second call logs `48 samples done, 48 to generate`;
@@ -88,7 +90,7 @@ Check:
 - no `[reject]` or `[error]` lines in the log;
 - the engine log has no `--reasoning-parser`.
 
-Then delete the smoke files (`../qwen35_9b_cot_diversity/outputs/smoke_vision*`, `outputs/smoke_questions.json`).
+Then delete the smoke files (`gen/outputs/smoke_vision*`, `gen/logs/smoke_vision*`, `outputs/smoke_questions.json`).
 
 **2. Generate, in two passes.** The first pass leaves a complete 8-sample set, the one compared with the standard
 run, even if the second pass is interrupted.
@@ -96,7 +98,7 @@ run, even if the second pass is interrupted.
 ./generate.sh 2 8        # samples 0-7 for every question (two GPUs; use 1 for one)
 ./generate.sh 2 16       # adds samples 8-15. Re-run either command to resume after any stop.
 ```
-Watch `../qwen35_9b_cot_diversity/logs/vision_card_metrics.jsonl` (tokens/s) and the `[gen] ... eta` lines. When done:
+Watch `gen/logs/vision_card_metrics.jsonl` (tokens/s) and the `[gen] ... eta` lines. When done:
 - 27,680 rows (1,730 × 16), none duplicated (the generator refuses duplicates);
 - cut-off share near the standard run's 0.2%;
 - no rejected prompts.
@@ -107,15 +109,15 @@ say so.
 **3. Commit the generations.** GitHub refuses files over 100 MB, so split them into gzip shards of under 50 MB, named
 like the standard run's:
 ```bash
-cd ../qwen35_9b_cot_diversity
-split -n l/24 -d --additional-suffix=.jsonl outputs/vision_card.jsonl cots/vision_card.shard && gzip cots/vision_card.shard*.jsonl
+mkdir -p cots && split -n l/24 -d --additional-suffix=.jsonl gen/outputs/vision_card.jsonl cots/vision_card.shard && gzip cots/vision_card.shard*.jsonl
 ls -la cots/vision_card.shard*   # each < 50 MB; raise 24 if not
 ```
-`prep.py` and `build_cases.py` read both `outputs/vision_card.jsonl` and `cots/vision_card*.jsonl.gz`, and refuse a
-sample present in both. So once the shards exist, move `outputs/vision_card.jsonl` out of the way.
+`prep.py` and `build_cases.py` read both `gen/outputs/vision_card.jsonl` and `cots/vision_card*.jsonl.gz`, and refuse a
+sample present in both. So once the shards exist, move `gen/outputs/vision_card.jsonl` out of the way (it is
+git-ignored).
 
 **4. Summarise.** `python prep.py` prints maj@8 for both settings and maj@16 for vision. Its last line must say the
-standard-run votes agree with `outputs/card_failures_questions.json` on all shared questions. If they don't, the
+standard-run votes agree with `standard_audit/outputs/card_failures_questions.json` on all shared questions. If they don't, the
 scoring has drifted from the standard analysis: stop and find out why.
 
 **5. Build the cases.** `python build_cases.py` writes one case for every question lost at maj@16 or at maj@8, into
@@ -154,8 +156,9 @@ back without a result; review those the same way. `report.py` warns while any ar
 labels. Spot-check at least two confirmed perception cases yourself against their screenshots, and say so in the
 summary.
 
-**9. Deliver.** Commit `RESULT.md`, `charts/`, `audit/` (without `audit/images/`, already in `.gitignore`),
-`outputs/questions.json` and the generation shards on a new branch. Push and give the owner the compare link; the
+**9. Deliver.** Commit, all inside this folder: `RESULT.md`, `charts/`, `audit/` (without `audit/images/`, already
+in `.gitignore`), `outputs/questions.json` and `cots/vision_card.shard*.jsonl.gz`. Use a new branch,
+`qwen35-9b-vision-results`, from main. `git diff --stat main` should list nothing outside this folder. Push and give the owner the compare link; the
 owner's token can push but not open PRs.
 
 ## Pitfalls (each one cost time before)

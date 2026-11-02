@@ -1,5 +1,5 @@
 #!/usr/bin/env python
-"""Charts for RESULT.md (Qwen3.5-9B, MMMU-Pro vision vs standard), in the style of ../qwen25vl_7b_audit/charts.py.
+"""Charts for RESULT.md (Qwen3.5-9B, MMMU-Pro vision vs standard), in the style of qwen25vl_7b/charts.py.
   python charts.py   (after report.py)  -> charts/*.png and charts/values.csv (every plotted number)
 1: how often the correct answer appears in the vision vote losses (primary vote: maj@16 once 16 samples exist), pass@1
    and pass@k, by audited root cause, with the standard setting's perception losses (8 samples) as a reference row;

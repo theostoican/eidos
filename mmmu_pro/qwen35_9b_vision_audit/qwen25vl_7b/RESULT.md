@@ -138,6 +138,6 @@ Same root cause for both models on 30 of 51 shared failures.
 
 - `src/`: the model's responses and the notebook's self-judge labels, recovered from commit c7e5858 (`mmmu_pro_out/raw_results.json`, `diagnosed_wrong.json`) and the notebook itself.
 - `build_cases.py`: the screenshot as the model saw it (Qwen2.5-VL resizing), the original figure(s) from MMMU-Pro standard (10 options) as reference, and the cases in batches of 16 (`audit/cases/`).
-- First pass: one Claude subagent per batch, following `audit/INSTRUCTIONS.md` (adapted from the Qwen3.5-9B audit, `../qwen35_9b_cot_diversity/audit_card/`), writing `audit/results/`. `audit/assemble.py` checks ids, the schema and that quoted passages occur in the case's own trace -> `audit/labels.json`.
+- First pass: one Claude subagent per batch, following `audit/INSTRUCTIONS.md` (adapted from the Qwen3.5-9B audit, `../standard_audit/audit_card/`), writing `audit/results/`. `audit/assemble.py` checks ids, the schema and that quoted passages occur in the case's own trace -> `audit/labels.json`.
 - `build_verify.py`: all perception and ambiguous / label-questionable calls plus 25 random controls -> `audit/verify_cases/`; second pass per `audit/VERIFY_INSTRUCTIONS.md` -> `audit/verify_results/`.
 - `report.py`: this file and `audit/final_labels.json`.

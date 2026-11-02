@@ -9,7 +9,7 @@ does; capped at 4 MP for legibility), the original figure(s) from the standard s
 options typed out, all the question's ballots (16, or 8 before the top-up), which vote sizes lost (`lost_at`), and the
 reasoning of ONE losing sample: the first sample giving the most common wrong answer of the primary vote (16 samples if
 present, else 8; the first sample if none has a parsed answer). Long traces are shortened as in the
-standard-setting audit (../qwen35_9b_cot_diversity/audit_card): the first 14,000 and last 5,000 characters, with a marker.
+standard-setting audit (standard_audit/audit_card): the first 14,000 and last 5,000 characters, with a marker.
 For outvoted questions (group C of the primary vote) the first correct sample, shortened the same way, goes to audit/correct_samples.json; only the
 second review sees it (build_verify.py)."""
 import argparse, ast, collections, json, math, os, random, sys
@@ -17,7 +17,7 @@ from pathlib import Path
 os.environ.setdefault("HF_HOME", "/workspace/.hf_home")
 from PIL import Image
 
-HERE = Path(__file__).resolve().parent; NINEB = HERE.parent / "qwen35_9b_cot_diversity"
+HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "common")); sys.path.insert(0, str(HERE))
 from analyze import parse_answer
 from prep import rows
@@ -38,7 +38,7 @@ def cap(im, mp=4_000_000):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--vision", default=str(NINEB / "outputs" / "vision_card.jsonl") + "," + str(NINEB / "cots" / "vision_card*.jsonl.gz"))
+    ap.add_argument("--vision", default=str(HERE / "gen" / "outputs" / "vision_card.jsonl") + "," + str(HERE / "cots" / "vision_card*.jsonl.gz"))
     ap.add_argument("--batch", type=int, default=16)
     a = ap.parse_args()
     P = json.load(open(HERE / "outputs" / "questions.json"))

@@ -4,7 +4,7 @@
 Labels: every wrong answer judged from the model's response plus the screenshot (audit/results, first pass); every
 perception call, every ambiguous / label-questionable call and a random control sample of the other calls re-examined by
 an adversarial second reviewer (audit/verify_results). Cross-checks: the original notebook's self-judge labels
-(src/diagnosed_wrong.json) and Qwen3.5-9B on the same questions (../qwen35_9b_cot_diversity).
+(src/diagnosed_wrong.json) and Qwen3.5-9B on the same questions (../standard_audit).
 
   python report.py   -> RESULT.md, audit/final_labels.json
 """
@@ -12,7 +12,7 @@ import collections, glob, json, math
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-NINEB = HERE.parent / "qwen35_9b_cot_diversity"
+NINEB = HERE.parent / "standard_audit"            # the Qwen3.5-9B standard-setting audit
 ORDER = ["perception", "knowledge", "reasoning", "calculation", "ambiguous", "cut_off"]
 
 def wilson(k, n, z=1.96):
@@ -131,7 +131,7 @@ def main():
           "- `build_cases.py`: the screenshot as the model saw it (Qwen2.5-VL resizing), the original figure(s) from MMMU-Pro "
           "standard (10 options) as reference, and the cases in batches of 16 (`audit/cases/`).",
           "- First pass: one Claude subagent per batch, following `audit/INSTRUCTIONS.md` (adapted from the Qwen3.5-9B audit, "
-          "`../qwen35_9b_cot_diversity/audit_card/`), writing `audit/results/`. `audit/assemble.py` checks ids, the schema and "
+          "`../standard_audit/audit_card/`), writing `audit/results/`. `audit/assemble.py` checks ids, the schema and "
           "that quoted passages occur in the case's own trace -> `audit/labels.json`.",
           "- `build_verify.py`: all perception and ambiguous / label-questionable calls plus 25 random controls -> "
           "`audit/verify_cases/`; second pass per `audit/VERIFY_INSTRUCTIONS.md` -> `audit/verify_results/`.",

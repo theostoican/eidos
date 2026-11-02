@@ -37,7 +37,7 @@ from pathlib import Path
 import aiohttp
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from cot_gen import build_content, build_content_vision, collect_images, load_options  # identical prompt assembly
+from cot_gen import build_content, collect_images, load_options  # identical prompt assembly
 from PIL import Image
 
 def scale_images(images, f):
@@ -60,7 +60,7 @@ def log(msg):
 
 def load_questions(args):
     from datasets import load_dataset
-    ds = load_dataset("MMMU/MMMU_Pro", "vision" if args.setting == "vision" else "standard (10 options)", split="test")
+    ds = load_dataset("MMMU/MMMU_Pro", "standard (10 options)", split="test")
     N = len(ds)
     k = max(1, round(args.sample_frac * N))
     if args.nest_from:                      # same nested draw as cot_gen.py
@@ -78,15 +78,11 @@ def load_questions(args):
     for i in sel:
         row = ds[i]
         opts = load_options(row)
-        # --setting vision: the screenshot is the only image and the official cot.vision prompt the only text
-        images = {1: row["image"]} if args.setting == "vision" else collect_images(row)
+        images = collect_images(row)
         # PERCEPTION DIVERSITY: one prompt per distinct image scale; a chain (sample_idx) uses
         # the scale args.image_scales[sample_idx]. The text is byte-identical across scales.
-        if args.setting == "vision":
-            msgs = {f: [{"role": "user", "content": build_content_vision(scale_images(images, f)[1])}] for f in scales}
-        else:
-            msgs = {f: [{"role": "user", "content": build_content(row["question"], opts, scale_images(images, f))}]
-                    for f in scales}
+        msgs = {f: [{"role": "user", "content": build_content(row["question"], opts, scale_images(images, f))}]
+                for f in scales}
         content = msgs[scales[0]][0]["content"]
         n_img = sum(1 for c in content if c.get("type") == "image_url")
         if n_img > MAX_IMAGES:
@@ -215,8 +211,6 @@ async def main():
                     help="preemptions per control interval tolerated before backing off")
     ap.add_argument("--control-interval", type=float, default=10)
     ap.add_argument("--model", default="Qwen/Qwen3.5-9B")
-    ap.add_argument("--setting", default="standard", choices=["standard", "vision"],
-                    help="MMMU-Pro config: standard (10 options) + cot.standard prompt, or vision (one screenshot) + cot.vision")
     ap.add_argument("--sample-frac", type=float, default=1.0)
     ap.add_argument("--sample-seed", type=int, default=20260706)
     ap.add_argument("--nest-from", type=float, default=0.0)
@@ -277,8 +271,6 @@ async def main():
     }
     if any(f != 1.0 for f in args.image_scales):      # prompt content differs -> part of the config
         sampling_cfg["image_scales"] = args.image_scales
-    if args.setting != "standard":                     # likewise; absent for standard so existing files still resume
-        sampling_cfg["setting"] = args.setting
     engine_cfg = json.loads(args.engine_cfg)
     n_srv = len(args.servers.split(","))
     engine_cfgs = engine_cfg if isinstance(engine_cfg, list) else [engine_cfg] * n_srv
@@ -351,7 +343,7 @@ async def main():
                 # config on this cell, recorded as a spoiled ballot rather than retried forever
                 err = (await r.text())[:200]
                 log(f"[reject] {q['id']} p={p} s={s}: {err}")
-                return {"id": q["id"], "setting": args.setting, "subject": q["subject"], "top_p": p, "temperature": T,
+                return {"id": q["id"], "subject": q["subject"], "top_p": p, "temperature": T,
                         "sample_idx": s, "gold": q["gold"], "n_options": q["n_options"],
                         "out_tokens": 0, "finish_reason": "rejected", "reject_reason": err,
                         "sampling_cfg": sampling_cfg, "cfg_profile": args.sampling_profile,
@@ -363,7 +355,7 @@ async def main():
         m = c["message"]
         if m.get("reasoning_content") or m.get("reasoning"):
             raise RuntimeError("server split out reasoning -- run it WITHOUT --reasoning-parser")
-        return {"id": q["id"], "setting": args.setting, "subject": q["subject"], "top_p": p, "temperature": T,
+        return {"id": q["id"], "subject": q["subject"], "top_p": p, "temperature": T,
                 "sample_idx": s, "gold": q["gold"], "n_options": q["n_options"],
                 "out_tokens": len(c.get("token_ids") or []), "finish_reason": c["finish_reason"],
                 "sampling_cfg": sampling_cfg, "cfg_profile": args.sampling_profile,

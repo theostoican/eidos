@@ -1,3 +1,7 @@
 audit/images/
 outputs/smoke_*
+gen/outputs/*.jsonl
+gen/outputs/*_summary.json
+gen/outputs/smoke_*
+gen/logs/
 __pycache__/

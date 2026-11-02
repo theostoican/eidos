@@ -30,7 +30,7 @@ def data():
     B = {q: [s["answer"] for s in S[q]] for q in S}; C = {q: classify(B[q], gold[q]) for q in S}
     g_ok = {q: str(G[q]["correct"]) == "True" for q in S}
     cause_loss = {q: (old[q]["final"] if not g_ok[q] else new.get(q)) for q in S if C[q]["cat"] in LOSS}
-    nine = HERE.parent / "qwen35_9b_cot_diversity"
+    nine = HERE.parent / "standard_audit"
     Q9 = json.load(open(nine / "outputs" / "card_failures_questions.json")); NL = json.load(open(nine / "audit_card" / "final_labels.json"))
     return S, gold, B, C, g_ok, old, cause_loss, Q9, NL
 

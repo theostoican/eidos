@@ -56,7 +56,7 @@ def main():
          f"sampled at the model card's thinking defaults; {n16} questions have 16 samples. The primary vote is **maj@{K}**"
          + ("" if K == 16 else " (not every question has 16 samples yet)") + "; the comparison with the standard-setting run, which has "
          "8 samples per question, uses maj@8 on vision samples 0-7. Scored and audited like the standard run "
-         f"(`../qwen35_9b_cot_diversity/outputs/RESULT_CARD_FAILURES_AUDIT.md`). {len(F)} vote losses audited, {len(ver)} second-reviewed.\n",
+         f"(`standard_audit/outputs/RESULT_CARD_FAILURES_AUDIT.md`). {len(F)} vote losses audited, {len(ver)} second-reviewed.\n",
          f"## A. Accuracy, vision vs standard, 8 samples each (the {len(both)} questions in both runs)\n",
          "| | vision | standard | vision − standard (95% CI) |", "|---|---|---|---|"]
     for k_, name in (("pass1", "pass@1"), ("vote", "maj@8"), ("pass_k", "pass@8")):

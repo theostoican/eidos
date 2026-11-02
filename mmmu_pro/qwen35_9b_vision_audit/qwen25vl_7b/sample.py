@@ -14,7 +14,7 @@ os.environ.setdefault("HF_HOME", "/workspace/.hf_home")
 from datasets import load_dataset
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "common"))
+sys.path.insert(0, str(HERE.parent.parent / "common"))
 from analyze import parse_answer                       # 'Answer: X', else the last bare valid letter (same as the 9B analysis)
 from build_cases import to_rgb
 from qwen_vl_utils import fetch_image

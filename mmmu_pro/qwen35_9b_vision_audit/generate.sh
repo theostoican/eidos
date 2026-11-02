@@ -9,13 +9,14 @@
 #     ./generate.sh 2 8 && ./generate.sh 2 16          (the second call adds samples 8-15 to every question)
 #   smoke test on one small GPU: ENV_FILE=serve_gpu0_4090.env OUT=smoke_vision ./generate.sh 1 16 --limit 6 --max-tokens 4096
 #
-# One engine per GPU (../qwen35_9b_cot_diversity/serve.sh, settings from serve_gpu<i>.env; serve_gpu0/1.env are the
+# One engine per GPU (gen/serve.sh, settings from gen/serve_gpu<i>.env; serve_gpu0/1.env are the
 # H100 settings of the standard run). Resume is always on: re-running continues where it stopped. Output:
-# ../qwen35_9b_cot_diversity/outputs/vision_card.jsonl (+ logs/vision_card_metrics.jsonl).
+# gen/outputs/vision_card.jsonl (+ gen/logs/vision_card_metrics.jsonl). The generator in gen/ is the repo's
+# qwen35_9b_cot_diversity/cot_gen*.py with --setting vision added; everything else about it is unchanged.
 set -euo pipefail
 NGPU=${1:?usage: generate.sh NGPU [NSAMPLES [extra args]]}; NS=${2:-16}; shift; [ $# -gt 0 ] && shift
 OUT=${OUT:-vision_card}          # output stem: outputs/$OUT.jsonl
-cd "$(dirname "$0")/../qwen35_9b_cot_diversity"
+cd "$(dirname "$0")/gen"
 mkdir -p logs outputs
 [ -f /venv/vllm/bin/activate ] && source /venv/vllm/bin/activate
 export HF_HOME=${HF_HOME:-/workspace/.hf_home}

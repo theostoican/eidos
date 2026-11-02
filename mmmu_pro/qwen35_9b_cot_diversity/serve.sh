@@ -13,7 +13,7 @@
 GPU=$1; PORT=$2
 export CUDA_VISIBLE_DEVICES=$GPU
 export HF_HOME=${HF_HOME:-/workspace/.hf_home}
-[ -f /venv/vllm/bin/activate ] && source /venv/vllm/bin/activate   # else: vllm from the current env
+source /venv/vllm/bin/activate
 ARGS=(Qwen/Qwen3.5-9B --host 127.0.0.1 --port "$PORT"
       --dtype bfloat16 --kv-cache-dtype "${KV_DTYPE:-auto}" --max-model-len 49152
       --gpu-memory-utilization "${GPU_UTIL:-0.95}"
