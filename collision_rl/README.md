@@ -227,6 +227,38 @@ Each training run writes:
 
 The CSR and D-FUSEr rewards are our own reimplementations; for EDAS only the adjustment rule comes from the official code.
 
+Fidelity check against the sources (2026-11-11):
+- **CSR:**
+  - The paper uses a linear schedule for λ, from 0.1 to 0.2 (App. B.1), and a cross-entropy agreement term with an
+    LLM judge (GPT-4.1 nano). No code is released.
+  - Ours uses a constant λ = 0.5, which is 2.5–5× stronger, and |1[a_j = a_i] − c_j| with exact match. On binary
+    inputs that counts the same disagreements, but the paper's scale (its CE clipping) is not reported.
+  - The paper has no rule for unparsed answers. Ours gives them 0, and unparsed peers count as disagreeing votes.
+  - At λ = 0.5, a wrong answer pays 0.5 · (other rollouts with the same answer) / 7. That is close to collision at half
+    strength, which may be part of why CSR and collision tie.
+- **EDAS:** checked against github.com/EDAS-jd/EDAS, commit 19d29f7, `_apply_branch_advantage_adjustment`.
+  - The formula and the defaults (α 0.4, β 0.2, κ 2) match.
+  - One deviation: the official code counts unparsed rollouts as wrong answers (the answer string "None", format always
+    1.0). Ours leaves them out, so an unparsed rollout is penalised less than a parsed wrong one.
+  - The official code applies the adjustment after dividing by the group's standard deviation. The adjustment scales
+    linearly with the advantages, so this differs from ours only by the trainer-wide Dr. GRPO choice.
+- **D-FUSEr:**
+  - Our reward matches the paper's method definition (§3.3): 1{Z = y} + ½·1{Z ∉ {y, Z_err}}, with no bonus when no
+    answer is wrong. An independent hand-worked test agrees, including ties. `test_rewards.py` only compares the
+    function with a copy of itself.
+  - The paper's theory (§4.2, App. B.3) analyses ½·1{Z ≠ Z_err}, which also pays correct answers ½. The push toward a
+    different wrong answer is ½ in both versions.
+  - Differences from the paper:
+    - We run no distributional reflection. They train and evaluate only with it, and never run the reward without it.
+    - They take Z_err offline from 4 frozen-policy samples. We take it from the group of 8, including the rollout being
+      scored.
+    - Their temperature is 1.2 (tuned for voting); ours is 0.7.
+    - Their recipe: lr 1e-6, group size 16, one epoch over data filtered to 10–90% accuracy. No code is released.
+    - The paper never states an output-token limit. Ours is 1,024 for training and evaluation, as for every arm. At
+      step 0, 42% of D-FUSEr rollouts hit the limit; by step 60, none do.
+  - In training, the +½ reaches 11–13% of rollouts by steps 50–60. Within-group error concentration over steps 51–60
+    is the same as GRPO's (0.68–0.71 against 0.69–0.72).
+
 ## Limitations
 
 - **One model.** All results are for Qwen3-VL-2B-Instruct. A weaker variant (leave-one-out share, λ = 0.5, different
