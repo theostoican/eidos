@@ -215,7 +215,8 @@ Each training run writes:
 | [tierstd.sh](tierstd.sh) | the main recipe: GRPO, collision, D-FUSEr, 60 steps, 16k tokens, MMMU training pool ([data_mmmu.py](data_mmmu.py)) |
 | [tierverl.sh](tierverl.sh), [verlrun/](verlrun/) | GRPO, EDAS and the majority-vote objective in verl v0.10.0; `patch_verl.py` adds the two estimators, `test_verl_edas.py` checks them |
 | [vast/](vast/) | launch, bootstrap, watch and recover scripts for the vast.ai runs |
-| [analysis/](analysis/) | scripts behind the tables: `unified.py` (main table), `runstd.py`, `runverl.py`, `run150.py`, leakage checks |
+| [analysis/](analysis/) | scripts behind the tables: `unified.py` (main table), `runstd.py`, `runverl.py`, `run150.py`, `train_curves.py` (training curves, update size), leakage checks |
+| [HANDOFF.md](HANDOFF.md) | current state, open items and working rules, for whoever picks this up next |
 | [results/](results/) | per-question answers (16 per question, `null` = unparsed) and report.md for the earlier ViRL39K-pool experiments, not the table above |
 
 ## Baselines
