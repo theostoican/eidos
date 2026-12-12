@@ -3,7 +3,11 @@ import base64, collections, io, os, random, re
 from PIL import Image
 
 MODEL = os.environ.get("VLM_MODEL", "Qwen/Qwen3-VL-2B-Instruct")
-SAMPLING = dict(temperature=0.7, top_p=0.8, top_k=20, presence_penalty=1.5)      # Qwen3-VL recommended sampling
+# SAMPLING_PRESET=qwen (default): Qwen3-VL recommended sampling, used in the paper's first runs.
+# SAMPLING_PRESET=standard: plain temperature-1.0 sampling as in common RL recipes (MM-Eureka, NoisyRollout); top-p,
+# top-k and presence penalty are left at vLLM's defaults (off). Training and evaluation both read it.
+SAMPLING_PRESETS = {"qwen": dict(temperature=0.7, top_p=0.8, top_k=20, presence_penalty=1.5), "standard": dict(temperature=1.0)}
+SAMPLING = SAMPLING_PRESETS[os.environ.get("SAMPLING_PRESET", "qwen")]
 MAX_PIXELS = 512 * 512
 # The official MMMU-Pro chain-of-thought suffix (MMMU-Benchmark/MMMU, mmmu-pro/prompts.yaml, cot.standard).
 PROMPT_STANDARD = ("Answer the preceding multiple choice question. The last line of your response should be of the following "
@@ -79,3 +83,13 @@ def floor_spoiled(r, answers, floor):
     """Give spoiled ballots `floor`. Rewards that can go negative (collision, csr) need floor = -lambda, or an unfinished
     answer outscores a common wrong one and the policy is paid for not answering."""
     return [floor if a is None else x for x, a in zip(r, answers)]
+
+def token_logprobs(logits, ids, chunk=512):
+    """log p of each target token, as torch.log_softmax(logits.float(), -1).gather(...) gives it. Computed in chunks and
+    recomputed during backward, so the float32 copy of a 4k x 152k logit block is never held whole (added 2026-11-15
+    for the 4,096-token runs; same values and gradients)."""
+    import torch
+    from torch.utils.checkpoint import checkpoint
+    def one(lg, t): return torch.log_softmax(lg.float(), -1).gather(-1, t[:, None]).squeeze(-1)
+    return torch.cat([checkpoint(one, logits[s: s + chunk], ids[s: s + chunk], use_reentrant=False)
+                      for s in range(0, ids.shape[0], chunk)])

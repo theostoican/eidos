@@ -1,0 +1,494 @@
+% Workshop draft. Main recipe (tierstd.sh): GRPO, collision (--spoiled min) and D-FUSEr, seed 0, 64 kept questions per
+% step, 60 steps at 16,384 tokens on the MMMU training pool, evaluated on MMMU-Pro. verl runs (tierverl.sh): GRPO, EDAS,
+% majority vote at plain temperature 1.0; the untrained model at plain temperature 1.0 (baseVerl) is the reference.
+% Appendix D: smaller recipe (tier16k.sh, tiercm16k.sh); Appendix E: 150-step continuation (tier150.sh).
+% Placeholder layout: plain article with 1in margins. Swap in the workshop's style file once the CFP is out, then trim
+% to its page limit; figure widths are relative to \linewidth.
+% Figures are pgfplots drawn from paper/data/*.dat. Numbers: main text in paper/data/numbers.md (python3
+% paper/figdata.py), Appendix D in paper/data/numbers_orig.md (RECIPE=orig), Appendix E in analysis/run150.md.
+\documentclass[10pt]{article}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext, newtxmath}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage[round, authoryear]{natbib}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\usepackage{xcolor}
+\usepackage{pgfplots}
+\usepgfplotslibrary{groupplots}
+\pgfplotsset{compat=1.18}
+\usepackage[colorlinks, citecolor=black!70!blue, linkcolor=black!70!blue, urlcolor=black!70!blue]{hyperref}
+
+% Categorical slots 1-3 of the reference palette (validated all-pairs for colour-vision deficiency); one colour per arm,
+% fixed across figures. Everything else is ink grey.
+\definecolor{cgrpo}{HTML}{2A78D6}
+\definecolor{ccoll}{HTML}{EB6834}
+\definecolor{cdfus}{HTML}{1BAF7A}
+\definecolor{ink}{HTML}{0B0B0B}
+\definecolor{ink2}{HTML}{52514E}
+\pgfplotsset{
+  paper/.style={
+    axis line style={ink2!55}, tick style={ink2!55, line width=0.4pt},
+    every tick label/.append style={font=\scriptsize, text=ink2},
+    label style={font=\scriptsize, text=ink2},
+    title style={font=\small, text=ink},
+    grid style={line width=0.3pt, ink2!15},
+    legend style={font=\scriptsize, draw=none, fill=none, text=ink},
+    legend cell align=left,
+  },
+}
+
+\newcommand{\pass}{pass@1}
+\newcommand{\maj}{maj@16}
+\newcommand{\sq}{\Sigma q^2}
+
+
+\title{Diversity Rewards Do Not Make Test-Time Voting Pay Off\\in a Vision-Language Model}
+\author{Anonymous authors\\Paper under double-blind review}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Majority voting over sampled answers is the simplest way for a model to spend extra compute at test time. It only
+helps if the model's wrong answers disagree with each other, and in vision-language models (VLMs) they mostly agree.
+Several recent RL rewards target this directly: they pay a model for wrong answers that differ from its other wrong
+answers. We train Qwen3-VL-2B with GRPO and with two such rewards, D-FUSEr and a simple collision penalty, under a
+standard RL recipe with a 16k-token budget, and ask whether the rewards make voting on MMMU-Pro pay off. They do not.
+Wrong answers agree more often than under GRPO, a 16-sample vote adds less over a single answer (3.8--3.9 points
+against GRPO's 4.7), and the arrangement of wrong answers adds no more to the vote than under GRPO. If each question's
+wrong answers were spread evenly instead, the vote would add about 11 points more. The trained models keep the untrained
+model's errors: they share its most common wrong answer on about two thirds of questions. The only gains are in
+single-answer accuracy: 3.0 points of \pass{} for collision and 1.0 for D-FUSEr, from one training run each. Two more
+methods, trained in the open-source framework verl, fare no better: EDAS, a third reward for diverse errors, and an
+objective that optimises the majority vote directly. The same holds with a smaller batch and lower-temperature
+sampling, and longer training lowers accuracy without helping the vote.
+\end{abstract}
+
+\section{Introduction}
+Test-time compute has become a main lever for reasoning. A model can sample many answers and aggregate them
+\citep{brown2024monkeys, snell2024scaling}, or reason longer before it answers \citep{muennighoff2025s1}. The simplest
+aggregate is the majority vote, or self-consistency \citep{wang2023selfconsistency}. It beats a single answer only if
+the model's mistakes scatter. If its wrong answers agree, the vote just becomes more sure of the wrong answer
+(Figure~\ref{fig:toy}). Ensemble theory calls these ``good'' and ``bad'' diversity \citep{brown2010goodbad,
+kuncheva2003measures}, and recent work measures the same limit for language models \citep{bay2026modal,
+zhang2026wrongconsensus, li2026committees}. For vision-language models (VLMs) the limit is tighter. Test-time scaling
+methods from text models carry over only in part \citep{hao2025emma, ahmadpour2025limits, sammani2026tts}, and the
+answers one VLM samples are so correlated that voting gives only modest gains; more diverse predictions come from
+ensembles of different models \citep{tong2026diversity}.
+
+Can training make one model's errors diverse instead? GRPO \citep{shao2024deepseekmath} scores each answer on its own,
+so it does not care whether wrong answers agree. A recent line of rewards adds that missing term. CSR \citep{yu2026csr}
+penalises a wrong answer for agreeing with other answers in its group, EDAS \citep{liu2026edas} reweights wrong answers
+by how rare they are, and D-FUSEr \citep{baek2026dfuser} gives a bonus to a wrong answer that differs from the most
+common one. If these rewards worked, each extra vote would be worth more. We test D-FUSEr and the simplest member of the
+family, \emph{collision}, which penalises a wrong answer more the more samples in its group give it. We train both
+alongside GRPO on Qwen3-VL-2B with a standard RL recipe for VLMs and a 16k-token budget, enough for the model to finish
+its reasoning, and measure what each reward does to the vote on MMMU-Pro. In the open-source framework verl
+\citep{sheng2025hybridflow} we add EDAS, with its official code, and an objective that rewards the majority vote itself
+\citep{tang2025inference}. We find three things:
+
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{No reward makes wrong answers disagree.} Wrong answers agree more often than under GRPO, and their
+  arrangement adds no more to the vote than GRPO's does; for collision it adds less. EDAS and training on the vote
+  itself do not beat GRPO either.
+\item \textbf{The vote gains little with every reward, and far less than it could.} A 16-sample vote adds 3.8--4.7
+  points over a single answer, least for the two diversity rewards. Spreading each question's wrong answers evenly
+  would add about 11 points more.
+\item \textbf{The errors are the untrained model's.} The trained models share its most common wrong answer on 62--67\%
+  of questions, and a vote that mixes samples from all three trained models does no better than a vote within one.
+\end{itemize}
+The gains that do appear are in single-answer accuracy: collision gains 3.0 points of \pass{} over GRPO and D-FUSEr
+1.0, from one training run each (\S\ref{sec:results}). All three findings also hold with a smaller batch and lower-temperature
+sampling (Appendix~\ref{app:orig}), in verl (\S\ref{sec:verl}), and training 2.5 times longer lowers accuracy under every reward without making the
+vote pay off (Appendix~\ref{app:long}).
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{groupplot}[paper, group style={group size=2 by 1, horizontal sep=1.0cm},
+  ybar, /pgf/bar width=10pt, /pgf/bar shift=0pt, scale only axis, width=0.34\linewidth, height=2.0cm,
+  symbolic x coords={A,B,C,D,E,F}, xtick={A,B,C,D,E,F}, ymin=0, ymax=12.5, ytick={0,5,10}, ymajorgrids,
+  enlarge x limits=0.12, axis x line*=bottom, axis y line*=left, xlabel={answer option}]
+\nextgroupplot[title={Wrong answers agree: the vote picks B}, ylabel={votes (of 16)}]
+\addplot[fill=ink, draw=none] coordinates {(A,6)};
+\addplot[fill=ink2!35, draw=none] coordinates {(B,10) (C,0) (D,0) (E,0) (F,0)};
+\node[font=\scriptsize, text=ink, anchor=south] at (axis cs:A,6) {correct};
+\node[font=\scriptsize, text=ink2, anchor=south] at (axis cs:B,10) {wrong};
+\nextgroupplot[title={Wrong answers scatter: the vote picks A}]
+\addplot[fill=ink, draw=none] coordinates {(A,6)};
+\addplot[fill=ink2!35, draw=none] coordinates {(B,3) (C,2) (D,2) (E,2) (F,1)};
+\node[font=\scriptsize, text=ink, anchor=south] at (axis cs:A,6) {correct};
+\end{groupplot}
+\end{tikzpicture}
+\caption{Two models that are each right on 6 of 16 samples (the same \pass{}). Voting fails on the left, where the 10
+wrong answers agree, and works on the right, where they scatter. Diversity rewards try to move a model from left to
+right. We find they do not (\S\ref{sec:results}).}
+\label{fig:toy}
+\end{figure}
+
+\section{Setup}\label{sec:setup}
+\paragraph{Training.} Qwen3-VL-2B-Instruct \citep{bai2025qwen3vl} with LoRA rank 16 \citep{hu2022lora}, trained with
+Dr.~GRPO \citep{liu2025drgrpo}. We follow common RL recipes for VLMs \citep{meng2025mmeureka, liu2025noisyrollout}:
+each step draws about 128 questions, samples $G = 8$ answers to each at temperature 1.0 (with the model's default
+top-$p$ 0.8 and top-$k$ 20, and no presence or repetition penalty), and trains on the first 64 questions whose answers do not all get the same reward. The advantage is
+the reward minus the group mean, the loss is averaged over questions with a constant normaliser of 1,024 tokens per
+question, there is no KL term, and the learning rate is $2\times10^{-5}$, a usual rate for LoRA. We train for 60 steps,
+which draw about 7,700 questions from a pool of 6,304; the pool is reshuffled once it runs out. The token budget is
+16,384 tokens in training and evaluation. Over the first ten steps about 21\% of answers hit it; over the last ten,
+at most 0.2\% do (Appendix~\ref{app:runs}). Each reward is trained once, with the same LoRA initialisation and
+question order.
+
+\paragraph{Training data.} The training questions match MMMU-Pro's college level. We take the MMMU test questions
+\citep{yue2024mmmu} that are not in MMMU-Pro, and remove any whose text or image matches an MMMU-Pro or MMStar
+\citep{chen2024mmstar} question. That leaves 6,304 single-image multiple-choice questions (Appendix~\ref{app:data}).
+
+\paragraph{Rewards.} Table~\ref{tab:rewards} shows what each reward gives the answers of one example group.
+\emph{GRPO}: 1 if correct, else 0. \emph{Collision} ($\lambda = 1$): 1 if correct, and $-\lambda\, n/G$ for a wrong
+answer that $n$ of the $G$ samples give. \emph{D-FUSEr}: 1 if correct, $\tfrac12$ for a wrong answer other than the
+group's most common wrong answer, else 0. D-FUSEr is reimplemented inside our recipe, not the full published system
+(Appendix~\ref{app:fidelity}).
+
+\paragraph{Unfinished answers.} An answer is \emph{unfinished} if it names no valid option, which almost always means
+it hit the token limit. Every reward gives an unfinished answer at most what a wrong answer gets: 0 under GRPO and
+D-FUSEr, the same as the most common wrong answer, and $-\lambda$ under collision, below any wrong answer. Collision
+scores wrong answers below 0, so giving an unfinished answer 0 there would pay the model for not finishing.
+
+\begin{table}[t]
+\centering
+\caption{Rewards for one group of 8 answers to a question whose correct answer is A. Three say A, three say B, one
+says C, and one runs out of tokens. Both diversity rewards rank the rare wrong answer C above the common wrong answer
+B. No reward ranks running out of tokens above a wrong answer.}
+\label{tab:rewards}
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Answer (how many) & GRPO & Collision & D-FUSEr \\
+\midrule
+A, correct (3) & 1 & 1 & 1 \\
+B, wrong, most common (3) & 0 & $-0.375$ & 0 \\
+C, wrong, rare (1) & 0 & $-0.125$ & 0.5 \\
+Ran out of tokens (1) & 0 & $-1$ & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Evaluation.} MMMU-Pro \citep{yue2024mmmupro}: 1,591 single-image questions with 10 options each. We draw 16
+samples per question with the training prompt, sampling settings and budget. The untrained model is the reference,
+sampled at plain temperature 1.0, where it finishes 99.7\% of its answers (\S\ref{sec:verl}). \pass{} is the share of correct samples and counts unfinished answers as wrong. \maj{} is the
+accuracy of the majority vote, in which an unfinished answer votes for ``no answer'' and loses the question if it wins.
+Dropping unfinished answers from the vote instead would flatter a model that often runs out of tokens, since it would
+vote only with the answers it finished, which tend to be on easier questions. For the untrained model under the default
+sampling, 25\% of whose answers are unfinished, it would add 6.7 points; the trained models finish 99.9\% of their answers, and it does not
+change their \maj{}. To measure how much wrong answers agree, we use $\sq$: the chance that two wrong answers drawn at
+random from one question's samples are the same. It is 1 when all wrong answers agree and $1/m$ when they spread evenly
+over $m$ options. We standardise it to a common number of wrong answers. Brackets are 95\% bootstrap intervals over
+questions. Each reward is trained once, so the intervals leave out the variance between training runs.
+
+\section{No reward makes wrong answers disagree}\label{sec:results}
+\begin{table}[t]
+\centering
+\caption{All methods on MMMU-Pro, one training run each. GRPO, collision and D-FUSEr are trained in our code with the
+model's default sampling (top-$p$ 0.8, top-$k$ 20); EDAS and majority vote are trained in verl with plain temperature
+1.0, alongside a GRPO run there that scores 37.2 \pass{} and 41.1 \maj{} (\S\ref{sec:verl}). The untrained model is
+sampled at plain temperature 1.0, where it finishes 99.7\% of its answers. Vote gain: \maj{} minus \pass{}. $\sq$: how
+often two wrong answers to a question agree (lower is more spread out), standardised to a common mix of wrong-answer
+counts. Error term: \maj{} minus what the model's \pass{} profile predicts, with $f(k)$ pooled over the runs trained in
+the same code; higher means errors arranged better for voting. Shared: share of questions where the run's most common
+wrong answer is the untrained model's. Length: mean answer length in characters. Bottom: each method minus the GRPO
+trained in the same code (for EDAS and majority vote, the GRPO run in verl), with 95\% intervals over questions.}
+\label{tab:main}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \pass{} & \maj{} & Vote gain & $\sq$ & Error term & Shared & Length \\
+\midrule
+Untrained & 35.8 & 40.2 & $+4.4$ & .505 & -- & -- & 8.2k \\
+GRPO & 36.1 & 40.8 & $+4.7$ & .529 & $+0.6$ & 62\% & 5.3k \\
+Collision & 39.1 & 43.0 & $+3.9$ & .576 & $-0.4$ & 67\% & 9.1k \\
+D-FUSEr & 37.0 & 40.8 & $+3.8$ & .553 & $-0.2$ & 64\% & 6.3k \\
+EDAS & 36.8 & 42.0 & $+5.2$ & .529 & $+0.3$ & 67\% & 8.9k \\
+Majority vote & 36.3 & 40.1 & $+3.8$ & .512 & $-0.1$ & 67\% & 9.5k \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Minus GRPO}} \\
+Collision & $+3.0$ {\scriptsize[$+2.2$, $+3.8$]} & $+2.3$ {\scriptsize[$+0.7$, $+3.8$]} & $-0.8$ & $+.047$ &
+  $-1.1$ {\scriptsize[$-2.1$, $-0.1$]} & $+5$ & $+3.8$k \\
+D-FUSEr & $+1.0$ {\scriptsize[$+0.4$, $+1.6$]} & $+0.1$ {\scriptsize[$-1.4$, $+1.5$]} & $-0.9$ & $+.024$ &
+  $-0.8$ {\scriptsize[$-1.8$, $+0.1$]} & $+2$ & $+1.1$k \\
+EDAS & $-0.3$ {\scriptsize[$-0.9$, $+0.3$]} & $+0.9$ {\scriptsize[$-0.5$, $+2.4$]} & $+1.3$ & $-.006$ &
+  $+0.4$ {\scriptsize[$-0.5$, $+1.4$]} & $-2$ & $+0.0$k \\
+Majority vote & $-0.8$ {\scriptsize[$-1.5$, $-0.3$]} & $-0.9$ {\scriptsize[$-2.4$, $+0.5$]} & $-0.1$ & $-.022$ &
+  $+0.0$ {\scriptsize[$-0.9$, $+0.9$]} & $-2$ & $+0.7$k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The vote gains least with the diversity rewards.} Table~\ref{tab:main} gives the results. The three
+trained models score 0.3--3.3 points of \pass{} above the untrained model and finish 99.9\% of their answers. A 16-sample vote then adds 4.7 points for GRPO, 3.9 for
+collision and 3.8 for D-FUSEr. Figure~\ref{fig:vote} shows the vote as samples are added: the three curves rise in
+parallel, GRPO's slightly more steeply.
+
+\textbf{Wrong answers are more concentrated than GRPO's.} If a diversity reward worked, its wrong answers would agree
+less often than GRPO's. They agree more: $\sq$ is 0.529 for GRPO, 0.576 for collision and 0.553 for D-FUSEr, against
+0.505 for the untrained model.
+
+\textbf{Every voting gain is an accuracy gain.} A vote can improve for two reasons: more samples are right, or the wrong
+ones scatter more. To separate them, we measure $f(k)$, how often the vote is right when exactly $k$ of the 16 samples
+are right, pooled over the three trained models. A model's \pass{} profile (how many questions have $k$ correct
+samples) then predicts its \maj{}. Whatever is left over, the error term, comes from how its errors are arranged. A
+reward that spread errors would have a larger error term than GRPO. Both have a smaller one: the difference is $-1.1$
+points [$-2.1$, $-0.1$] for collision and $-0.8$ [$-1.8$, $+0.1$] for D-FUSEr. Collision's \maj{} lead over GRPO,
+$+2.3$ points, is less than its higher \pass{} predicts, and D-FUSEr's $+1.0$ points of \pass{} do not reach its vote.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, scale only axis, width=0.52\linewidth, height=4.2cm, xmode=log, log basis x=2,
+  xmin=0.85, xmax=19, xtick={1,2,4,8,16}, xticklabels={1,2,4,8,16},
+  ymin=29, ymax=53, ytick={30,34,38,42,46,50}, xmajorgrids, ymajorgrids,
+  xlabel={samples in the vote, $k$ (log scale)}, ylabel={MMMU-Pro maj@$k$ (\%)},
+  legend style={at={(1.03,0.5)}, anchor=west}]
+\addplot[cgrpo, line width=1pt, mark=*, mark size=1.6pt] table[x=k, y=obs] {data/fig2_grpoStd_s0.dat};
+\addlegendentry{GRPO}
+\addplot[ccoll, line width=1pt, mark=*, mark size=1.6pt] table[x=k, y=obs] {data/fig2_collisionminStd_s0.dat};
+\addlegendentry{Collision}
+\addplot[cdfus, line width=1pt, mark=*, mark size=1.6pt] table[x=k, y=obs] {data/fig2_dfuserStd_s0.dat};
+\addlegendentry{D-FUSEr}
+\addplot[ink2!70, line width=1pt, mark=*, mark size=1.6pt] table[x=k, y=obs] {data/fig2_baseVerl.dat};
+\addlegendentry{Untrained}
+\addplot[cgrpo, densely dashed, line width=1pt, mark=o, mark size=1.6pt, mark options={solid}] table[x=k, y=even] {data/fig2_grpoStd_s0.dat};
+\addlegendentry{GRPO, errors spread evenly}
+\end{axis}
+\end{tikzpicture}
+\caption{The vote as samples are added (solid lines). Every model's vote climbs by 3.8--4.7 points from 1 to 16
+samples, GRPO's the most. Dashed: GRPO's vote if each question kept its \pass{} but its wrong answers were spread evenly
+over the other options. That gap of 10.7 points at $k = 16$ is the room diversity rewards aim at; collision and
+D-FUSEr leave the same room (10.8 and 11.5 points). Votes over 2, 4 and 8 samples average 100 random subsets of the
+16.}
+\label{fig:vote}
+\end{figure}
+
+\textbf{The room for improvement is large.} Suppose each question kept its \pass{} but its wrong answers were drawn
+evenly from the other nine options. GRPO's \maj{} would then be 51.4 instead of 40.8, and the vote would add 15.4
+points over a single answer instead of 4.7 (dashed line in Figure~\ref{fig:vote}). Collision and D-FUSEr leave the same
+room: 10.8 and 11.5 points.
+
+\textbf{The errors are the untrained model's.} On a question where both give a wrong answer, a trained model's most
+common wrong answer is the untrained model's most common wrong answer 62\% of the time for GRPO, 67\% for collision and
+64\% for D-FUSEr. Two trained models share it 66--68\% of the time. If wrong answers were spread evenly over the nine
+wrong options, these shares would be about 11\%. Mixing models does not help the vote either: 12 samples, four from each
+of the three trained models, score 41.4, against 41.3 for 12 samples from one model. Sixty steps with any of these
+rewards leave the errors where the untrained model put them, in line with evidence that RL with verifiable rewards
+reweights answers the base model already gives \citep{yue2025rlvr}. One possible reason is that a group of 8 gives a
+noisy estimate of how much errors agree, and GRPO's group-mean baseline keeps only part of such a pairwise signal
+\citep{gao2026tournament}. We did not test a stronger signal.
+
+\textbf{The gains that exist are in single-answer accuracy.} Collision leads GRPO by 3.0 points of \pass{} [2.2, 3.8]
+and D-FUSEr by 1.0 [0.4, 1.6]. These gains follow answer length. Over training, GRPO's answers shrink from 14.6k to 6.9k
+characters, D-FUSEr's to 9.0k and collision's only to 9.8k, and on MMMU-Pro the order of \pass{} is the order of answer
+length. Part of each gain may therefore come from keeping longer reasoning rather than from the diversity term. With a
+smaller batch the gains are smaller, 0.9 points each, and do not follow length (Appendix~\ref{app:orig}). Each gain
+comes from one training run, and the intervals leave out the variance between runs, so we treat both as tentative.
+Neither comes from leakage of the MMMU training questions (Appendix~\ref{app:runs}).
+
+\textbf{What this means for test-time compute.} At this budget a 16-sample vote multiplies the text generated per
+question by 16, from 5.3k to about 84k characters for GRPO, and buys 4.7 points. Diversity rewards were meant to raise
+that return. They lower it slightly, and the 11 points they aim at stay out of reach. For small VLMs on
+multiple-choice questions, other ways of choosing among samples rarely beat the vote \citep{baxevanakis2026smallvlm},
+and the vote is limited by how correlated one model's samples are \citep{tong2026diversity}. RL with these rewards does
+not lower that correlation.
+
+\subsection{Two more methods in verl}\label{sec:verl}
+To check that our results do not depend on our training code, we rerun GRPO in verl and add two methods there
+(Appendix~\ref{app:verl}). \emph{EDAS} \citep{liu2026edas} rescales each wrong answer's advantage by how rare it is
+among the group's wrong answers; we use its official code and settings. \emph{Majority vote} \citep{tang2025inference}
+rewards the vote itself: each answer's advantage is the vote's reward with the answer minus the vote's reward without
+it, so only answers that decide the vote are trained on. The recipe is the one above, except that sampling in training
+and evaluation is plain temperature 1.0, the same as for the untrained reference.
+
+\textbf{Neither method beats GRPO.} Table~\ref{tab:main} gives the results. EDAS's \maj{} is 0.9 points above GRPO's,
+within noise, and its error term is no larger. The majority-vote objective scores below GRPO on \pass{} and no higher
+on \maj{}; its vote on the training questions was right 53\% of the time over steps 1--10 and 52\% over steps 51--60.
+Only 15\% of its answers decide the vote and get a gradient, so 60 steps may be too few for it. As in our own code,
+every run keeps the untrained model's most common wrong answer on two thirds of questions, and training makes wrong
+answers agree more ($\sq$ .512--.534 against .505). GRPO in verl and in our code reach similar \pass{} and \maj{} (37.2
+and 41.1 against 36.1 and 40.8), although their sampling differs.
+
+\textbf{The gain over the untrained model depends on sampling.} At plain temperature 1.0 the untrained model scores 35.8
+\pass{} and 40.2 \maj{}, against 30.4 and 32.1 with the model's default top-$p$ 0.8 and top-$k$ 20.
+With those defaults and no presence penalty, 19\% of its answers run to the 16k-token limit; at plain temperature 1.0,
+0.2\% do. Against this reference, the verl runs gain 0.6--1.4 points of \pass{} and $-0.1$ to $+1.8$ of \maj{}. Under the default sampling our
+runs gain 5.6--8.7 points over the untrained model sampled the same way, and most of that is learning to finish. The
+comparisons between rewards, which share one sampling setting, are not affected.
+
+\textbf{Robustness.} The three findings hold under a smaller recipe, 16 questions per step with Qwen3-VL's recommended
+sampling (Appendix~\ref{app:orig}): wrong answers agree as often as under GRPO, the error terms do not beat
+GRPO's, and about 11 points of headroom remain. Continuing that recipe from 60 to 150 steps lowers \pass{} by 5--7 points
+for GRPO and D-FUSEr and makes GRPO stop producing valid answers (Appendix~\ref{app:long}). Wrong answers then scatter
+more as answers shorten, but the vote still adds only about 4 points.
+
+\section{Related work}
+\textbf{Test-time compute.} Compute at test time can go into more samples, aggregated by voting or a verifier
+\citep{wang2023selfconsistency, brown2024monkeys, snell2024scaling}, or into longer reasoning \citep{muennighoff2025s1}.
+Which is better at matched compute depends on the model and the task \citep{zeng2025revisiting, sharma2025sequential}.
+For VLMs, test-time scaling helps most on multi-step reasoning and little on perception-heavy benchmarks
+\citep{ahmadpour2025limits}, benefits small models most \citep{sammani2026tts}, and does not close the gap to humans on
+hard multimodal reasoning \citep{hao2025emma}. Majority voting is a strong baseline that elaborate selection methods
+rarely beat for small VLMs \citep{baxevanakis2026smallvlm}, and its gains are limited by how correlated one model's
+answers are \citep{tong2026diversity}. These studies change inference only. We ask whether RL training can make the vote
+pay off within one model.
+
+\textbf{RL for voting and diversity.} RL with verifiable rewards is the main way VLMs are trained to reason before they
+answer \citep{wang2025vlrethinker, huang2025visionr1, meng2025mmeureka}. GRPO narrows a VLM onto a few reasoning
+strategies, which MUPO counters by rewarding divergent thinking across groups of solutions \citep{tian2026mupo}.
+Rewards aimed at voting either optimise maj@$k$ directly \citep{tang2025inference} or shape how a group's errors are
+distributed \citep{yu2026csr, liu2026edas, baek2026dfuser}. We test both, with a shared recipe, a shared rule for
+unfinished answers and one scoring. These rewards leave the error structure where the untrained model put it,
+in line with evidence that RL with verifiable rewards mostly reweights answers the base model already gives
+\citep{yue2025rlvr}. We know of no prior work that tests whether rewards for diverse errors change the error structure
+they target.
+
+\section{Lessons and limitations}\label{sec:lessons}
+\textbf{Lessons.} (1)~Split a maj@$k$ gain into what \pass{} predicts and what the error structure adds. Only the second
+supports an error-spreading story. (2)~Report the headroom: the vote that evenly spread errors would give shows how
+much error structure could add, here about 11 points. (3)~Compare a trained model's errors with the untrained model's.
+Here two thirds of the most common wrong answers stay the same. (4)~Report answer length next to accuracy gains: here
+the reward that kept the longest answers gained the most. (5)~Count unfinished answers as votes for ``no answer'', and
+never reward an unfinished answer above a wrong one. (6)~Evaluate the untrained model under more than one sampling
+setting: here the default settings make a fifth of its answers run out of tokens, which inflates the gain from training.
+
+\textbf{Limitations.} We use one 2B model with LoRA and one multiple-choice benchmark. Each reward is trained once per
+recipe, so the \pass{} gains may not hold up over other training runs; the results on error structure hold for all
+three models under both recipes. Collision's \pass{} gain may come partly from longer answers. D-FUSEr lacks parts of
+its published system (Appendix~\ref{app:fidelity}), so our results concern the reward, not that system. We do not test
+CSR. The majority-vote objective trains on only the 15\% of answers that decide the vote, and may need more steps or
+larger groups than our recipe gives it.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Reimplementation details}\label{app:fidelity}
+\textbf{D-FUSEr.} Our reward matches the method definition. The paper trains and evaluates only with distributional
+reflection, estimates the most common wrong answer offline from four samples of a frozen policy, samples at temperature
+1.2, and uses learning rate $10^{-6}$ with groups of 16. We use the group's own most common wrong answer and the shared
+recipe above. The paper does not state an output-token limit; ours is 16,384 tokens.
+
+\section{The training data}\label{app:data}
+MMMU released its test answers in February 2026. Of its 10,500 test questions, 9,104 are single-image multiple choice and
+8,057 are not among our MMMU-Pro questions. MMMU reuses figures across questions (one physics figure appears in 21 test
+questions), so filtering by question ID alone would leak images. We drop a candidate whose image is a near-duplicate
+(perceptual hash) of an MMMU-Pro or MMStar image (1,621 questions) or whose text matches one (130), and 2 whose options are malformed. That leaves 6,304
+questions. Options are 69\% four-way and 20\% two- or three-way.
+
+\section{The training runs}\label{app:runs}
+The loss normaliser stays at a constant 1,024 tokens although answers are far longer, and micro-batches of one answer
+only save memory. Each run trained on one A100 80GB in about 30 GPU hours, without interruption. Over training steps
+1--10, answers average 13.8k--14.6k characters and about 21\% are unfinished under every reward. Over steps 51--60 they
+average 6.9k for GRPO, 9.8k for collision and 9.0k for D-FUSEr, and at most 0.2\% are unfinished. On MMMU-Pro, 0.1\% of
+the trained models' answers are unfinished.
+
+\textbf{Leakage check.} Our training pool comes from MMMU test only. A gain driven by leftover near-duplicates would be
+larger on the MMMU-Pro questions derived from MMMU test (1,047) than on those derived from MMMU validation (544).
+Against the untrained model under the default sampling, the \pass{} gains on the two differ by $+1.8$ [$-0.1$, $+3.6$] points for GRPO, $+1.3$
+[$-0.8$, $+3.2$] for collision and $+1.2$ [$-0.7$, $+3.0$] for D-FUSEr. None of the intervals excludes zero, and the
+differences between rewards, which carry our conclusions, are smaller still.
+
+\section{The verl runs}\label{app:verl}
+We use verl v0.10.0 (commit 769b3e6) installed from its own lock file, with vLLM for sampling and FSDP for training.
+The recipe of \S\ref{sec:setup} maps onto verl's options: LoRA rank 16 and $\alpha$ 32 on the language model's linear
+layers, learning rate $2\times10^{-5}$, $G = 8$, 64 kept questions per step with verl's group filter on accuracy, one
+update per batch, advantages not divided by the group's standard deviation, no KL term, a loss normaliser equal to our
+1,024 tokens per question, 16,384 tokens and 60 steps. An answer cut off at the limit scores as unfinished. We change
+verl in four small places: to add the two methods, and to pass each answer's parsed letter and length to them. Before
+training, unit tests check verl's GRPO advantage against reward minus group mean and each method against an independent
+reference on random groups. Each run is evaluated with our own code on its step-60 adapter. The token probabilities of
+the sampler and the trainer differ by 0.004 on average.
+
+\textbf{EDAS.} The advantage adjustment is the official code, copied verbatim, with the official settings ($\alpha$
+0.4, $\beta$ 0.2, $\kappa$ 2.0). Unfinished answers form one wrong-answer class, as in the official reward function.
+
+\textbf{Majority vote.} No code is released, so we implement the paper's unbiased leave-one-out estimator. For the
+$G = 8$ answers to a question, answer $i$ gets advantage $r(\mathrm{maj}(a)) - r(\mathrm{maj}(a_{-i}))$ with rewards
+$+1$ and $-1$, as in the paper. Ties are broken at random in the paper; we use the expected reward over the tie-break.
+Unfinished answers vote for ``no answer'', as in our scoring.
+
+\section{A smaller recipe}\label{app:orig}
+Here each step trains on 16 questions (about 32 drawn) instead of 64, and sampling in training and evaluation uses
+Qwen3-VL's recommended settings: temperature 0.7, top-$p$ 0.8, top-$k$ 20 and presence penalty 1.5. Everything else is
+as in \S\ref{sec:setup}; the 60 steps draw about 2,000 questions, each seen once. The untrained reference is evaluated
+with these settings at 10,240 tokens. The error term uses $f(k)$ pooled over these three trained models.
+Table~\ref{tab:orig} gives the results.
+
+\begin{table}[h]
+\centering
+\caption{The smaller recipe on MMMU-Pro, one training run per reward. Columns as in Table~\ref{tab:main}.}
+\label{tab:orig}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+& \pass{} & \maj{} & Vote gain & $\sq$ & Error term & Length \\
+\midrule
+Untrained, 10k tokens & 32.2 & 34.3 & $+2.1$ & .604 & -- & 9.7k \\
+GRPO & 37.9 & 41.3 & $+3.4$ & .590 & $+0.2$ & 7.2k \\
+Collision & 38.8 & 41.9 & $+3.0$ & .595 & $-0.4$ & 6.5k \\
+D-FUSEr & 38.8 & 42.1 & $+3.3$ & .594 & $+0.3$ & 8.1k \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Minus GRPO}} \\
+Collision & $+0.9$ {\scriptsize[$+0.2$, $+1.6$]} & $+0.5$ {\scriptsize[$-0.9$, $+2.0$]} & $-0.4$ & $+.005$ &
+  $-0.6$ {\scriptsize[$-1.5$, $+0.3$]} & $-0.7$k \\
+D-FUSEr & $+0.9$ {\scriptsize[$+0.2$, $+1.6$]} & $+0.7$ {\scriptsize[$-0.8$, $+2.3$]} & $-0.1$ & $+.004$ &
+  $+0.1$ {\scriptsize[$-0.8$, $+0.9$]} & $+0.9$k \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The findings are the same. Wrong answers agree about as often as under GRPO ($\sq$ 0.590--0.595), the vote adds
+3.0--3.4 points for every reward, and neither diversity reward has a larger error term than GRPO. Spreading wrong answers
+evenly would add another 10.3 points for GRPO, 11.3 for collision and 10.9 for D-FUSEr. The trained models share the
+untrained model's most common wrong answer on 66--70\% of questions, and a mixed vote over the three models scores 41.9
+against 41.8 for one model. Both diversity rewards gain 0.9 points of \pass{} over GRPO although collision writes shorter
+answers than GRPO and D-FUSEr longer ones. GRPO trained on an H100 and collision on an A100. D-FUSEr's training was
+interrupted after step 49 on an H100 and resumed from the step-49 adapter on an A100, with the same question order and a
+fresh optimiser state; its training log shows no break. In the leakage check of Appendix~\ref{app:runs}, the test-minus-
+validation differences are $+0.9$ [$-1.1$, $+2.8$], $+0.1$ [$-1.9$, $+2.0$] and $+0.2$ [$-1.7$, $+2.0$] points.
+
+\section{Longer training}\label{app:long}
+We continue the smaller recipe's GRPO and D-FUSEr runs from step 60 to step 150 on fresh questions, with a fresh
+optimiser state, and evaluate GRPO at steps 100 and 150 and D-FUSEr at step 150 (Table~\ref{tab:long}). The error term
+uses $f(k)$ pooled over the three 60-step models of Appendix~\ref{app:orig}, and $\sq$ is standardised over the runs in
+this table.
+
+\begin{table}[h]
+\centering
+\caption{The smaller recipe trained longer, on MMMU-Pro. Unfin.: share of answers with no valid option.}
+\label{tab:long}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+& \pass{} & \maj{} & Vote gain & $\sq$ & Error term & Length & Unfin. \\
+\midrule
+GRPO, 60 steps & 37.9 & 41.3 & $+3.4$ & .592 & $+0.2$ & 7.2k & 0.3\% \\
+GRPO, 100 steps & 32.9 & 37.2 & $+4.3$ & .543 & $+1.7$ & 2.3k & 0.2\% \\
+GRPO, 150 steps & 7.4 & 5.8 & $-1.6$ & .635 & $-0.8$ & 2.3k & 62\% \\
+D-FUSEr, 60 steps & 38.8 & 42.1 & $+3.3$ & .596 & $+0.3$ & 8.1k & 0.4\% \\
+D-FUSEr, 150 steps & 32.1 & 36.1 & $+4.0$ & .508 & $+2.5$ & 3.2k & 0.1\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Longer training lowers \pass{} under both rewards: by 5.0 points [4.0, 6.0] for GRPO by step 100 and by 6.7 [5.6, 7.8]
+for D-FUSEr by step 150. Answers shorten steadily, and from about step 140 GRPO stops naming a valid option on most
+questions. Training accuracy on fresh questions falls over the same steps, so this is not overfitting to the training
+questions. As answers shorten, wrong answers scatter more ($\sq$ 0.508--0.543) and match the untrained model's most
+common wrong answer less often (54--57\%). The vote still adds only 4.0--4.3 points. D-FUSEr at step 150 minus GRPO at step 100 is $-0.8$ points of \pass{}
+[$-1.5$, $+0.0$] and $-1.1$ of \maj{} [$-2.8$, $+0.6$]. Under this recipe, about
+60 steps is near the best point for every reward, and training longer does not make the vote pay off.
+
+\end{document}

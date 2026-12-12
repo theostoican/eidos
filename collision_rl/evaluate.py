@@ -49,7 +49,7 @@ async def run(a):
                             "n": 16, "max_tokens": a.max_tokens, **SAMPLING}
                     for t in range(5):
                         try:
-                            async with sess.post(a.url + "/v1/chat/completions", json=body, timeout=3600) as r:
+                            async with sess.post(a.url + "/v1/chat/completions", json=body, timeout=7200) as r:
                                 j = await r.json()
                                 if "choices" not in j: raise RuntimeError(str(j)[:300])
                                 break
@@ -57,7 +57,9 @@ async def run(a):
                             if t == 4: raise RuntimeError(f"question {x['id']} failed after 5 attempts: {e!r}")
                             await asyncio.sleep(5 * (t + 1))
                 ans = [parse_answer(c["message"]["content"] or "", x["n"]) if c["finish_reason"] == "stop" else None for c in j["choices"]]
-                out.write(json.dumps({"id": x["id"], "gold": x["gold"], "answers": ans}) + "\n"); out.flush()
+                trunc = [c["finish_reason"] != "stop" for c in j["choices"]]      # unparsed because cut off, vs failed to parse
+                chars = [len(c["message"]["content"] or "") for c in j["choices"]]   # response length, for the truncation analysis
+                out.write(json.dumps({"id": x["id"], "gold": x["gold"], "answers": ans, "trunc": trunc, "chars": chars}) + "\n"); out.flush()
             await asyncio.gather(*[one(x) for x in its])
     print("done", flush=True)
 
