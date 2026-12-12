@@ -27,13 +27,12 @@ be re-added to the paper.
 
 ## Where things live
 
-- **Code (this repo):** branch `collision-rl-std-recipe`.
-- **Not in the repo:**
-  - `remote/`: synced outputs of the cloud runs (per-question results, logs, adapters, about 1 GB). Every analysis
-    script reads it.
-  - `paper/`: `main.tex`, `refs.bib`, `figdata.py`, `data/`. Kept out of the public repo while the venue is
-    double-blind. Build: tectonic (`tectonic main.tex`).
-  - Both are on the working machine under `~/eidos/collision_rl/`.
+- **This repo, branch `collision-rl-std-recipe`:** the code, the analysis scripts and their reports
+  (`analysis/*.md`), and the paper (`paper/`: `main.tex`, `refs.bib`, `figdata.py`, `data/`, `main.pdf`; build with
+  `tectonic main.tex`). The paper is anonymous, but the repository is public under the owner's account, so anyone
+  who finds it can link the two.
+- **Not in the repo:** `remote/`, the synced outputs of the cloud runs (per-question results, logs, adapters, about
+  1 GB). Every analysis script reads it. It is on the working machine under `~/eidos/collision_rl/remote/`.
 - **Pages (private to the owner):** code review viewer and training curves, as claude.ai artifacts; the owner has the
   links.
 
